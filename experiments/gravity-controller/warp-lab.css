@@ -1,0 +1,264 @@
+.lab-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lab-back {
+  color: #9fb0c7;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.lab-back:hover {
+  color: var(--cyan);
+}
+
+.lab-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.lab-panel {
+  width: 360px;
+}
+
+.lab-legend {
+  top: 134px;
+}
+
+.geo-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.geo {
+  padding: 8px 6px;
+  border: 1px solid rgba(103, 232, 249, 0.14);
+  border-radius: 8px;
+  background: rgba(103, 232, 249, 0.04);
+  color: #7f8fa6;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.geo:hover {
+  color: var(--text);
+}
+
+.geo.active {
+  color: #dffcff;
+  border-color: rgba(103, 232, 249, 0.42);
+  background: rgba(103, 232, 249, 0.13);
+  box-shadow: 0 0 16px rgba(103, 232, 249, 0.08);
+}
+
+.geo.wide {
+  grid-column: span 2;
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1fr;
+  gap: 1px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.12);
+  border-radius: 10px;
+  background: rgba(103, 232, 249, 0.08);
+}
+
+.quick-stats div {
+  min-width: 0;
+  padding: 8px;
+  background: rgba(6, 12, 20, 0.74);
+}
+
+.quick-stats span {
+  display: block;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.quick-stats strong {
+  display: block;
+  overflow: hidden;
+  color: #dffcff;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-stats strong.magenta {
+  color: #f9a8d4;
+}
+
+.quick-stats strong.green {
+  color: var(--teal);
+}
+
+.quick-stats strong.amber {
+  color: var(--amber);
+}
+
+.quick-stats strong.red {
+  color: #fb7185;
+}
+
+.scope-card {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 380px;
+  padding: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(7, 14, 25, 0.9), rgba(4, 8, 15, 0.84));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.scope-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.scope-head strong {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--teal);
+}
+
+.scope-head strong.warn {
+  color: var(--amber);
+}
+
+.scope-head strong.bad {
+  color: #fb7185;
+}
+
+#scope {
+  display: block;
+  width: 100%;
+  height: 154px;
+  border-radius: 9px;
+  background: rgba(2, 6, 12, 0.8);
+}
+
+.scope-foot {
+  margin-top: 8px;
+  min-height: 13px;
+  color: #8fa1b8;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+.lab-warning {
+  margin-top: 2px;
+}
+
+.lab-note {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.12);
+  border-radius: 10px;
+  background: rgba(103, 232, 249, 0.035);
+}
+
+.lab-note h2 {
+  margin: 0 0 9px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.84;
+}
+
+.lab-note p {
+  margin: 0 0 7px;
+  color: #91a4bb;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.lab-note p:last-child {
+  margin-bottom: 0;
+}
+
+.lab-note b {
+  color: #dffcff;
+  font-weight: 500;
+}
+
+.readout strong.green {
+  color: var(--teal);
+}
+
+.readout strong.red {
+  color: #fb7185;
+}
+
+@media (max-width: 1200px) {
+  .scope-card {
+    width: 330px;
+  }
+
+  #scope {
+    height: 134px;
+  }
+}
+
+@media (max-width: 980px) {
+  .lab-nav {
+    gap: 8px;
+  }
+
+  .lab-tag {
+    display: none;
+  }
+
+  .lab-panel {
+    width: auto;
+  }
+
+  .scope-card {
+    display: none;
+  }
+
+  .lab-legend {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-back {
+    font-size: 9px;
+  }
+}

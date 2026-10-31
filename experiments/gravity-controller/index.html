@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引力控制器 · Gravity Controller</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="field">
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <div class="brand-text">
+        <strong>GRAVITY CONTROLLER</strong>
+        <small>引力场调制模拟器 · v0.1</small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-mode="field">场模式 <kbd>1</kbd></button>
+      <button class="tab" data-mode="warp">曲速模式 <kbd>2</kbd></button>
+      <a class="tab lab-tab" href="warp-lab.html">实验台 ↗</a>
+    </nav>
+    <div class="top-status">
+      <span class="dot"></span>
+      <span id="status-text">FIELD LOCKED</span>
+      <span class="fps" id="fps">60</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene"></canvas>
+
+    <div class="hud">
+      <div class="hud-kicker" id="hud-kicker">FIELD MODE / 01</div>
+      <div class="hud-title" id="hud-title">局域引力场</div>
+      <div class="hud-sub" id="hud-sub">有效牛顿场 · 测试粒子</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="scale" id="scale-card">
+      <div class="scale-head">
+        <span>负能量质量当量</span>
+        <strong id="mass-eq">—</strong>
+      </div>
+      <div class="scale-bar">
+        <div class="scale-fill" id="scale-fill"></div>
+        <div class="scale-marker" id="scale-marker"></div>
+        <span class="tick" style="left:0%">1 kg</span>
+        <span class="tick" style="left:27%">10⁹ kg</span>
+        <span class="tick" style="left:69%">月球</span>
+        <span class="tick" style="left:74%">地球</span>
+        <span class="tick" style="left:82%">木星</span>
+        <span class="tick" style="left:91%">太阳</span>
+        <span class="tick" style="left:100%">10³ 太阳</span>
+      </div>
+      <div class="scale-note" id="scale-note">—</div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-scroll">
+        <section class="control-group" data-group="field">
+          <h2>引力荷</h2>
+          <label class="slider">
+            <div class="slider-head"><span>等效质量 M</span><output id="out-mass">+1.00 M⊕</output></div>
+            <input id="in-mass" type="range" min="-2" max="2" step="0.01" value="1">
+            <div class="slider-foot"><span>排斥 −</span><span>吸引 +</span></div>
+          </label>
+          <label class="slider">
+            <div class="slider-head"><span>作用半径 R</span><output id="out-radius">6.4 ×10³ km</output></div>
+            <input id="in-radius" type="range" min="2" max="50" step="0.1" value="6.4">
+          </label>
+          <label class="slider">
+            <div class="slider-head"><span>场边缘锐度</span><output id="out-sharp">0.50</output></div>
+            <input id="in-sharp" type="range" min="0" max="1" step="0.01" value="0.5">
+          </label>
+          <label class="slider">
+            <div class="slider-head"><span>测试粒子</span><output id="out-count">160</output></div>
+            <input id="in-count" type="range" min="40" max="320" step="10" value="160">
+          </label>
+        </section>
+
+        <section class="control-group" data-group="warp" hidden>
+          <h2>曲速泡</h2>
+          <label class="slider">
+            <div class="slider-head"><span>速度 v</span><output id="out-speed">3.0 c</output></div>
+            <input id="in-speed" type="range" min="0" max="10" step="0.1" value="3">
+          </label>
+          <label class="slider">
+            <div class="slider-head"><span>气泡半径 R</span><output id="out-bubble">100 m</output></div>
+            <input id="in-bubble" type="range" min="20" max="200" step="1" value="100">
+          </label>
+          <label class="slider">
+            <div class="slider-head"><span>壁厚 Δ / R</span><output id="out-wall">0.15</output></div>
+            <input id="in-wall" type="range" min="0.05" max="0.5" step="0.01" value="0.15">
+          </label>
+          <div class="toggles">
+            <button class="toggle active" id="tg-energy">负能量环</button>
+            <button class="toggle active" id="tg-theta">压缩 / 膨胀</button>
+            <button class="toggle active" id="tg-grid">时空网格</button>
+          </div>
+        </section>
+
+        <section class="readouts">
+          <h2>实时读数</h2>
+          <div class="readout-list" id="readouts"></div>
+        </section>
+
+        <div class="warning">
+          <span class="warning-icon">!</span>
+          <p id="warning-text">教学用有效模型：不包含量子引力。曲速解需要负能量密度，尚无已知产生或维持方式。</p>
+        </div>
+
+        <div class="actions">
+          <button id="btn-pause" class="action">暂停</button>
+          <button id="btn-reset" class="action ghost">重置场景</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

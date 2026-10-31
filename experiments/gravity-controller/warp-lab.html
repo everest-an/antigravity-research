@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warp Lab · 奇异物质 / 克拉斯尼科夫 / 怀特甜甜圈 / 迈克耳孙</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="warp-lab.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <div class="brand-text">
+        <strong>WARP LAB</strong>
+        <small>奇异物质 · 克拉斯尼科夫管 · 怀特甜甜圈 · 迈克耳孙</small>
+      </div>
+    </div>
+    <div class="lab-nav">
+      <a class="lab-back" href="index.html">← 引力控制器</a>
+      <span class="lab-tag"><i class="dot"></i> METRIC LAB</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene"></canvas>
+
+    <div class="hud">
+      <div class="hud-kicker">WARP LAB / 03</div>
+      <div class="hud-title" id="hud-title">球泡 · 奇异物质</div>
+      <div class="hud-sub" id="hud-sub">Alcubierre 度规 · 负能量壁</div>
+    </div>
+
+    <div class="legend lab-legend" id="legend">
+      <div class="legend-row"><i class="swatch cyan"></i><span>平坦内部 γ = δ</span></div>
+      <div class="legend-row"><i class="swatch rose"></i><span>压缩 / 膨胀壁</span></div>
+      <div class="legend-row"><i class="swatch magenta"></i><span>负能量 / 奇异物质</span></div>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-head">
+        <span>MICHELSON / 迈克耳孙</span>
+        <strong id="verdict">NULL</strong>
+      </div>
+      <canvas id="scope"></canvas>
+      <div class="scope-foot" id="scope-info">内部平坦区：ΔL = 0</div>
+    </div>
+
+    <aside class="panel lab-panel">
+      <div class="panel-scroll">
+        <section class="control-group">
+          <h2>时空几何</h2>
+          <div class="geo-tabs">
+            <button class="geo active" data-geo="sphere">球泡</button>
+            <button class="geo" data-geo="torus">甜甜圈</button>
+            <button class="geo" data-geo="tube">克拉斯尼科夫管</button>
+            <button class="geo" data-geo="shell">亚光速壳</button>
+            <button class="geo wide" data-geo="all">全部</button>
+          </div>
+
+          <div class="quick-stats">
+            <div><span>NEG. ENERGY</span><strong id="quick-mass">—</strong></div>
+            <div><span>ΔL</span><strong id="quick-dl">—</strong></div>
+            <div><span>VERDICT</span><strong id="quick-verdict">—</strong></div>
+          </div>
+
+          <label class="slider">
+            <div class="slider-head"><span>速度 v</span><output id="out-v">3.0 c</output></div>
+            <input id="in-v" type="range" min="0" max="10" step="0.1" value="3">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>尺度 R</span><output id="out-R">100 m</output></div>
+            <input id="in-R" type="range" min="20" max="200" step="1" value="100">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>壁厚 / 管壁</span><output id="out-wall">0.15</output></div>
+            <input id="in-wall" type="range" min="0.05" max="0.5" step="0.01" value="0.15">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>振荡频率 f</span><output id="out-osc">1.2 Hz</output></div>
+            <input id="in-osc" type="range" min="0" max="50" step="0.1" value="1.2">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>振荡幅度</span><output id="out-amp">0.35</output></div>
+            <input id="in-amp" type="range" min="0" max="0.6" step="0.01" value="0.35">
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>迈克耳孙干涉仪</h2>
+          <label class="slider">
+            <div class="slider-head"><span>站位 x₀ / R</span><output id="out-station">0.00</output></div>
+            <input id="in-station" type="range" min="0" max="2" step="0.01" value="0">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>臂长 L</span><output id="out-arm">1 m</output></div>
+            <input id="in-arm" type="range" min="1" max="300" step="1" value="1">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>激光 λ</span><output id="out-lambda">633 nm</output></div>
+            <input id="in-lambda" type="range" min="400" max="1000" step="1" value="633">
+          </label>
+
+          <label class="slider">
+            <div class="slider-head"><span>噪声底</span><output id="out-noise">1×10⁻¹⁸ m</output></div>
+            <input id="in-noise" type="range" min="1" max="100" step="1" value="10">
+          </label>
+
+          <div class="toggles">
+            <button class="toggle active" id="tg-energy">负能量</button>
+            <button class="toggle active" id="tg-grid">平坦 / 曲率网格</button>
+            <button class="toggle active" id="tg-ifo">光路</button>
+          </div>
+        </section>
+
+        <section class="readouts">
+          <h2>实时读数</h2>
+          <div class="readout-list" id="readouts"></div>
+        </section>
+
+        <div class="warning lab-warning">
+          <span class="warning-icon">!</span>
+          <p>这不是数值相对论求解器。球泡用 Alcubierre 度规的解析能量密度，甜甜圈/管用几何近似；亚光速壳是概念化正质量壳，不是 2024 解的精确复现；干涉仪是准静态光线模型。结论只用于说明“内部平坦、壁上有曲率”。</p>
+        </div>
+
+        <section class="lab-note">
+          <h2>为什么没有重力 / 弯曲？</h2>
+          <p><b>场模式</b>是牛顿有效势，不是度规，所以没有时空曲率。</p>
+          <p><b>球泡内部</b> f=1，度规可变换为 Minkowski：α=1，γ<sub>ij</sub>=δ<sub>ij</sub>，Riemann=0。局部重力、时间膨胀、静态臂长差都为 0。</p>
+          <p><b>曲率与负能量</b>集中在泡壁：K<sub>ij</sub>≠0，T<sup>00</sup>&lt;0。干涉仪若完全在内部就是 NULL；只有光路穿墙才可能看到相位。</p>
+          <p><b>亚光速壳</b>是 Bobrick–Martire 正能类 / 2024 Fuchs 常速解的概念化版本：负能量为 0，v&lt;c 时能量条件可满足；但壳层本身仍需外部推进，形成机制未解，v≥c 不再代表该解。</p>
+          <p><b>超光速壁</b>有视界；外部干涉仪无法穿入。White 的振荡甜甜圈是在寻找时变信号，至今没有阳性结果。</p>
+        </section>
+
+        <div class="actions">
+          <button id="btn-pause" class="action">暂停</button>
+          <button id="btn-reset" class="action ghost">重置</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="warp-lab.js"></script>
+</body>
+</html>
