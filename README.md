@@ -25,6 +25,8 @@ node experiments/searl-seg/dyn.mjs
 
 也作为独立仓库发布：[everest-an/searl-seg](https://github.com/everest-an/searl-seg)
 
+史料与出处：[`DOSSIER.md`](experiments/searl-seg/DOSSIER.md)（1946–2025，逐条标注"声称/已核实"）
+
 ### `experiments/gravity-controller` — 交互式重力/曲速实验台
 
 纯 HTML/CSS/JS，无依赖。两个入口：
@@ -47,12 +49,17 @@ npx skills add wheresryan22/anatomy -g
 ```text
 antigravity-research/
 ├── experiments/
-│   ├── searl-seg/          模型、构建脚本、模拟、页面、截图
+│   ├── searl-seg/          模型、构建脚本、模拟、页面、截图、史料
 │   └── gravity-controller/ 交互实验台
 ├── assets/                 索引图
+├── PROJECTS.md             两个实验拆成 5 个子项目
 ├── README.md
 └── LICENSE
 ```
+
+## 拆分
+
+两个实验拆成 5 个可独立推进的子项目，各自的现有文件、状态与产出形态见 [`PROJECTS.md`](PROJECTS.md)。一句话：只有 `searl-seg` 的定量审计具备"可发表负结果"的形态；其余是作品、演示与方法。
 
 ## 三条硬边界
 
