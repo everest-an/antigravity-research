@@ -1,18 +1,58 @@
 # Antigravity Research
 
-把"反重力"的每一条宣称拆成**可检验实验**的索引仓。
+把"反重力"的每一条宣称，变成一个能跑、能读、能被证伪的实验。
 
-每个项目都遵循同一件事：给出机制、给出数字、给出能被证伪的判据。没有"未解之谜"，只有"还没算"。
+给出机制、给出数字、给出判据。没有"未解之谜"，只有"还没算"。
 
 ![Searl SEG 模型](assets/searl-seg-light.png)
 
-## 项目
+## 实验
 
-| 项目 | 类型 | 内容 | 状态 |
-|---|---|---|---|
-| [searl-seg](https://github.com/everest-an/searl-seg) | 重构 + 审计 | Searl SEG 的等距剖切模型；七步证据链；力与能量预算；时域模拟 | 已发布 |
-| [anatomy](https://github.com/everest-an/anatomy) | 工具 | 等距绘图 skill（fork of [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)），含 gravity-controller 示例 | 使用中 |
-| 下一个项目 | — | 按下面「入仓规范」提交 | 待定 |
+### `experiments/searl-seg` — Searl 效应发电机
+
+等距剖切模型 + 七步证据链 + 力/能量预算 + 时域模拟。所有读数由同一份 `model.mjs` 驱动。
+
+```sh
+# 直接看
+start experiments/searl-seg/searl-seg-light.html
+
+# 力与能量预算、缺口分析
+node experiments/searl-seg/sim.mjs
+
+# 时域模拟（180 s，10 ms 步长）
+node experiments/searl-seg/dyn.mjs
+```
+
+也作为独立仓库发布：[everest-an/searl-seg](https://github.com/everest-an/searl-seg)
+
+### `experiments/gravity-controller` — 交互式重力/曲速实验台
+
+纯 HTML/CSS/JS，无依赖。两个入口：
+
+- `index.html` — 重力控制器
+- `warp-lab.html` — 曲速实验台
+
+## 工具
+
+等距绘图用的是 [anatomy](https://github.com/everest-an/anatomy) skill（fork of [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)）。安装：
+
+```sh
+npx skills add wheresryan22/anatomy -g
+```
+
+本仓不复制 kit（约 10 MB），只保留用它的实验。
+
+## 目录
+
+```text
+antigravity-research/
+├── experiments/
+│   ├── searl-seg/          模型、构建脚本、模拟、页面、截图
+│   └── gravity-controller/ 交互实验台
+├── assets/                 索引图
+├── README.md
+└── LICENSE
+```
 
 ## 三条硬边界
 
@@ -22,11 +62,14 @@
 
 ## 入仓规范
 
-- 一个项目一个仓库，索引在这里登记
-- 每个项目必须给出：可证伪的判据、可复现的命令、失败时的结论
+- 一个实验一个目录；需要独立分发时再单开仓库
+- 每个实验必须给出：可证伪的判据、可复现的命令、失败时的结论
 - 不以"未解"收尾；算不出来就写清楚缺的是什么
-- 涉及他人技术时，区分**已知物理**、**有争议的实验**、**无证据的宣称**
+- 区分**已知物理**、**有争议的实验**、**无证据的宣称**
+- 不进仓：`node_modules/`、浏览器 profile、npm 缓存（如 `PhysicSimulation/v10`、`v11`）
 
 ## 许可
 
 MIT © 2026 everest-an
+
+各实验目录保留自己的 `LICENSE` 与第三方声明。
