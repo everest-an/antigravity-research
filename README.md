@@ -27,6 +27,8 @@ node experiments/searl-seg/dyn.mjs
 
 史料与出处：[`DOSSIER.md`](experiments/searl-seg/DOSSIER.md)（1946–2025，逐条标注"声称/已核实"）
 
+论文初稿：[`paper/audit.md`](experiments/searl-seg/paper/audit.md)（力/能量预算、动力学、证伪协议）
+
 ### `experiments/gravity-controller` — 交互式重力/曲速实验台
 
 纯 HTML/CSS/JS，无依赖。两个入口：
