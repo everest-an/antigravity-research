@@ -29,12 +29,16 @@ node experiments/searl-seg/dyn.mjs
 
 论文初稿：[`paper/audit.md`](experiments/searl-seg/paper/audit.md)（力/能量预算、动力学、证伪协议）
 
+审计方法：[`METHOD.md`](METHOD.md)（七步：可测量 → 几何 → 通道 → 量级 → 守恒 → 经验 → 证伪）
+
 ### `experiments/gravity-controller` — 交互式重力/曲速实验台
 
 纯 HTML/CSS/JS，无依赖。两个入口：
 
 - `index.html` — 重力控制器
 - `warp-lab.html` — 曲速实验台
+
+能量账单注记：[`NOTE.md`](experiments/gravity-controller/NOTE.md)（2025–2026 文献：负能量下界、no-go 定理、不稳定性）
 
 ## 工具
 
@@ -51,9 +55,10 @@ npx skills add wheresryan22/anatomy -g
 ```text
 antigravity-research/
 ├── experiments/
-│   ├── searl-seg/          模型、构建脚本、模拟、页面、截图、史料
-│   └── gravity-controller/ 交互实验台
+│   ├── searl-seg/          模型、构建、模拟、页面、截图、史料、论文
+│   └── gravity-controller/ 交互实验台 + 能量账单注记
 ├── assets/                 索引图
+├── METHOD.md               七步审计法（可复用）
 ├── PROJECTS.md             两个实验拆成 5 个子项目
 ├── README.md
 └── LICENSE
