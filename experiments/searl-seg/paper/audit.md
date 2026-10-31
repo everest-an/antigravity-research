@@ -1,6 +1,6 @@
 # A Quantitative Audit of the Searl Effect Generator: Force, Energy, and the Historical Record
 
-**Working draft — v0.1**
+**Working draft — v0.2**
 
 ## Abstract
 
@@ -15,6 +15,14 @@ These claims have circulated for eight decades and are still repeated in popular
 This paper does not attempt to prove that antigravity is impossible. It audits the described device: given its geometry, materials and operating parameters, what forces and energies are available? The answer is quantitative and, within the stated assumptions, decisive.
 
 The contributions are: (1) a reconstruction of the geometry from the primary sources; (2) a force budget for every proposed lift mechanism; (3) an energy budget, including the cost of reaching 4 K; (4) a time-domain simulation of the rotor and the vertical degree of freedom; (5) a provenance summary of the historical record; and (6) a falsification protocol that could settle the question with standard laboratory equipment.
+
+### 1.1 Recent literature (2023–2026)
+
+Three recent developments bound the claim. First, the energy argument is now standard. Higgins (2015) showed that any propulsive device with a thrust-to-power ratio above the photon-rocket value of 3.33 µN kW⁻¹ can be operated as a perpetual-motion machine of the first kind: the kinetic energy of the driven mass grows quadratically with time while the input grows linearly, so at some velocity the recoverable kinetic energy exceeds the input. A device claiming 1.2 kN from 15 kW has a thrust-to-power ratio of 80 N kW⁻¹, roughly four orders of magnitude above the photon rocket, and is excluded by the first law on this argument alone.
+
+Second, the experimental record for related claims is null. Tajmar, Kößling and Neunzig (2024) searched for a coupling between gravity and electromagnetism with shielded capacitors, solenoids and tunnelling currents in high vacuum and found no anomalous force or torque above the nanonewton level, ruling out the relevant theoretical proposals by two to three orders of magnitude. Li and Li (2015) showed that Lorentz forces on the grounding leads of a torsion balance can reproduce the thrust signatures reported for microwave cavities, a measurement artifact of exactly the kind that a SEG experiment must exclude.
+
+Third, a full-text search of arXiv in October 2026 returns no paper on the Searl Effect Generator. The only public 2025 demonstration reports approximately 9 V AC at low current for about 36 W of input, with visible table wobble — a magnetic coupling, not a 15 kW generator.
 
 ## 2. Sources and reconstruction
 
@@ -133,6 +141,9 @@ All numbers in this paper are produced by these two scripts from `model.mjs`.
 14. X.-L. Liu et al., "High-performance thermomagnetic generator controlled by a magnetocaloric switch," *Nature Communications* 14 (2023). <https://doi.org/10.1038/s41467-023-40634-x>
 15. S. Masuyama et al., "A new approach for low input and high capacity 4 K Gifford–McMahon cryocooler," *IOP Conference Series: Materials Science and Engineering* 1344, 012104 (2026).
 16. R. W. Gray, "Why I don't believe Searl's Law of Squares," 2006. <https://rwgrayprojects.com/energy/MagicSquares/MS01.html>
+17. A. J. Higgins, "Reconciling a reactionless propulsive drive with the first law of thermodynamics," arXiv:1506.00494 (2015).
+18. A. Y. Li and S. A. Li, "An experiment about parallel circuit and the Lorentz forces on wires," arXiv:1510.07752 (2015).
+19. Alt Propulsion Engineering Conference, "Searl Effect Generator demo 2025," 2025. <https://www.altpropulsion.com/searl-effect-generator-demo-2025/>
 
 ## 中文摘要
 
