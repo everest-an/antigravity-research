@@ -1,6 +1,6 @@
 ﻿# 项目拆分
 
-Antigravity Research 现在有两个实验，拆成 5 个可以独立推进的子项目。每个子项目单独看：输入是什么、现在有什么、能产出什么。
+Antigravity Research 现在有两个实验，拆成 6 个可以独立推进的子项目。每个子项目单独看：输入是什么、现在有什么、能产出什么。
 
 ## E1 · `experiments/searl-seg`
 
@@ -13,6 +13,7 @@ Searl 效应发电机：模型 + 审计。
 | **E1.3** | 时域模拟 | `dyn.mjs` | 完成 | E1.2 的方法节（180 s / 10 ms） |
 | **E1.4** | 史料重建 | **原先缺失 → 现补 `DOSSIER.md`** | 完成 | 科学史短文 / 审计的出处 |
 | **E1.5** | 审计方法 | `METHOD.md` | 完成 | 可复用方法文档 |
+| **E1.6** | 形式化与证书 | `proofs/Searl.lean`、`proofs/THEOREMS.md`、`proofs/certify.mjs` | 完成 | 9 条定理 + Lean 4 + 数值证书 |
 
 ### E1.2 的论文骨架（初稿：`paper/audit.md`）
 

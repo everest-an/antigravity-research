@@ -29,6 +29,8 @@ node experiments/searl-seg/dyn.mjs
 
 论文初稿：[`paper/audit.md`](experiments/searl-seg/paper/audit.md)（力/能量预算、动力学、证伪协议）
 
+定理与证书：[`proofs/THEOREMS.md`](experiments/searl-seg/proofs/THEOREMS.md)（9 条可证定理；`Searl.lean` 形式化；`certify.mjs` 数值证书）
+
 审计方法：[`METHOD.md`](METHOD.md)（七步：可测量 → 几何 → 通道 → 量级 → 守恒 → 经验 → 证伪）
 
 ### `experiments/gravity-controller` — 交互式重力/曲速实验台
@@ -55,7 +57,7 @@ npx skills add wheresryan22/anatomy -g
 ```text
 antigravity-research/
 ├── experiments/
-│   ├── searl-seg/          模型、构建、模拟、页面、截图、史料、论文
+│   ├── searl-seg/          模型、构建、模拟、页面、史料、论文、定理与证书
 │   └── gravity-controller/ 交互实验台 + 能量账单注记
 ├── assets/                 索引图
 ├── METHOD.md               七步审计法（可复用）
