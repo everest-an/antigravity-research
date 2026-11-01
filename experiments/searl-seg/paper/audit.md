@@ -1,6 +1,6 @@
 # A Quantitative Audit of the Searl Effect Generator: Force, Energy, and the Historical Record
 
-**Working draft — v0.2**
+**Working draft — v0.3**
 
 ## Abstract
 
@@ -22,7 +22,7 @@ Three recent developments bound the claim. First, the energy argument is now sta
 
 Second, the experimental record for related claims is null. Tajmar, Kößling and Neunzig (2024) searched for a coupling between gravity and electromagnetism with shielded capacitors, solenoids and tunnelling currents in high vacuum and found no anomalous force or torque above the nanonewton level, ruling out the relevant theoretical proposals by two to three orders of magnitude. Li and Li (2015) showed that Lorentz forces on the grounding leads of a torsion balance can reproduce the thrust signatures reported for microwave cavities, a measurement artifact of exactly the kind that a SEG experiment must exclude.
 
-Third, a full-text search of arXiv in October 2026 returns no paper on the Searl Effect Generator. The only public 2025 demonstration reports approximately 9 V AC at low current for about 36 W of input, with visible table wobble — a magnetic coupling, not a 15 kW generator.
+Third, a full-text search of arXiv in October 2026 returns no paper on the Searl Effect Generator. The only public 2025 demonstration reports approximately 9 V AC at low current for about 36 W of input, with visible table wobble — a magnetic coupling, not a 15 kW generator. Two further peer-reviewed data points frame the energy claim. Kezerashvili's 2026 review of propellantless space exploration lists gravity assists, solar, magnetic and electric sails, and the Casimir force as speculative; every listed method exchanges momentum with an external medium, and no reactionless magnetic device appears. The only laboratory-verified protocol for extracting energy from the quantum vacuum — quantum energy teleportation — was demonstrated on superconducting qubits in 2024; the authors are explicit that the energy comes from pre-existing entanglement, not from a net gain.
 
 ## 2. Sources and reconstruction
 
@@ -79,6 +79,14 @@ We integrate the rotor and the vertical degree of freedom for 180 s with a 10 ms
 - With the claimed 35% (1201 N) the net load is still 2231 N; the platform does not move.
 - Hovering requires 3432 N, i.e. 57.2 A at 20 kV or 1.14 MW of corona power.
 - Converting all stored energy into lift would raise the platform 4.2 m once, after which it falls.
+
+### 5.1 Theorems and numerical certificate
+
+Every quantitative claim above is an instantiation of seven elementary theorems, proved in `proofs/THEOREMS.md` and partly formalized in Lean 4 (`proofs/Searl.lean`): (T1) internal forces cannot accelerate the centre of mass; (T2) static magnetic forces are conservative; (T3) output is bounded by stored plus input energy; (T4) the Carnot bound; (T5) the electrohydrodynamic thrust and space-charge bounds; (T6) the magic-square ratios converge to 1/4; (T7) the Lense–Thirring scaling; (T8) Earnshaw's theorem; (T9) monotone spin-down without a drive.
+
+The numerical certificate (`proofs/certify.mjs` → `proofs/certificate.md`) reproduces every number in this paper. It also enumerates all 7,040 four-by-four magic squares (880 up to rotation and reflection) and confirms that, for every square, every line and every entry, the deviation of the material ratio from 1/4 is at most 1.9×10⁻⁶ at level n = 10⁶. This turns the "Law of the Squares" claim from a rhetorical point into an exhaustive finite check.
+
+One correction is worth recording. An earlier draft compared the frame-dragging precession of the rotor to Gravity Probe B by scaling only the angular momentum, obtaining a ratio of order 10⁻³². That is the same-radius comparison. The correct Lense–Thirring scaling is Ω ∝ J/r³; at the rotor surface (r = 0.12 m) the precession is 1.0×10⁻⁶ mas yr⁻¹, about 7.5 orders below the measured 37.2 mas yr⁻¹. The conclusion is unchanged, but the magnitude was wrong by 23 orders.
 
 ## 6. Historical record
 
@@ -144,6 +152,8 @@ All numbers in this paper are produced by these two scripts from `model.mjs`.
 17. A. J. Higgins, "Reconciling a reactionless propulsive drive with the first law of thermodynamics," arXiv:1506.00494 (2015).
 18. A. Y. Li and S. A. Li, "An experiment about parallel circuit and the Lorentz forces on wires," arXiv:1510.07752 (2015).
 19. Alt Propulsion Engineering Conference, "Searl Effect Generator demo 2025," 2025. <https://www.altpropulsion.com/searl-effect-generator-demo-2025/>
+20. R. Ya. Kezerashvili, "Propellantless space exploration," *Acta Astronautica* 242, 17–31 (2026). <https://doi.org/10.1016/j.actaastro.2026.01.024>
+21. S. Xie, M. Sajjan and S. Kais, "Extracting and storing energy from a quasi-vacuum on a quantum computer," arXiv:2409.03973 (2024).
 
 ## 中文摘要
 
