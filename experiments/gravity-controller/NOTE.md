@@ -25,6 +25,8 @@ Alcubierre 解需要**负能量密度**。近两年的工作没有取消这一�
 | Idrissov 2026；arXiv:2610.17629 | 亚光速薄壳模型在临界半径以下**径向不稳定** |
 | Buchert & Frackowiak 2026, *Universe* 12, 132 | warp 场存在**普遍不稳定性** |
 | Fell & Loeb 2026；arXiv:2608.10800 | 以 >0.1c 穿过大气层的曲速泡会产生 **>TW 的辉光**——这是可观测约束 |
+| Huey 2024, *CQG*；arXiv:2311.07193 | 用薄膜模型构造出**满足 WEC** 的亚/超光速 warp；但膜非紧致、未考虑稳定性，不能救一个紧致泡 |
+| Clough, Dietrich & Khan 2024；arXiv:2406.02466 | warp 的 "containment failure" 会辐射**引力波**；动力学上不稳定 |
 
 ## 怎么读这个页面
 
@@ -39,4 +41,6 @@ Alcubierre 解需要**负能量密度**。近两年的工作没有取消这一�
 - Celmaster & Rubin, arXiv:2511.18251 (2025)
 - Le, arXiv:2602.18023 (2026)
 - Barzegar, Buchert & Vigneron, arXiv:2602.16495 (2026)
+- Huey, *Class. Quantum Grav.* 41 (2024); arXiv:2311.07193
+- Clough, Dietrich & Khan, arXiv:2406.02466 (2024)
 - Fell & Loeb, arXiv:2608.10800 (2026)
