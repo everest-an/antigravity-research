@@ -31,6 +31,8 @@ node experiments/searl-seg/dyn.mjs
 
 定理与证书：[`proofs/THEOREMS.md`](experiments/searl-seg/proofs/THEOREMS.md)（9 条可证定理；`Searl.lean` 形式化；`certify.mjs` 数值证书）
 
+守卫：`node experiments/searl-seg/proofs/certify.mjs --check`（<0.1 s）；穷举：`node .../enumerate.mjs --check`（约 17 s）；测试：`node --test .../certify.test.mjs`
+
 审计方法：[`METHOD.md`](METHOD.md)（七步：可测量 → 几何 → 通道 → 量级 → 守恒 → 经验 → 证伪）
 
 ### `experiments/gravity-controller` — 交互式重力/曲速实验台
