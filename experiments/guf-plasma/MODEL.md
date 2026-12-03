@@ -1,4 +1,4 @@
-# GUF · 标量场—等离子体模型（v0.2 → v0.9）
+# GUF · 标量场—等离子体模型（v0.2 → v1.0）
 
 本文件把两份报告整理成可计算的形式，并逐条核对推导。**只保留能复算的方程**；不能证的放在最后一节。
 
@@ -99,7 +99,7 @@ $$D=B_FE,\quad D'=\sum_sq_sn_s+\rho_{\rm ext},\quad \lambda_s=\sqrt{2\pi/(m_sT_s
 
 ## 8. 实验约束（v0.2）
 
-- **MICROSCOPE 2022**：$\eta\sim10^{-15}$。对差分耦合是强限制；但普适 $\beta$ 的第五力不一定被排除。
+- **MICROSCOPE 2022**：$\eta\sim10^{-15}$。对差分耦合是强限制。对**无屏蔽**的普适耦合，$F_5/F_N=2\beta^2$；$\beta=10^{-4}$ 给出 $2\times10^{-8}$，已被排除约 $4\times10^6$ 倍（见 §11）。
 - **Banks et al., PRD 2026**：10 m 长基线原子干涉仪 + Q-flip，预言对 chameleon / symmetron 类屏蔽模型改善 1–1.5 个数量级。这是实验方案，不是发现。
 - **Dzuba, Flambaum & Mansour, PRD 2024**：Al⁺/Hg⁺、Yb⁺/Cs 频率比约束光子、核子、电子的标量耦合；对应 $\Delta\ln\alpha_{\rm em}=2\zeta\Delta\Phi/M_{\rm Pl}$。
 - 这些约束给出 $\beta,\zeta,m_\Phi$ 的允许空间；下一步是把求解器的参数扫描叠到这些排除区上。
@@ -117,3 +117,19 @@ $$D=B_FE,\quad D'=\sum_sq_sn_s+\rho_{\rm ext},\quad \lambda_s=\sqrt{2\pi/(m_sT_s
 node solver.mjs                 # 四个工况
 node solver.mjs --case=P-ei     # 单工况
 ```
+
+## 11. v1.0：耦合分离、电磁不变量与同轴验收
+
+**两个耦合必须分开.** $\beta$ 只进物质扇区，$\kappa$ 只进电磁扇区：
+
+$$a_\Phi=-\frac{\beta}{M_{\rm Pl}}\nabla\Phi,\qquad \delta\ln\alpha_{\rm em}=-\delta\ln B_F=-\frac{\kappa}{M_{\rm Pl}}\delta\Phi.$$
+
+只开 $\kappa$ 时标量场可以非零（由 $F^2$ 驱动），但 $a_\Phi=0$——纯电磁耦合不产生第五种力。v0.8 的 A 组（$\kappa$ only）验证了这一点：$\max|\Phi|=8.7\times10^{-7}$，$a_\Phi=0$。
+
+**两个电磁不变量.** $F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2)$，$F_{\mu\nu}\tilde F^{\mu\nu}=-4\mathbf E\cdot\mathbf B$。作用量只含前者；$\mathbf E\cdot\mathbf B\neq0$ 不会额外驱动 $\Phi$。Maxwell 约束：
+
+$$\nabla\cdot(B_F\mathbf E)=\rho_q,\qquad \nabla\cdot\mathbf B=0.$$
+
+**同轴 v1.0.** 四区（铜电极—等离子体—铜壁—真空）联立求解，Bessel 基准 $2.35\times10^{-6}$；网格、边界、电荷、方程残差四项通过（详见 `RADIAL.md`、`results-convergence.md`）。fixedN 与 fixedMu 必须分开声明：前者固定总粒子数，后者固定参考密度。
+
+**参数约束.** 无屏蔽时 $F_5/F_N=2\beta^2$；$\beta=10^{-4}$ 给出 $2\times10^{-8}$，被 MICROSCOPE 的 $|\eta|\lesssim5\times10^{-15}$ 排除约 $4\times10^6$ 倍。余弦势 + 指数耦合在本参数下没有密度屏蔽：铜的密度项比裸质量项小 28 个数量级。要存活，需要 $\beta\lesssim5\times10^{-8}$，或一个真正的 screening 机制。

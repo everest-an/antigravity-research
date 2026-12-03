@@ -59,7 +59,11 @@ $$V_{\rm eff}(\Phi)=V(\Phi)+\rho A(\Phi),\qquad m_{\rm eff}^2=V_{,\Phi\Phi}+\rho
 
 $$m_{\rm eff}^2=m_0^2\cos(\Phi/f)+\frac{\beta^2\rho}{M_{\rm Pl}^2}A(\Phi).$$
 
-特征长度 $\lambda_\Phi=1/m_{\rm eff}$。铜的高密度可能让 $\lambda_\Phi$ 在金属内部缩短，形成密度依赖的过渡层。
+特征长度 $\lambda_\Phi=1/m_{\rm eff}$。公式上铜的高密度可以让 $\lambda_\Phi$ 在金属内部缩短，但**数值上不成立**。取 $\rho_{\rm Cu}=8.96$ g/cm³ $=3.9\times10^{-17}$ GeV⁴、$M_{\rm Pl}=2.435\times10^{18}$ GeV、$\beta=10^{-4}$、$m_0=0.1$ m⁻¹：
+
+$$\frac{\beta^2\rho_{\rm Cu}/M_{\rm Pl}^2}{m_0^2}\approx1.7\times10^{-28}.$$
+
+铜的密度项比裸质量项小 28 个数量级。**余弦势 + 指数耦合在本参数下不产生 chameleon 屏蔽**；要屏蔽需要 runaway 势（$V''$ 在真空中很小）或 $\beta\gg1$，而后者又会被第五力实验约束。这个数值检查把"铜可能屏蔽标量场"从猜测降级为否证。
 
 **两个限制：**
 
