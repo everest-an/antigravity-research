@@ -58,6 +58,7 @@ node experiments/guf-plasma/solver.mjs
 - 材料模块：[`MATERIALS.md`](experiments/guf-plasma/MATERIALS.md)（铜的角色、导体边界、三材料对照）
 - 同轴径向：[`RADIAL.md`](experiments/guf-plasma/RADIAL.md)（Bessel 基准 $2.35\times10^{-6}$；四区联立 `radial.mjs`）
 - 验收扫描：[`results-convergence.md`](experiments/guf-plasma/results-convergence.md)（网格/边界/电荷；第五力排除）
+- 屏蔽 go/no-go：[`SCREENING.md`](experiments/guf-plasma/SCREENING.md)（$M\sim10^{-15}$ GeV 窗口；电极屏蔽 $10^{-9}$，等离子体占优 5 倍）
 
 ## 工具
 
