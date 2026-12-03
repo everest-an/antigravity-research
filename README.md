@@ -44,6 +44,17 @@ node experiments/searl-seg/dyn.mjs
 
 能量账单注记：[`NOTE.md`](experiments/gravity-controller/NOTE.md)（2025–2026 文献：负能量下界、no-go 定理、不稳定性）
 
+### `experiments/guf-plasma` — 标量场—等离子体
+
+GUF v0.2 / v0.9 的模型闭合与一维固定粒子数求解器。
+
+```sh
+node experiments/guf-plasma/solver.mjs
+```
+
+- 模型与核对：[`MODEL.md`](experiments/guf-plasma/MODEL.md)
+- 数值结果：[`results.md`](experiments/guf-plasma/results.md)（e–i 非零 $\varphi$；e⁺e⁻ 为零）
+
 ## 工具
 
 等距绘图用的是 [anatomy](https://github.com/everest-an/anatomy) skill（fork of [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)）。安装：
@@ -60,7 +71,8 @@ npx skills add wheresryan22/anatomy -g
 antigravity-research/
 ├── experiments/
 │   ├── searl-seg/          模型、构建、模拟、页面、史料、论文、定理与证书
-│   └── gravity-controller/ 交互实验台 + 能量账单注记
+│   ├── gravity-controller/ 交互实验台 + 能量账单注记
+│   └── guf-plasma/         标量场—等离子体模型 + 一维求解器
 ├── assets/                 索引图
 ├── METHOD.md               七步审计法（可复用）
 ├── PROJECTS.md             两个实验拆成 5 个子项目
