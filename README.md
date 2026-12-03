@@ -54,6 +54,8 @@ node experiments/guf-plasma/solver.mjs
 
 - 模型与核对：[`MODEL.md`](experiments/guf-plasma/MODEL.md)
 - 数值结果：[`results.md`](experiments/guf-plasma/results.md)（e–i 非零 $\varphi$；e⁺e⁻ 为零）
+- 四组对照：[`results-v08.md`](experiments/guf-plasma/results-v08.md)（A/B/C/D + 板间偏压）
+- 材料模块：[`MATERIALS.md`](experiments/guf-plasma/MATERIALS.md)（铜的角色、导体边界、三材料对照）
 
 ## 工具
 
