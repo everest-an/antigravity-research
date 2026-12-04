@@ -85,6 +85,8 @@ We revisit a class of models in which a light scalar field couples to the trace 
 | Table 2 | 验收表 | `RADIAL.md` |
 | Table 3 | 约束汇总 | `CONSTRAINTS.md` |
 
+图已生成：`figs/fig1_geometry.svg` … `figs/fig5_negative_energy.svg`；由 `figures.mjs` 从论文数字生成。
+
 ## 5. 还缺什么（投稿前）
 
 1. **同轴的 e–i vs e⁺e⁻**：已完成。$N=4001$、$R=40$：$\max|\Phi|=1.313$（e–i）vs $5.04\times10^{-3}$（e⁺e⁻），小 260 倍；电荷对称 ≠ 源为零。见 `results-ee.md`。
