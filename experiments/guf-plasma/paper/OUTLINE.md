@@ -87,9 +87,9 @@ We revisit a class of models in which a light scalar field couples to the trace 
 
 ## 5. 还缺什么（投稿前）
 
-1. **同轴的 e–i vs e⁺e⁻**：目前同轴只跑了 e–i；补 e⁺e⁻ 一组。
+1. **同轴的 e–i vs e⁺e⁻**：已完成。$N=4001$、$R=40$：$\max|\Phi|=1.313$（e–i）vs $5.04\times10^{-3}$（e⁺e⁻），小 260 倍；电荷对称 ≠ 源为零。见 `results-ee.md`。
 2. **收敛阶**：1.6 阶来自界面源项跳变；要么改界面处理到二阶，要么在论文里明确声明。
-3. **chameleon 全解**：目前薄壳近似；补 1D 非线性解（$M\sim10^{-15}$ GeV 窗口）会更强，但 Casimir 排除已是决定性的。
+3. **chameleon 全解**：线性化外部解已完成（`results-chameleon.md`：$M=10^{-15}$ GeV 时 $m_{\rm eff}=2.18\times10^{-15}$ GeV、范围 9.1 cm、$\chi_{\rm mid}=0.65$）；全非线性解需要自适应网格解析 $\sim10^{-10}$ m 的铜壁薄壳，留作后续工作。Casimir 排除已是决定性的。
 4. **文献**：把 GUF 的原始报告/说法列成 claim 表，逐条对应本文的检验。
 5. **英文写作**：目前是中文大纲；投稿需要英文全文。
 

@@ -19,7 +19,8 @@ const IB = Math.round(B / H);
 const IC = Math.round(C / H);
 
 const ME = 1;
-const MI = 1836;
+const COMP = arg("comp", "ei");
+const MI = COMP === "ee" ? ME : Number(arg("mi", 1836));
 const BETA = Number(arg("beta", 1e-4));
 const KAPPA = Number(arg("kappa", 1e-4));
 const M0 = Number(arg("m0", 0.1));
@@ -310,7 +311,7 @@ function run() {
 
   const at = (radius) => Phi[Math.round(radius / H)];
   const out = {
-    N, R, ensemble: ENSEMBLE, Vb: VB,
+    N, R, ensemble: ENSEMBLE, comp: COMP, Vb: VB,
     iterations, residual,
     maxPhi, maxGrad, maxA, maxE, maxPhiIn, maxGradIn,
     Qv, flux, chargeRel,    resS, scaleS, eqRelS: resS / Math.max(scaleS, 1e-30),
@@ -319,7 +320,7 @@ function run() {
     Phi0: at(0), Phi1: at(1), Phi2: at(2), Phi3: at(3), Phi4: at(4), Phi6: at(Math.min(6, R)),
   };
 
-  console.log(`coaxial[${ENSEMBLE}]: it=${iterations} res=${residual.toExponential(1)} max|Phi|=${maxPhi.toExponential(2)} max|dPhi/dr|=${maxGrad.toExponential(2)} max|aPhi|=${maxA.toExponential(2)} max|E|=${maxE.toExponential(2)}`);
+  console.log(`coaxial[${ENSEMBLE},${COMP}]: it=${iterations} res=${residual.toExponential(1)} max|Phi|=${maxPhi.toExponential(2)} max|dPhi/dr|=${maxGrad.toExponential(2)} max|aPhi|=${maxA.toExponential(2)} max|E|=${maxE.toExponential(2)}`);
   console.log(`charge: Qv=${Qv.toExponential(3)} flux=${flux.toExponential(3)} rel=${chargeRel.toExponential(2)}`);
   console.log(`eq: scalar rel=${(resS / Math.max(scaleS, 1e-30)).toExponential(2)}  poisson rel=${(resP / Math.max(scaleP, 1e-30)).toExponential(2)}`);
   if (process.argv.includes("--profile")) {
@@ -353,7 +354,7 @@ $$\frac1r\frac{d}{dr}\left(r\frac{d\Phi}{dr}\right)-m^2\Phi=S$$
 
 ## 联立结果
 
-集合：**${out.ensemble}**；偏压 $V_b=${VB}$。演示参数：$\beta=\kappa=10^{-4}$，$m_0=${M0}$，$\rho_w=${RHO_W}$，$T_e=${TE}$，$T_i=${TI}$，$m_i=${MI}$。
+集合：**${out.ensemble}**，组分：**${out.comp}**；偏压 $V_b=${VB}$。演示参数：$\beta=\kappa=10^{-4}$，$m_0=${M0}$，$\rho_w=${RHO_W}$，$T_e=${TE}$，$T_i=${TI}$，$m_i=${MI}$。
 
 | 量 | 值 |
 |---|---|
