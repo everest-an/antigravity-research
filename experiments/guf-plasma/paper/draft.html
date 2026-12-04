@@ -246,9 +246,10 @@
 id="a-numerical-audit-and-experimental-exclusion-of-a-scalar-field鈥損lasma-fifth-force">A
 numerical audit and experimental exclusion of a scalar-field鈥損lasma
 fifth force</h1>
-<p><strong>Draft v0.1 鈥?generated from the audit repository. All
-numbers are reproducible from the scripts listed in Appendix
+<p><strong>Draft v0.2 鈥?ref [10] verified, data-availability statement
+added. All numbers are reproducible from the scripts listed in Appendix
 D.</strong></p>
+<p><em>Author: [to be completed]</em></p>
 <h2 id="abstract">Abstract</h2>
 <p>We revisit a class of models in which a light scalar field <span
 class="math inline">\(\Phi\)</span> couples to the trace of the plasma
@@ -274,11 +275,11 @@ MICROSCOPE by a factor <span
 class="math inline">\(\sim4\times10^{6}\)</span> in the unscreened
 limit; the cosine potential with exponential coupling exhibits no
 density screening (the copper density term is 28 orders of magnitude
-below the bare mass); and the only chameleon window consistent with a
-plasma source is excluded by the quantum Casimir pressure constraint. We
-conclude that the model, in its current form, is not a viable
-fifth-force candidate, and identify the conditions under which a
-screened model could evade the bounds.</p>
+below the bare mass); and the candidate chameleon window consistent with
+a plasma source lies inside the quantum Casimir pressure exclusion
+region reported in Ref. [4]. We conclude that the model, in its current
+form, is not a viable fifth-force candidate, and identify the conditions
+under which a screened model could evade the bounds.</p>
 <h2 id="introduction">1. Introduction</h2>
 <p>Light scalar fields are generic in modified-gravity and dark-energy
 constructions. If a scalar couples to matter with strength <span
@@ -365,7 +366,10 @@ class="math inline">\(n_{s0}\)</span>, <span
 class="math display">\[n_s=n_{s0}\left(\frac{m_s}{m_{s,0}}\right)^{3/2}\exp\left[-\frac{m_s-m_{s,0}}{T_s}-\frac{q_s\varphi}{T_s}\right],\qquad
 n_{s0}=\frac{N_s}{\int S_s\,dV}, \]</span> which avoids the exponential
 of <span class="math inline">\(\mu_s/T_s\)</span> and enforces <span
-class="math inline">\(N_s\)</span> exactly.</li>
+class="math inline">\(N_s\)</span> exactly. Here <span
+class="math inline">\(S_s\)</span> is the normalized shape factor (the
+exponential in eq. (7) evaluated at the reference mass), so that <span
+class="math inline">\(\int n_s\,dV=N_s\)</span>.</li>
 </ul>
 <p>The two ensembles are not interchangeable. In the coaxial runs we
 report both; at <span class="math inline">\(R=40\)</span> m the
@@ -440,8 +444,8 @@ discretized in conservative form,</p>
 class="math display">\[\frac1r\frac{d}{dr}\left(rB_F\frac{d\varphi}{dr}\right)\simeq\frac{1}{r_i}\frac{r_{i+1/2}B_{i+1/2}(\varphi_{i+1}-\varphi_i)-r_{i-1/2}B_{i-1/2}(\varphi_i-\varphi_{i-1})}{h^2},
 \]</span></p>
 <p>with the axis row replaced by <span
-class="math inline">\(4/h^2\)</span> [8]. The discrete Gauss law is
-checked independently:</p>
+class="math inline">\(4/h^2\)</span>. The discrete Gauss law is checked
+independently:</p>
 <p><span class="math display">\[\int\rho_q\,2\pi
 r\,dr=2\pi\left(r_aB_F\varphi&#39;_a-r_bB_F\varphi&#39;_b\right).
 \]</span></p>
@@ -462,7 +466,7 @@ r\,dr=2\pi\left(r_aB_F\varphi&#39;_a-r_bB_F\varphi&#39;_b\right).
 <td>Bessel benchmark, <span class="math inline">\(N=601\)</span>, <span
 class="math inline">\(h=0.01\)</span></td>
 <td><span
-class="math inline">\(\max|\text{FD}-\text{Bessel}|=2.35\times10^{-6}\)</span></td>
+class="math inline">\(\max\vert\text{FD}-\text{Bessel}\vert=2.35\times10^{-6}\)</span></td>
 </tr>
 <tr>
 <td>Grid refinement at <span class="math inline">\(R=40\)</span> m
@@ -526,26 +530,26 @@ class="math inline">\(V_b=0.5\)</span>:</p>
 </thead>
 <tbody>
 <tr>
-<td><span class="math inline">\(\max|\Phi|\)</span></td>
+<td><span class="math inline">\(\max\vert\Phi\vert\)</span></td>
 <td><span class="math inline">\(1.313\)</span></td>
 <td><span class="math inline">\(5.04\times10^{-3}\)</span></td>
 <td>260</td>
 </tr>
 <tr>
-<td><span class="math inline">\(\max|d\Phi/dr|\)</span></td>
+<td><span class="math inline">\(\max\vert d\Phi/dr\vert\)</span></td>
 <td><span class="math inline">\(0.2272\)</span></td>
 <td><span class="math inline">\(8.04\times10^{-4}\)</span></td>
 <td>283</td>
 </tr>
 <tr>
-<td><span
-class="math inline">\(\max|a_\Phi|=\beta|\nabla\Phi|\)</span></td>
+<td><span class="math inline">\(\max\vert
+a_\Phi\vert=\beta\vert\nabla\Phi\vert\)</span></td>
 <td><span class="math inline">\(2.27\times10^{-5}\)</span></td>
 <td><span class="math inline">\(8.04\times10^{-8}\)</span></td>
 <td>283</td>
 </tr>
 <tr>
-<td><span class="math inline">\(\max|E_r|\)</span></td>
+<td><span class="math inline">\(\max\vert E_r\vert\)</span></td>
 <td><span class="math inline">\(0.686\)</span></td>
 <td><span class="math inline">\(0.673\)</span></td>
 <td>1.02</td>
@@ -565,10 +569,6 @@ terms are <span class="math inline">\(-0.5n\)</span> at <span
 class="math inline">\(T=m_e\)</span>. The electric field is almost
 identical, since it is fixed by the charge distribution; only the scalar
 field distinguishes the masses.</p>
-<figure>
-<img src="figs/fig2_ei_ee.png" alt="Figure 2" />
-<figcaption aria-hidden="true">Figure 2</figcaption>
-</figure>
 <figure>
 <img src="figs/fig2_ei_ee.png" alt="Figure 2" />
 <figcaption aria-hidden="true">Figure 2</figcaption>
@@ -594,8 +594,8 @@ electromagnetic coupling</h3>
 <th>Case</th>
 <th><span class="math inline">\(\beta\)</span></th>
 <th><span class="math inline">\(\kappa\)</span></th>
-<th><span class="math inline">\(\max|\Phi|\)</span></th>
-<th><span class="math inline">\(\max|a_\Phi|\)</span></th>
+<th><span class="math inline">\(\max\vert\Phi\vert\)</span></th>
+<th><span class="math inline">\(\max\vert a_\Phi\vert\)</span></th>
 </tr>
 </thead>
 <tbody>
@@ -659,22 +659,22 @@ class="math inline">\(N\)</span>:</p>
 </thead>
 <tbody>
 <tr>
-<td><span class="math inline">\(\max|\Phi|\)</span></td>
+<td><span class="math inline">\(\max\vert\Phi\vert\)</span></td>
 <td>1.313</td>
 <td>1.297</td>
 </tr>
 <tr>
-<td><span class="math inline">\(\max|d\Phi/dr|\)</span></td>
+<td><span class="math inline">\(\max\vert d\Phi/dr\vert\)</span></td>
 <td>0.2272</td>
 <td>0.2244</td>
 </tr>
 <tr>
-<td><span class="math inline">\(\max|a_\Phi|\)</span></td>
+<td><span class="math inline">\(\max\vert a_\Phi\vert\)</span></td>
 <td><span class="math inline">\(2.27\times10^{-5}\)</span></td>
 <td><span class="math inline">\(2.24\times10^{-5}\)</span></td>
 </tr>
 <tr>
-<td><span class="math inline">\(\max|E_r|\)</span></td>
+<td><span class="math inline">\(\max\vert E_r\vert\)</span></td>
 <td>0.686</td>
 <td>0.529</td>
 </tr>
@@ -831,8 +831,8 @@ and the warp/wormhole route</h3>
 <p>The third GUF claim 鈥?antigravity or warp-like metric engineering
 鈥?requires negative energy. The Casimir effect provides at most <span
 class="math inline">\(\sim10^{8}\)</span> J in an optimistic
-one-cubic-metre nanolaminate, while an Alcubierre bubble of radius 10 m
-at 20 km/s requires <span
+one-cubic-metre nanolaminate, while an Alcubierre bubble [8] of radius
+10 m at 20 km/s requires <span
 class="math inline">\(\sim1.5\times10^{36}\)</span> J, a 1 m wormhole
 <span class="math inline">\(\sim1.2\times10^{44}\)</span> J, and
 antigravity at white-dwarf density <span
@@ -874,10 +874,11 @@ benchmark parameters, passes a set of numerical acceptance tests but
 fails the experimental ones. The benchmark point is excluded by
 MICROSCOPE by a factor <span
 class="math inline">\(\sim4\times10^{6}\)</span>; the
-cosine-plus-exponential model does not screen in copper; and the only
-chameleon window consistent with a plasma source is excluded by the
-quantum Casimir pressure constraint. The electron鈥損ositron case is not
-a null source: its trace is mass-weighted and changes sign at <span
+cosine-plus-exponential model does not screen in copper; and the
+candidate chameleon window consistent with a plasma source lies inside
+the quantum Casimir pressure exclusion region reported in Ref. [4]. The
+electron鈥損ositron case is not a null source: its trace is
+mass-weighted and changes sign at <span
 class="math inline">\(T=\tfrac23m_e\)</span>. The <span
 class="math inline">\(\kappa\)</span>-only case produces a field but no
 fifth force. We conclude that the model class, in its current form, is
@@ -925,6 +926,11 @@ class="math inline">\(\mu\)</span>).</p>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/radial.mjs <span class="at">--N</span> 4001 <span class="at">--R</span> 40 <span class="at">--comp</span> ee</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
+<h2 id="data-availability">Data availability</h2>
+<p>All scripts, tables, and figures are in this repository. The
+numerical results are generated by the commands in Appendix D; the
+figures by <code>paper/figures.mjs</code>. No proprietary data were
+used.</p>
 <h2 id="references">References</h2>
 <p>[1] J. Khoury and A. Weltman, “Chameleon cosmology,” <em>Phys.
 Rev. D</em> <strong>69</strong>, 044026 (2004); “Chameleon fields:
@@ -953,13 +959,9 @@ relativity,” <em>Class. Quantum Grav.</em> <strong>11</strong>, L73
 <p>[9] P. Touboul <em>et al.</em> (MICROSCOPE), “MICROSCOPE mission:
 final results of the test of the equivalence principle,” <em>Phys.
 Rev. Lett.</em> <strong>129</strong>, 121102 (2022).</p>
-<p>[10] V. A. Dzuba, V. V. Flambaum, and A. J. Mansour, “Atomic clocks
-and dark-matter signatures,” <em>Phys. Rev. D</em> (2024); exact
-bibliographic data to be completed before submission.</p>
-<blockquote>
-<p><strong>Note.</strong> Reference [10] is the only entry whose exact
-page/volume is still to be verified. The main claims do not depend on
-it.</p>
-</blockquote>
+<p>[10] V. A. Dzuba, V. V. Flambaum, and A. J. Mansour, “Constraints on
+the variation of physical constants, equivalence principle violation,
+and a fifth force from atomic experiments,” <em>Phys. Rev. D</em>
+<strong>110</strong>, 055022 (2024), arXiv:2402.09643.</p>
 </body>
 </html>

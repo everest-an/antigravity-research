@@ -1,10 +1,12 @@
 ﻿# A numerical audit and experimental exclusion of a scalar-field鈥損lasma fifth force
 
-**Draft v0.1 鈥?generated from the audit repository. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.2 鈥?ref [10] verified, data-availability statement added. All numbers are reproducible from the scripts listed in Appendix D.**
+
+*Author: [to be completed]*
 
 ## Abstract
 
-We revisit a class of models in which a light scalar field $\Phi$ couples to the trace of the plasma stress-energy tensor and to the electromagnetic invariant $F_{\mu\nu}F^{\mu\nu}$, motivated by reports of anomalous plasma-based antigravity. We develop one-dimensional planar and coaxial solvers with both fixed-particle-number and fixed-chemical-potential ensembles, and validate them against analytic Bessel solutions ($2.35\times10^{-6}$), the discrete Gauss law ($\sim6\times10^{-10}$ absolute), grid refinement, and domain-extension tests. We show that the electron鈥搃on and electron鈥損ositron cases differ through the mass-weighted trace: charge symmetry does not imply a vanishing scalar source. Separating the matter coupling $\beta$ from the electromagnetic coupling $\kappa$, we find that the $\kappa$-only case produces a scalar field but no fifth force. Mapping the model to a standard chameleon parameterization, the benchmark point $\beta=\kappa=10^{-4}$ is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$ in the unscreened limit; the cosine potential with exponential coupling exhibits no density screening (the copper density term is 28 orders of magnitude below the bare mass); and the only chameleon window consistent with a plasma source is excluded by the quantum Casimir pressure constraint. We conclude that the model, in its current form, is not a viable fifth-force candidate, and identify the conditions under which a screened model could evade the bounds.
+We revisit a class of models in which a light scalar field $\Phi$ couples to the trace of the plasma stress-energy tensor and to the electromagnetic invariant $F_{\mu\nu}F^{\mu\nu}$, motivated by reports of anomalous plasma-based antigravity. We develop one-dimensional planar and coaxial solvers with both fixed-particle-number and fixed-chemical-potential ensembles, and validate them against analytic Bessel solutions ($2.35\times10^{-6}$), the discrete Gauss law ($\sim6\times10^{-10}$ absolute), grid refinement, and domain-extension tests. We show that the electron鈥搃on and electron鈥損ositron cases differ through the mass-weighted trace: charge symmetry does not imply a vanishing scalar source. Separating the matter coupling $\beta$ from the electromagnetic coupling $\kappa$, we find that the $\kappa$-only case produces a scalar field but no fifth force. Mapping the model to a standard chameleon parameterization, the benchmark point $\beta=\kappa=10^{-4}$ is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$ in the unscreened limit; the cosine potential with exponential coupling exhibits no density screening (the copper density term is 28 orders of magnitude below the bare mass); and the candidate chameleon window consistent with a plasma source lies inside the quantum Casimir pressure exclusion region reported in Ref. [4]. We conclude that the model, in its current form, is not a viable fifth-force candidate, and identify the conditions under which a screened model could evade the bounds.
 
 ## 1. Introduction
 
@@ -53,7 +55,7 @@ Two ensembles must be distinguished:
 - **Fixed $\mu$ (open):** $\mu_s$ is held fixed; the plasma can exchange particles with a reservoir. This is the appropriate ensemble for a biased electrode.
 - **Fixed $N$ (closed):** $N_s=\int n_s\,dV$ is held fixed, and $\mu_s$ is eliminated in favour of $N_s$. The solver uses a reference density $n_{s0}$,
 $$n_s=n_{s0}\left(\frac{m_s}{m_{s,0}}\right)^{3/2}\exp\left[-\frac{m_s-m_{s,0}}{T_s}-\frac{q_s\varphi}{T_s}\right],\qquad n_{s0}=\frac{N_s}{\int S_s\,dV}, $$
-which avoids the exponential of $\mu_s/T_s$ and enforces $N_s$ exactly.
+which avoids the exponential of $\mu_s/T_s$ and enforces $N_s$ exactly. Here $S_s$ is the normalized shape factor (the exponential in eq. (7) evaluated at the reference mass), so that $\int n_s\,dV=N_s$.
 
 The two ensembles are not interchangeable. In the coaxial runs we report both; at $R=40$ m the difference in $\max|\Phi|$ is 1.3%.
 
@@ -99,7 +101,7 @@ The coaxial geometry has four regions: inner copper electrode ($0<r<a$), plasma 
 
 $$\frac1r\frac{d}{dr}\left(rB_F\frac{d\varphi}{dr}\right)\simeq\frac{1}{r_i}\frac{r_{i+1/2}B_{i+1/2}(\varphi_{i+1}-\varphi_i)-r_{i-1/2}B_{i-1/2}(\varphi_i-\varphi_{i-1})}{h^2}, $$
 
-with the axis row replaced by $4/h^2$ [8]. The discrete Gauss law is checked independently:
+with the axis row replaced by $4/h^2$. The discrete Gauss law is checked independently:
 
 $$\int\rho_q\,2\pi r\,dr=2\pi\left(r_aB_F\varphi'_a-r_bB_F\varphi'_b\right). $$
 
@@ -107,7 +109,7 @@ $$\int\rho_q\,2\pi r\,dr=2\pi\left(r_aB_F\varphi'_a-r_bB_F\varphi'_b\right). $$
 
 | Test | Result |
 |---|---|
-| Bessel benchmark, $N=601$, $h=0.01$ | $\max|\text{FD}-\text{Bessel}|=2.35\times10^{-6}$ |
+| Bessel benchmark, $N=601$, $h=0.01$ | $\max\vert\text{FD}-\text{Bessel}\vert=2.35\times10^{-6}$ |
 | Grid refinement at $R=40$ m ($h=0.02/0.01/0.005$) | $\Delta\Phi=1.17\%/0.39\%/0$; $\Delta\text{grad}=1.39\%/0.47\%/0$ |
 | Domain extension ($h=0.01$ m, $R=6/12/24/40/60$ m) | $\Delta\Phi=42.7\%/14.4\%/1.5\%/0.06\%/0$; $\Delta\text{grad}=2.2\%/0.56\%/0.05\%/0.002\%/0$ |
 | Discrete Gauss law | absolute residual $\sim6\times10^{-10}$ |
@@ -124,15 +126,13 @@ At $N=4001$, $R=40$ m, fixed $N$ ($N_e=N_i=25$), $V_b=0.5$:
 
 | Quantity | e鈥搃 | e鈦篹鈦?| Ratio |
 |---|---|---|---|
-| $\max|\Phi|$ | $1.313$ | $5.04\times10^{-3}$ | 260 |
-| $\max|d\Phi/dr|$ | $0.2272$ | $8.04\times10^{-4}$ | 283 |
-| $\max|a_\Phi|=\beta|\nabla\Phi|$ | $2.27\times10^{-5}$ | $8.04\times10^{-8}$ | 283 |
-| $\max|E_r|$ | $0.686$ | $0.673$ | 1.02 |
+| $\max\vert\Phi\vert$ | $1.313$ | $5.04\times10^{-3}$ | 260 |
+| $\max\vert d\Phi/dr\vert$ | $0.2272$ | $8.04\times10^{-4}$ | 283 |
+| $\max\vert a_\Phi\vert=\beta\vert\nabla\Phi\vert$ | $2.27\times10^{-5}$ | $8.04\times10^{-8}$ | 283 |
+| $\max\vert E_r\vert$ | $0.686$ | $0.673$ | 1.02 |
 | Discrete Gauss (relative) | $4.7\times10^{-8}$ | $1.3\times10^{-6}$ | 鈥?|
 
 The e鈦篹鈦?field is smaller by a factor 260 because the source is mass-weighted: in e鈥搃 the ion term is $\approx1834n_i$, while in e鈦篹鈦?both terms are $-0.5n$ at $T=m_e$. The electric field is almost identical, since it is fixed by the charge distribution; only the scalar field distinguishes the masses.
-
-![Figure 2](figs/fig2_ei_ee.png)
 
 ![Figure 2](figs/fig2_ei_ee.png)
 
@@ -142,7 +142,7 @@ The e鈦篹鈦?field is smaller by a factor 260 because the source is mass-weigh
 
 The planar suite separates $\beta$ (matter) from $\kappa$ (EM):
 
-| Case | $\beta$ | $\kappa$ | $\max|\Phi|$ | $\max|a_\Phi|$ |
+| Case | $\beta$ | $\kappa$ | $\max\vert\Phi\vert$ | $\max\vert a_\Phi\vert$ |
 |---|---|---|---|---|
 | Baseline | 0 | 0 | 0 | 0 |
 | A ($\kappa$ only) | 0 | $10^{-4}$ | $8.66\times10^{-7}$ | **0** |
@@ -161,10 +161,10 @@ At $R=40$ m, $N=4001$, fixed $N$:
 
 | Quantity | fixed $N$ | fixed $\mu$ |
 |---|---|---|
-| $\max|\Phi|$ | 1.313 | 1.297 |
-| $\max|d\Phi/dr|$ | 0.2272 | 0.2244 |
-| $\max|a_\Phi|$ | $2.27\times10^{-5}$ | $2.24\times10^{-5}$ |
-| $\max|E_r|$ | 0.686 | 0.529 |
+| $\max\vert\Phi\vert$ | 1.313 | 1.297 |
+| $\max\vert d\Phi/dr\vert$ | 0.2272 | 0.2244 |
+| $\max\vert a_\Phi\vert$ | $2.27\times10^{-5}$ | $2.24\times10^{-5}$ |
+| $\max\vert E_r\vert$ | 0.686 | 0.529 |
 
 The two ensembles differ by 1.3% at $R=40$; at $R=6$ they differ by 10%, because the ensemble difference is entangled with the domain truncation. This is a caution for any comparison: the domain must be large enough before the ensembles are compared.
 
@@ -230,7 +230,7 @@ Three routes remain open, all requiring a change of model rather than a change o
 
 ### 6.3 Negative energy and the warp/wormhole route
 
-The third GUF claim 鈥?antigravity or warp-like metric engineering 鈥?requires negative energy. The Casimir effect provides at most $\sim10^{8}$ J in an optimistic one-cubic-metre nanolaminate, while an Alcubierre bubble of radius 10 m at 20 km/s requires $\sim1.5\times10^{36}$ J, a 1 m wormhole $\sim1.2\times10^{44}$ J, and antigravity at white-dwarf density $\sim9\times10^{25}$ J. The gap is 17鈥?5 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times [7]. A parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. This is the subject of a companion audit.
+The third GUF claim 鈥?antigravity or warp-like metric engineering 鈥?requires negative energy. The Casimir effect provides at most $\sim10^{8}$ J in an optimistic one-cubic-metre nanolaminate, while an Alcubierre bubble [8] of radius 10 m at 20 km/s requires $\sim1.5\times10^{36}$ J, a 1 m wormhole $\sim1.2\times10^{44}$ J, and antigravity at white-dwarf density $\sim9\times10^{25}$ J. The gap is 17鈥?5 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times [7]. A parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. This is the subject of a companion audit.
 
 ![Figure 5](figs/fig5_negative_energy.png)
 
@@ -247,7 +247,7 @@ The third GUF claim 鈥?antigravity or warp-like metric engineering 鈥?requires
 
 ## 7. Conclusion
 
-The GUF scalar鈥損lasma model, as specified by its own equations and benchmark parameters, passes a set of numerical acceptance tests but fails the experimental ones. The benchmark point is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$; the cosine-plus-exponential model does not screen in copper; and the only chameleon window consistent with a plasma source is excluded by the quantum Casimir pressure constraint. The electron鈥損ositron case is not a null source: its trace is mass-weighted and changes sign at $T=\tfrac23m_e$. The $\kappa$-only case produces a field but no fifth force. We conclude that the model class, in its current form, is not a viable fifth-force candidate. A viable successor must introduce screening, non-universal coupling, or a different mechanism 鈥?not a different parameter point.
+The GUF scalar鈥損lasma model, as specified by its own equations and benchmark parameters, passes a set of numerical acceptance tests but fails the experimental ones. The benchmark point is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$; the cosine-plus-exponential model does not screen in copper; and the candidate chameleon window consistent with a plasma source lies inside the quantum Casimir pressure exclusion region reported in Ref. [4]. The electron鈥損ositron case is not a null source: its trace is mass-weighted and changes sign at $T=\tfrac23m_e$. The $\kappa$-only case produces a field but no fifth force. We conclude that the model class, in its current form, is not a viable fifth-force candidate. A viable successor must introduce screening, non-universal coupling, or a different mechanism 鈥?not a different parameter point.
 
 ## Appendix A. Numerical operators
 
@@ -273,6 +273,10 @@ node experiments/guf-plasma/convergence.mjs
 node experiments/guf-plasma/chameleon.mjs
 ```
 
+## Data availability
+
+All scripts, tables, and figures are in this repository. The numerical results are generated by the commands in Appendix D; the figures by `paper/figures.mjs`. No proprietary data were used.
+
 ## References
 
 [1] J. Khoury and A. Weltman, "Chameleon cosmology," *Phys. Rev. D* **69**, 044026 (2004); "Chameleon fields: Awaiting surprises for tests of gravity in space," *Phys. Rev. Lett.* **93**, 171104 (2004).
@@ -293,7 +297,5 @@ node experiments/guf-plasma/chameleon.mjs
 
 [9] P. Touboul *et al.* (MICROSCOPE), "MICROSCOPE mission: final results of the test of the equivalence principle," *Phys. Rev. Lett.* **129**, 121102 (2022).
 
-[10] V. A. Dzuba, V. V. Flambaum, and A. J. Mansour, "Atomic clocks and dark-matter signatures," *Phys. Rev. D* (2024); exact bibliographic data to be completed before submission.
-
-> **Note.** Reference [10] is the only entry whose exact page/volume is still to be verified. The main claims do not depend on it.
+[10] V. A. Dzuba, V. V. Flambaum, and A. J. Mansour, "Constraints on the variation of physical constants, equivalence principle violation, and a fifth force from atomic experiments," *Phys. Rev. D* **110**, 055022 (2024), arXiv:2402.09643.
 
