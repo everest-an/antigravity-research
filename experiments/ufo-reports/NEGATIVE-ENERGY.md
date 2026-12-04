@@ -98,6 +98,8 @@ DIRD 19 说所需负能量密度“on the order of the equivalent negative energ
 
 （若把 Casimir 上限换成单个 1 nm 器件的 0.43 J，差距再加 9 个数量级，即 26–44 个数量级。）
 
+数值积分（tanh 壁面的 Alcubierre 泡）给出同量级结果：见 [`results-negative-energy.md`](results-negative-energy.md)。系数因壁面 profile 差 2–3 倍，指数不变。
+
 **这张表就是“飞碟工程”的公开版本：不是差 10 倍、100 倍，是差 17–35 个数量级，而且第 2 步（储存）连提案都没有。**
 
 ## 6. 有没有已知的绕过方式
