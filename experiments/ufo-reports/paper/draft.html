@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>draft-print</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1
+id="the-negative-energy-bottleneck-an-audit-of-the-2026-uap-disclosures-and-the-aawsap-reference-documents">The
+negative-energy bottleneck: an audit of the 2026 UAP disclosures and the
+AAWSAP reference documents</h1>
+<p><strong>Draft v0.1</strong></p>
+<p><strong>ANMUNING</strong><br />
+<em>Independent Researcher</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>In 2026 the US Department of War released eight tranches of
+unidentified anomalous phenomena (UAP) records under the PURSUE program,
+including 37 Defense Intelligence Reference Documents (DIRDs)
+commissioned by the Advanced Aerospace Weapon System Applications
+(AAWSAP) program. We audit these documents and the public kinematic
+data. We find that (i) the DIRDs are theoretical reviews, not
+reverse-engineered hardware; (ii) 8 of the 37 address exotic spacetime
+or negative-energy propulsion, 7 address advanced but conventional
+propulsion, and 22 address materials, sensing, communications, or human
+factors; (iii) every exotic concept is bottlenecked on macroscopic
+negative energy: the Casimir limit is <span
+class="math inline">\(\sim10^{8}\)</span> J for an optimistic
+one-cubic-metre nanolaminate, while warp, wormhole, and antigravity
+requirements are <span class="math inline">\(10^{26}\)</span>鈥?10^{44}$
+J, a gap of 17鈥?5 orders of magnitude, and quantum inequalities forbid
+storing negative energy for macroscopic times; (iv) the strongest
+reported kinematics (Nimitz) imply <span
+class="math inline">\(\sim1100\)</span> GW and <span
+class="math inline">\(\sim4\times10^{11}\)</span> J, and Mach 60 flight
+implies <span class="math inline">\(\sim2\times10^{5}\)</span> K
+stagnation temperature and <span class="math inline">\(\sim1000\)</span>
+bar dynamic pressure, whose thermal, acoustic, and ionization signatures
+are not reported. We conclude that the public record supports a
+requirements list and a sensor protocol, not an engineering
+blueprint.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>The 2026 PURSUE releases have been widely described as “UAP
+disclosure.” They are, factually, a large release of government records:
+videos, witness reports, historical files, and technical reference
+documents. The distinction that matters for this paper is between three
+claims that are often conflated:</p>
+<ol type="1">
+<li><strong>Some objects in the records are unidentified.</strong> This
+is true by construction; “unidentified” is the definition of UAP.</li>
+<li><strong>Some records describe anomalous kinematics.</strong> This is
+a quantitative claim, testable against the data.</li>
+<li><strong>The records contain evidence of non-human technology, or an
+engineering blueprint derived from it.</strong> This is a much stronger
+claim, and it is not established by the release of documents.</li>
+</ol>
+<p>The US All-domain Anomaly Resolution Office (AARO) maintains that it
+has found no evidence of extraterrestrial technology [1,2]. That
+statement does not resolve every case; it does mean that the public
+record does not contain a verified artifact or a validated engineering
+design. This paper asks what the public record <em>does</em> contain,
+and what it would take to turn it into an engineering program.</p>
+<p>The paper is an audit, not a belief statement. Section 2 describes
+the 2026 releases and the evidence tiers. Section 3 classifies the 37
+AAWSAP DIRDs and identifies the common bottleneck. Section 4 quantifies
+that bottleneck: negative energy. Section 5 audits the reported
+kinematics and the signatures that should accompany them. Section 6
+states what would count as evidence. Section 7 concludes.</p>
+<h2 id="what-was-released">2. What was released</h2>
+<p>The PURSUE program (<code>war.gov/ufo</code>) released eight tranches
+between 8 May and 18 September 2026. The sixth tranche (18 September
+2026) contains 71 files, including 55 PDFs, 15 videos, and one audio
+recording; 67 files came from the Department of Defense and 4 from local
+law enforcement [3]. The release includes historical Project Blue Book
+material, Apollo-era records, modern infrared videos, and 37 DIRDs
+produced under AAWSAP (2008鈥?012) [3,4].</p>
+<p>The Pentagon’s own annotation is important: the DIRDs are “reference
+and synthesis products rather than as original research” and “should not
+be read as implying current validation” [3]. They are literature reviews
+commissioned to assess whether various advanced concepts are physically
+plausible, not reports of recovered hardware.</p>
+<p>We sort the material into three evidence tiers:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Material</th>
+<th>What it can support</th>
+<th>What it cannot support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Multi-sensor, calibrated data (Nimitz radar/ATFLIR; AARO
+reports)</td>
+<td>Kinematic lower bounds; signature limits</td>
+<td>Origin; exotic propulsion</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Single-sensor or multi-witness reports (JAL 1628, Bethune)</td>
+<td>Order-of-magnitude cross-checks</td>
+<td>Instrument systematics</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Anonymous leaks, testimony, interviews, books</td>
+<td>A requirements list or a narrative</td>
+<td>An engineering design</td>
+</tr>
+</tbody>
+</table>
+<p>Tier C is where most “reverse-engineering” claims live. It is also
+the tier with no chain of custody, no reproducible measurement, and no
+falsifiable prediction. A useful audit must say this plainly: <strong>a
+claim that cannot be reproduced is not a design input.</strong></p>
+<h2 id="the-dird-portfolio">3. The DIRD portfolio</h2>
+<p>The 37 DIRDs are listed in Appendix A. Their composition is
+revealing:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exotic spacetime / negative energy</td>
+<td><strong>8</strong></td>
+<td>13 warp, 14 superconductors and gravity, 15 vacuum metric
+engineering, 18 wormholes, 19 antigravity, 24 vacuum energy, 29 negative
+mass, 36 negative-energy tomography</td>
+</tr>
+<tr>
+<td>Advanced but conventional propulsion/energy</td>
+<td><strong>7</strong></td>
+<td>08 positron, 09 IEC fusion, 11 nuclear, 30/37 aneutronic fusion, 32
+ultracapacitors, 33 MHD</td>
+</tr>
+<tr>
+<td>Materials, sensing, communications, human factors, strategy</td>
+<td><strong>22</strong></td>
+<td>metallic glasses, programmable matter, metamaterials, HFGW
+communications, hypersonic tracking, biosensors, Drake equation</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figs/fig1_portfolio.png" alt="Figure 1" />
+<figcaption aria-hidden="true">Figure 1</figcaption>
+</figure>
+<p><strong>Figure 1.</strong> Composition of the 37 AAWSAP DIRDs. Only 8
+address the exotic spacetime/negative-energy channel; the majority are
+conventional aerospace research.</p>
+<p>If the program had recovered a working non-human craft, one would
+expect the technical effort to concentrate on materials, power, and
+navigation of that craft. Instead, the portfolio is broad: metallic
+glasses, biosensors, quantum computing, cockpit design, and a
+statistical Drake equation. This is what a <strong>technology-assessment
+program</strong> looks like, not what a reverse-engineering program
+looks like. That inference is not proof 鈥?classified work could exist
+elsewhere 鈥?but it is the correct reading of the public set.</p>
+<p>The exotic subset reduces to a single chain:</p>
+<ol type="1">
+<li><strong>Negative-energy source.</strong> Casimir effect, squeezed
+light, moving mirrors.</li>
+<li><strong>Storage.</strong> Long duration, large volume,
+controllable.</li>
+<li><strong>Field shaping.</strong> A thin shell or throat with the
+required metric.</li>
+<li><strong>Thrust/coupling.</strong> The craft follows the bubble.</li>
+<li><strong>Power and heat.</strong> GW鈥揟W levels, with waste
+heat.</li>
+</ol>
+<p>Step 1 exists only at microscopic scales (Section 4). Step 2 has no
+proposal in any of the 37 documents. Steps 3鈥? are metric solutions and
+concept drawings. The chain is only as strong as its weakest link, and
+the weakest link is the first.</p>
+<h2 id="the-negative-energy-bottleneck">4. The negative-energy
+bottleneck</h2>
+<h3 id="what-the-laboratory-can-produce">4.1 What the laboratory can
+produce</h3>
+<p>The Casimir energy per unit area of two parallel plates at separation
+<span class="math inline">\(d\)</span> is</p>
+<p><span class="math display">\[\frac{E}{A}=-\frac{\pi^2\hbar
+c}{720\,d^3}. \]</span></p>
+<p>For <span class="math inline">\(d=1\)</span> nm, <span
+class="math inline">\(E/A=-0.43\)</span> J/m<span
+class="math inline">\(^2\)</span>; a one-cubic-metre stack of <span
+class="math inline">\(10^9\)</span> layers would store <span
+class="math inline">\(\sim4\times10^8\)</span> J in the ideal case. The
+corresponding pressure is</p>
+<p><span class="math display">\[P=-\frac{\pi^2\hbar
+c}{240\,d^4}\approx-1.3\ \text{GPa}, \]</span></p>
+<p>above the yield strength of ordinary steel (<span
+class="math inline">\(\sim0.5\)</span> GPa): the stack would collapse.
+At <span class="math inline">\(d=3\)</span> nm the pressure is <span
+class="math inline">\(\sim16\)</span> MPa and the stack energy is <span
+class="math inline">\(\sim5\times10^6\)</span> J. The laboratory-scale
+budget is therefore <span class="math inline">\(10^6\)</span>鈥?10^8$ J,
+and it is static boundary energy, not a freely extractable fuel.</p>
+<p>Squeezed light produces transient negative energy at nJ鈥撀礘 levels;
+moving mirrors produce negative fluxes at even smaller totals. None of
+these is a macroscopic source.</p>
+<h3 id="what-the-concepts-require">4.2 What the concepts require</h3>
+<p>For an Alcubierre bubble of radius <span
+class="math inline">\(R\)</span> and speed <span
+class="math inline">\(v\)</span>,</p>
+<p><span
+class="math display">\[E_{\mathrm{warp}}\sim-\frac{v^2}{c^2}\frac{c^4}{G}R.
+\]</span></p>
+<p>A numerical integration with a <span
+class="math inline">\(\tanh\)</span> wall profile gives <span
+class="math inline">\(1.5\times10^{36}\)</span> J for <span
+class="math inline">\(R=10\)</span> m, <span
+class="math inline">\(v=20\)</span> km/s, wall thickness <span
+class="math inline">\(\delta=1\)</span> m; <span
+class="math inline">\(3.4\times10^{42}\)</span> J at <span
+class="math inline">\(0.1c\)</span>. A traversable wormhole of throat
+radius <span class="math inline">\(b\)</span> requires</p>
+<p><span
+class="math display">\[E_{\mathrm{wormhole}}\sim-\frac{c^4}{G}b\approx-1.2\times10^{44}\left(\frac{b}{1\
+\text{m}}\right)\ \text{J}, \]</span></p>
+<p>about the rest energy of Jupiter for <span
+class="math inline">\(b=1\)</span> m. Antigravity at white-dwarf or
+neutron-star density requires <span
+class="math inline">\(9\times10^{25}\)</span> or <span
+class="math inline">\(9\times10^{33}\)</span> J per cubic metre.</p>
+<figure>
+<img src="figs/fig2_negative_energy.png" alt="Figure 2" />
+<figcaption aria-hidden="true">Figure 2</figcaption>
+</figure>
+<p><strong>Figure 2.</strong> Negative-energy ledger. The optimistic
+Casimir limit is <span class="math inline">\(4.3\times10^8\)</span> J;
+the targets span <span class="math inline">\(10^{26}\)</span>鈥?10^{44}$
+J. The vertical axis is logarithmic.</p>
+<p>The gap is 17鈥?5 orders of magnitude. A parameter sweep over <span
+class="math inline">\(R\in[10^{-3},10^{2}]\)</span> m, <span
+class="math inline">\(v\in[1,2\times10^4]\)</span> m/s, and <span
+class="math inline">\(\delta/R\in[0.01,1]\)</span> finds no macroscopic
+corner: even a 1 mm bubble at 1 m/s is <span
+class="math inline">\(10^{14}\)</span> times above the Casimir bound. To
+reach <span class="math inline">\(10^8\)</span> J, the bubble radius
+must be <span class="math inline">\(\sim10^{-17}\)</span> m, a
+subnuclear scale where the classical metric description fails.</p>
+<h3 id="why-the-gap-cannot-be-stored">4.3 Why the gap cannot be
+“stored”</h3>
+<p>The Ford鈥揜oman quantum inequality bounds the sampled negative
+energy density by</p>
+<p><span
+class="math display">\[\int\rho(t)f(t)\,dt\gtrsim-\frac{C}{\tau^4},
+\]</span></p>
+<p>with <span class="math inline">\(\tau\)</span> the sampling time and
+<span class="math inline">\(C\sim10^{-2}\)</span> in natural units [5].
+The bound makes negative energy inversely proportional to the fourth
+power of the duration: stronger pulses must be shorter, larger regions
+must be weaker. There is no known way to accumulate a macroscopic
+reservoir and then use it. This is why the Casimir stack is not a fuel
+tank: its negative energy is a boundary-condition effect, and any
+attempt to move or focus it costs positive energy.</p>
+<h2 id="reported-kinematics-and-the-missing-signatures">5. Reported
+kinematics and the missing signatures</h2>
+<p>The strongest public kinematic analysis is that of Knuth, Powell, and
+Reali [6]. For the 2004 Nimitz encounter they estimate accelerations of
+5370鈥?950 <span class="math inline">\(g\)</span> from radar, 150鈥?50
+<span class="math inline">\(g\)</span> from the pilot’s visual report,
+and <span class="math inline">\(75.9\pm0.2\,g\)</span> from the ATFLIR
+video. For a 1000 kg craft at 5370 <span
+class="math inline">\(g\)</span>, the peak power is <span
+class="math inline">\(\sim1100\)</span> GW and the total energy <span
+class="math inline">\(\sim4.3\times10^{11}\)</span> J; the craft reaches
+<span class="math inline">\(\sim\)</span>Mach 60 during the descent
+[6].</p>
+<p>These numbers are lower bounds, and the radar data are not public;
+the ATFLIR value (76 <span class="math inline">\(g\)</span>) is high but
+not impossible for a missile. The point of the audit is not that the
+craft is alien; it is that the reported numbers have consequences:</p>
+<ul>
+<li><strong>Conventional propulsion</strong> would produce a heat
+signature, an exhaust plume, and a sonic boom. None is reported.</li>
+<li><strong>Photon propulsion</strong> would require <span
+class="math inline">\(P=Fc\approx1.6\times10^{16}\)</span> W for the
+same thrust, brighter than the conventional estimate by four orders of
+magnitude.</li>
+<li><strong>Mach 60 in the lower atmosphere</strong> implies a
+stagnation temperature <span
+class="math inline">\(T=T_0(1+\tfrac{\gamma-1}{2}M^2)\approx2\times10^{5}\)</span>
+K and a dynamic pressure <span class="math inline">\(q=\tfrac12\rho
+v^2\approx10^{8}\)</span> Pa (1000 bar). The air would be ionized,
+leaving a plasma trail and a strong acoustic signature.</li>
+<li><strong>Metric engineering</strong> would require the negative
+energy of Section 4.</li>
+</ul>
+<p>The absence of these signatures is itself a constraint. It does not
+prove misidentification; it means that the reported kinematics and the
+reported absence of signatures cannot both be explained by a
+conventional craft, and that an exotic explanation must pay the
+negative-energy bill.</p>
+<h2 id="what-would-count-as-evidence">6. What would count as
+evidence</h2>
+<p>The public record is not sufficient to settle the origin question. It
+is sufficient to specify what would. We propose three tiers of evidence,
+in increasing order of strength:</p>
+<ol type="1">
+<li><strong>Multi-sensor kinematic evidence.</strong> Calibrated radar,
+multi-band infrared, optical, acoustic, seismic, magnetometer,
+gamma/neutron, and gravitational-wave data, with a common time base. A
+single video is not enough; a single witness is not enough.</li>
+<li><strong>Material evidence.</strong> A recovered sample with a
+documented chain of custody, measured isotope ratios inconsistent with
+terrestrial or meteoritic abundances, and a microstructure that can be
+reproduced or at least independently characterized. “Element 115” is not
+such evidence: the known moscovium isotopes have half-lives of
+milliseconds to seconds, and no stable isotope exists [7].</li>
+<li><strong>A laboratory demonstration of the enabling physics.</strong>
+Macroscopic negative energy, negative inertial mass, or a
+metric-engineering effect with a measured frame-dragging/lensing
+signature. This is the only tier that would turn a requirements list
+into an engineering program.</li>
+</ol>
+<p>The first tier is achievable with existing instruments. The second
+requires an artifact. The third requires a new physics result. The
+public DIRDs provide none of the three.</p>
+<h2 id="conclusion">7. Conclusion</h2>
+<p>The 2026 PURSUE releases are a substantial public archive, and they
+deserve careful reading. They do not contain an engineering blueprint.
+The 37 AAWSAP DIRDs are theoretical reviews; the exotic subset is
+bottlenecked on negative energy; the laboratory limit is <span
+class="math inline">\(10^6\)</span>鈥?10^8$ J, while warp, wormhole, and
+antigravity require <span
+class="math inline">\(10^{26}\)</span>鈥?10^{44}$ J; and the reported
+UAP kinematics imply GW鈥揚W power and Mach-60 thermal loads whose
+signatures are not reported.</p>
+<p>The public record supports two constructive conclusions. First, the
+phenomenology should be treated as a <strong>sensor and signature
+problem</strong>, not as a reverse-engineering problem. Second, the only
+engineering path that could change the conclusion is a laboratory
+demonstration of macroscopic negative energy (or an equivalent
+metric-engineering effect). Until then, “UAP engineering” is a
+requirements list, not a design.</p>
+<h2 id="appendix-a.-the-37-dirds">Appendix A. The 37 DIRDs</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title (abbreviated)</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Metallic glasses</td>
+<td>materials</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Programmable matter</td>
+<td>materials</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Pulsed high-power microwave sources</td>
+<td>power/DEW</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Biomaterials</td>
+<td>bio</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Materials for advanced platforms</td>
+<td>materials</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Space access</td>
+<td>strategy</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Invisibility cloaking</td>
+<td>EM/optics</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Positron propulsion</td>
+<td>propulsion</td>
+</tr>
+<tr>
+<td>09</td>
+<td>IEC fusion</td>
+<td>fusion</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Metallic spintronics</td>
+<td>materials</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Advanced nuclear propulsion</td>
+<td>nuclear</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Controlling external devices</td>
+<td>control</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Warp drive / extra dimensions</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Superconductors and gravity</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Vacuum metric engineering</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Quantum entanglement communication</td>
+<td>quantum</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Maverick versus corporate inventor</td>
+<td>strategy</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Wormholes / negative energy</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Antigravity</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Biosensors / BioMEMS</td>
+<td>bio</td>
+</tr>
+<tr>
+<td>21</td>
+<td>HFGW communications</td>
+<td>comms</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Metamaterials</td>
+<td>materials</td>
+</tr>
+<tr>
+<td>23</td>
+<td>High-energy laser weapons</td>
+<td>DEW</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Quantum vacuum energy</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Statistical Drake equation</td>
+<td>astrobiology</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Anomalous field effects on tissue</td>
+<td>bio</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Laser lightcraft</td>
+<td>propulsion</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Cockpits</td>
+<td>human factors</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Negative mass propulsion</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Aneutronic fusion</td>
+<td>fusion</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Hypersonic tracking</td>
+<td>sensing</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Ultracapacitors</td>
+<td>energy storage</td>
+</tr>
+<tr>
+<td>33</td>
+<td>MHD air-breathing propulsion</td>
+<td>propulsion</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Cognitive limits on multi-UAV control</td>
+<td>human factors</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Quantum computing / organic molecules</td>
+<td>quantum</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Negative-energy tomography</td>
+<td><strong>exotic</strong></td>
+</tr>
+<tr>
+<td>37</td>
+<td>Aneutronic fusion II</td>
+<td>fusion</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-b.-calculations">Appendix B. Calculations</h2>
+<ul>
+<li>Casimir: eqs. (1)鈥?2); stack energy <span
+class="math inline">\(E_{\mathrm{stack}}=E_A H/d\)</span> for height
+<span class="math inline">\(H=1\)</span> m and area 1 m<span
+class="math inline">\(^2\)</span>.</li>
+<li>Warp: eq. (3), numerically integrated with <span
+class="math inline">\(f(r)=\tfrac12[1-\tanh((r-R)/\delta)]\)</span>; see
+<code>results-warp-sweep.md</code>.</li>
+<li>Wormhole: eq. (4); <span
+class="math inline">\(c^4/G=1.21\times10^{44}\)</span> J/m.</li>
+<li>Antigravity: <span class="math inline">\(\rho c^2V\)</span> for
+<span class="math inline">\(\rho=10^9\)</span> (white dwarf) and <span
+class="math inline">\(10^{17}\)</span> kg/m<span
+class="math inline">\(^3\)</span> (neutron star), <span
+class="math inline">\(V=1\)</span> m<span
+class="math inline">\(^3\)</span>.</li>
+<li>Mach 60: <span class="math inline">\(T=T_0(1+0.2M^2)\)</span> with
+<span class="math inline">\(T_0=288\)</span> K; <span
+class="math inline">\(q=\tfrac12\rho v^2\)</span> with <span
+class="math inline">\(\rho=0.5\)</span> kg/m<span
+class="math inline">\(^3\)</span> at 8.5 km.</li>
+</ul>
+<h2 id="appendix-c.-reproducibility">Appendix C. Reproducibility</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/ufo-reports/negative-energy.mjs</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/ufo-reports/warp-sweep.mjs</span></code></pre></div>
+<p>The DIRD texts were extracted from the public archive.org OCR of the
+37 documents.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>The author thanks the open-source scientific community for the tools
+used in this work (Node.js, Pandoc, PyMuPDF). This research received no
+external funding.</p>
+<h2 id="data-availability">Data availability</h2>
+<p>All scripts, tables, and figures are in this repository; the DIRD
+texts are public. No proprietary data were used.</p>
+<h2 id="references">References</h2>
+<p>[1] AARO, <em>Fiscal Year 2024 Consolidated Annual Report on UAP</em>
+(2024); <em>FY2025 Consolidated Annual Report</em> (2025);
+<em>Historical Record Report Vol. 1</em> (2024).</p>
+<p>[2] AARO public homepage, statement that the Department has found no
+evidence of extraterrestrial technology (accessed 2026).</p>
+<p>[3] CBS News, “Pentagon releases more UFO files, including documents
+on secretive government program,” 18 September 2026.</p>
+<p>[4] PURSUE release page, <code>https://www.war.gov/ufo/</code> (eight
+tranches, 8 May鈥?8 September 2026).</p>
+<p>[5] L. H. Ford and T. A. Roman, “Quantum field theory constrains
+traversable wormhole geometries,” <em>Phys. Rev. D</em>
+<strong>53</strong>, 5496 (1996).</p>
+<p>[6] K. H. Knuth, R. M. Powell, and P. A. Reali, “Estimating flight
+characteristics of anomalous unidentified aerial vehicles,”
+<em>Entropy</em> <strong>21</strong>, 939 (2019).</p>
+<p>[7] <em>The Skeptic</em>, “The Strange Case of Bob Lazar”;
+HowStuffWorks, “Bob Lazar, UFO Hoaxster.” The known moscovium isotopes
+have half-lives of milliseconds to seconds.</p>
+<p>[8] M. Alcubierre, “The warp drive: hyper-fast travel within general
+relativity,” <em>Class. Quantum Grav.</em> <strong>11</strong>, L73
+(1994).</p>
+</body>
+</html>
