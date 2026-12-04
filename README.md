@@ -4,6 +4,15 @@
 
 给出机制、给出数字、给出判据。没有"未解之谜"，只有"还没算"。
 
+## 论文
+
+两篇独立的英文研究稿（作者 ANMUNING），均为负结果/约束审计：
+
+- [GUF 等离子体第五力](experiments/guf-plasma/paper/draft.md) — 数值审计 + 实验排除；arXiv `gr-qc`。
+- [先进推进的负能量约束](experiments/advanced-propulsion/paper/draft.md) — 37 份 AAWSAP DIRD 审计；arXiv `gr-qc`。
+
+标题、状态、导出文件见 [`PAPERS.md`](PAPERS.md)。
+
 ![Searl SEG 模型](assets/searl-seg-light.png)
 
 ## 实验
