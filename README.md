@@ -66,6 +66,7 @@ node experiments/guf-plasma/solver.mjs
 公开来源（AARO 年报、Nimitz 定量分析）的约束审计，不是外星技术证据。
 
 - 审计：[`AUDIT.md`](experiments/ufo-reports/AUDIT.md)（证据分级、~1100 GW 功率、Mach 60 热/音爆约束、Lazar 与访谈文本的证据标准）
+- DIRD 审计：[`DIRD-AUDIT.md`](experiments/ufo-reports/DIRD-AUDIT.md)（2026 PURSUE 的 37 份 AAWSAP 理论综述：曲速/虫洞/反重力/负质量都卡在负能量）
 
 ## 工具
 
