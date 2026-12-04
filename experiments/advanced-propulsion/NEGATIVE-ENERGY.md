@@ -119,7 +119,7 @@ DIRD 19 说所需负能量密度“on the order of the equivalent negative energ
 2. 实验室上限约 $10^8$ J（一立方米纳米层叠 Casimir 结构）；目标从 $10^{26}$ 到 $10^{44}$ J。
 3. 差距 17–35 个数量级（按单器件算是 26–44 个数量级）。
 4. 没有已知的储存方案；量子不等式禁止“攒负能量”。
-5. 所以 DIRD 的“engineering logic”停在第一环；再多的 UAP 视频也不能替代这一步。
+5. 所以 DIRD 的“engineering logic”停在第一环；再多的公开视频也不能替代这一步。
 
 ## 8. 参考
 

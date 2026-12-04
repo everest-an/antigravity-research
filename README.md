@@ -67,23 +67,15 @@ node experiments/guf-plasma/solver.mjs
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 
-### `experiments/ufo-reports` — 公开报告的技术审计
-
-对公开运动学与 AAWSAP 文件做约束分析；只记录可复算的量，不作来源判断。
-
-- 审计：[`AUDIT.md`](experiments/ufo-reports/AUDIT.md)（证据分级、~1100 GW 功率、Mach 60 热/音爆约束）
-- DIRD 审计：[`DIRD-AUDIT.md`](experiments/ufo-reports/DIRD-AUDIT.md)（37 份 AAWSAP 理论综述：曲速/虫洞/反重力/负质量都卡在负能量）
-- 37 份矩阵：[`DIRD-MATRIX.md`](experiments/ufo-reports/DIRD-MATRIX.md)（8 份高相关、7 份常规推进、22 份材料/传感/人因；五步工程链第一步断）
-- 负能量账本：[`NEGATIVE-ENERGY.md`](experiments/ufo-reports/NEGATIVE-ENERGY.md)（Casimir 上限 ~$10^8$ J vs 目标 $10^{26}$–$10^{44}$ J；差 17–35 个数量级）
-- 负能量数值：[`results-negative-energy.md`](experiments/ufo-reports/results-negative-energy.md)（Casimir 压力/层叠、tanh 壁面曲速积分、差距表；`negative-energy.mjs`）
-- 曲速扫描：[`results-warp-sweep.md`](experiments/ufo-reports/results-warp-sweep.md)（$R=1$ mm、$v=1$ m/s 仍差 $10^{14}$；只有 $R\sim10^{-17}$ m 才接近实验室上限）
-
 ### `experiments/advanced-propulsion` — 先进推进的负能量约束
 
-纯技术审计：37 份 AAWSAP DIRD 的分类与负能量需求；不涉及 UAP/外星叙事。
+纯技术审计：37 份 AAWSAP DIRD 的分类与负能量需求；只记录可复算的量。
 
 - 论文：[`paper/draft.md`](experiments/advanced-propulsion/paper/draft.md)（英文初稿，作者 ANMUNING）
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/advanced-propulsion/paper/ARXIV.md)（gr-qc + physics.pop-ph；投稿包 `paper/arxiv-submission.zip`）
+- 负能量账本：[`NEGATIVE-ENERGY.md`](experiments/advanced-propulsion/NEGATIVE-ENERGY.md)（Casimir 上限 ~$10^8$ J vs 目标 $10^{26}$–$10^{44}$ J；差 17–35 个数量级）
+- 负能量数值：[`results-negative-energy.md`](experiments/advanced-propulsion/results-negative-energy.md)（Casimir 压力/层叠、tanh 壁面曲速积分；`negative-energy.mjs`）
+- 曲速扫描：[`results-warp-sweep.md`](experiments/advanced-propulsion/results-warp-sweep.md)（$R=1$ mm、$v=1$ m/s 仍差 $10^{14}$；只有 $R\sim10^{-17}$ m 才接近实验室上限）
 - 导出：`draft.docx`、`draft.tex`、`draft.html`
 
 ## 工具
@@ -104,8 +96,7 @@ antigravity-research/
 │   ├── searl-seg/          模型、构建、模拟、页面、史料、论文、定理与证书
 │   ├── gravity-controller/ 交互实验台 + 能量账单注记
 │   ├── guf-plasma/         标量场—等离子体模型 + 一维求解器
-│   ├── ufo-reports/        公开报告的技术审计（只记录可复算的量）
-│   └── advanced-propulsion/ 先进推进的负能量约束（论文）
+│   └── advanced-propulsion/ 先进推进的负能量约束（论文 + 数值）
 ├── assets/                 索引图
 ├── METHOD.md               七步审计法（可复用）
 ├── PROJECTS.md             两个实验拆成 5 个子项目

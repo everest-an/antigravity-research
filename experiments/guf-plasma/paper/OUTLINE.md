@@ -102,13 +102,13 @@ We revisit a class of models in which a light scalar field couples to the trace 
 - **负结果/基础物理**：*Foundations of Physics*。
 - **不建议**：Nature/Science——没有正信号，也没有普适的新定理。
 
-## 7.  companion paper（可选）
+## 7.  companion paper（已完成）
 
-**《2026 UAP 公开文件与负能量瓶颈：AAWSAP/DIRD 审计》**
+**《Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWSAP reference documents》**
 
-- 证据分级、Nimitz 功率、Mach 60 热/音爆、37 份 DIRD 矩阵、负能量账本。
-- 目标：预印本 + 科学政策/怀疑论刊物；不是物理期刊的正刊。
-- 与主论文共享“负能量账本”一节，但受众不同。
+- 37 份 AAWSAP DIRD 的分类、负能量需求、量子不等式。
+- 纯技术审计，不涉及来源判断；见 `experiments/advanced-propulsion/paper/`。
+- 目标：arXiv gr-qc + physics.pop-ph。
 
 ## 8. 一句话
 
