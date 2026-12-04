@@ -1,5 +1,7 @@
 # GUF v1.0 · 屏蔽路线的 go/no-go
 
+> **后续更新：** 本文给出的 $M\sim10^{-15}$ GeV 窗口在 `CONSTRAINTS.md` 中被 arXiv:2405.14638 的 Fig. 1b 排除（落在 Quantum Casimir pressure 区）。本文保留为计算过程记录；结论以 `CONSTRAINTS.md` 为准。
+
 ## 0. 先修正上一轮的一个错误
 
 上一轮我说“等离子体作为标量源比探测阈值低 45 个数量级”。**这个数是错的。** 我用了介质内部的场 $\phi\sim\beta\rho L^2/M_{\rm Pl}$，但实验测的是**有限等离子体质量在外部产生的场**。正确公式是
