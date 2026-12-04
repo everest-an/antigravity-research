@@ -63,7 +63,8 @@ node experiments/guf-plasma/solver.mjs
 - 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 实验排除；投稿前缺口）
 - e–i vs e⁺e⁻：[`results-ee.md`](experiments/guf-plasma/results-ee.md)（e⁺e⁻ 场小 260 倍；电荷对称 ≠ 源为零）
 - chameleon 线性化：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、中心场 0.65；全非线性待做）
-- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.2；5 张 SVG 图在 `paper/figs/`）
+- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.3，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
+- arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 
 ### `experiments/ufo-reports` — UAP 报告物理审计
