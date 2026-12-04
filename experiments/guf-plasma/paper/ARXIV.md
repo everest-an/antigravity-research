@@ -47,6 +47,8 @@ CC BY 4.0 (recommended for maximum reuse; the repository is MIT-licensed for cod
 
 ## Files to upload
 
+A pre-built bundle is available at `paper/arxiv-submission.zip` (contains `draft.tex` and `figs/*.png`). Alternatively, upload:
+
 - `draft.tex`
 - `figs/fig1_geometry.png`
 - `figs/fig2_ei_ee.png`
