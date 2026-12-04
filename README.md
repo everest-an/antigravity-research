@@ -69,6 +69,7 @@ node experiments/guf-plasma/solver.mjs
 - DIRD 审计：[`DIRD-AUDIT.md`](experiments/ufo-reports/DIRD-AUDIT.md)（2026 PURSUE 的 37 份 AAWSAP 理论综述：曲速/虫洞/反重力/负质量都卡在负能量）
 - 37 份矩阵：[`DIRD-MATRIX.md`](experiments/ufo-reports/DIRD-MATRIX.md)（8 份高相关、7 份常规推进、22 份材料/传感/人因；五步工程链第一步断）
 - 负能量账本：[`NEGATIVE-ENERGY.md`](experiments/ufo-reports/NEGATIVE-ENERGY.md)（Casimir 上限 ~$10^8$ J vs 目标 $10^{26}$–$10^{44}$ J；差 17–35 个数量级）
+- 负能量数值：[`results-negative-energy.md`](experiments/ufo-reports/results-negative-energy.md)（Casimir 压力/层叠、tanh 壁面曲速积分、差距表；`negative-energy.mjs`）
 
 ## 工具
 
