@@ -1,8 +1,9 @@
 # A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
 
-**Draft v0.2 — ref [10] verified, data-availability statement added. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.3 — author and submission metadata added. All numbers are reproducible from the scripts listed in Appendix D.**
 
-*Author: [to be completed]*
+**ANMUNING**  
+*Independent Researcher*
 
 ## Abstract
 
@@ -272,6 +273,10 @@ node experiments/guf-plasma/radial.mjs --N 4001 --R 40 --comp ee
 node experiments/guf-plasma/convergence.mjs
 node experiments/guf-plasma/chameleon.mjs
 ```
+
+## Acknowledgements
+
+The author thanks the open-source scientific community for the tools used in this work (Node.js, Pandoc, and PyMuPDF), and acknowledges the public data and software cited in the text. This research received no external funding.
 
 ## Data availability
 
