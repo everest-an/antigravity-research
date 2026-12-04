@@ -97,3 +97,22 @@ for (const M of [1e-18, 1e-17, 1e-16, 3e-16, 1e-15, 3e-15, 1e-14, 1e-13, 1e-12])
     `${M.toExponential(1)}  ${s.uPl.toExponential(2)}  ${s.phiPl.toExponential(2)}  ${s.dR.toExponential(2)}  ${s.rangeM.toExponential(2)}  ${res.toExponential(2)}`,
   );
 }
+
+// ---- Ratra-Peebles n=1: V = Λ^5 / φ ----
+// 用于和 Fischer, Käding, Pitschmann 2024 (arXiv:2405.14638) 的 (Λ, M_c) 约束图对接
+console.log("\nRatra-Peebles n=1, beta=10 (M_c=0.1 M_Pl):");
+console.log("Λ(GeV)     Λ(eV)     φ_pl/M_Pl   ΔR/R       range(m)   electrode residual");
+for (const LAM of [2.4e-12, 1e-13, 1e-14, 1e-15, 3e-16, 1e-16]) {
+  const phi = (rho) => Math.sqrt(Math.pow(LAM, 5) * MPL / (10 * rho));
+  const m2 = (rho) => {
+    const p = phi(rho);
+    return (2 * 10 * rho) / (MPL * p) + (100 * rho) / (MPL * MPL);
+  };
+  const pp = phi(RHO_PL_CU);
+  const pc = phi(RHO_CU);
+  const dR = (pp - pc) / (6 * 10 * MPL * phiN);
+  const m = Math.sqrt(m2(RHO_PL_CU));
+  console.log(
+    `${LAM.toExponential(1)}  ${(LAM * 1e9).toExponential(1)}  ${(pp / MPL).toExponential(2)}  ${dR.toExponential(2)}  ${((1 / m) * 1.971e-16).toExponential(2)}  ${(1.48e-6 * dR).toExponential(2)}`,
+  );
+}
