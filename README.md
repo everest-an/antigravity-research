@@ -67,6 +67,7 @@ node experiments/guf-plasma/solver.mjs
 
 - 审计：[`AUDIT.md`](experiments/ufo-reports/AUDIT.md)（证据分级、~1100 GW 功率、Mach 60 热/音爆约束、Lazar 与访谈文本的证据标准）
 - DIRD 审计：[`DIRD-AUDIT.md`](experiments/ufo-reports/DIRD-AUDIT.md)（2026 PURSUE 的 37 份 AAWSAP 理论综述：曲速/虫洞/反重力/负质量都卡在负能量）
+- 37 份矩阵：[`DIRD-MATRIX.md`](experiments/ufo-reports/DIRD-MATRIX.md)（8 份高相关、7 份常规推进、22 份材料/传感/人因；五步工程链第一步断）
 
 ## 工具
 
