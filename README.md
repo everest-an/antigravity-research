@@ -60,6 +60,7 @@ node experiments/guf-plasma/solver.mjs
 - 验收扫描：[`results-convergence.md`](experiments/guf-plasma/results-convergence.md)（网格/边界/电荷；第五力排除）
 - 屏蔽 go/no-go：[`SCREENING.md`](experiments/guf-plasma/SCREENING.md)（$M\sim10^{-15}$ GeV 窗口；电极屏蔽 $10^{-9}$，等离子体占优 5 倍）
 - 约束叠图：[`CONSTRAINTS.md`](experiments/guf-plasma/CONSTRAINTS.md)（超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭）
+- 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 实验排除；投稿前缺口）
 
 ### `experiments/ufo-reports` — UAP 报告物理审计
 
