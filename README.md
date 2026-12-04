@@ -77,6 +77,8 @@ node experiments/guf-plasma/solver.mjs
 - 负能量账本：[`NEGATIVE-ENERGY.md`](experiments/ufo-reports/NEGATIVE-ENERGY.md)（Casimir 上限 ~$10^8$ J vs 目标 $10^{26}$–$10^{44}$ J；差 17–35 个数量级）
 - 负能量数值：[`results-negative-energy.md`](experiments/ufo-reports/results-negative-energy.md)（Casimir 压力/层叠、tanh 壁面曲速积分、差距表；`negative-energy.mjs`）
 - 曲速扫描：[`results-warp-sweep.md`](experiments/ufo-reports/results-warp-sweep.md)（$R=1$ mm、$v=1$ m/s 仍差 $10^{14}$；只有 $R\sim10^{-17}$ m 才接近实验室上限）
+- Companion paper：[`paper/draft.md`](experiments/ufo-reports/paper/draft.md)（英文初稿：2026 PURSUE / 37 DIRD / 负能量账本）
+- arXiv 元数据：[`paper/ARXIV.md`](experiments/ufo-reports/paper/ARXIV.md)（physics.pop-ph + gr-qc；投稿包 `paper/arxiv-submission.zip`）
 
 ## 工具
 
