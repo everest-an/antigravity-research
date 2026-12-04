@@ -37,7 +37,7 @@ The corpus is broad. It includes metallic glasses, programmable matter, metamate
 | Advanced but conventional propulsion/energy | **7** | 08, 09, 11, 30, 32, 33, 37 |
 | Materials, sensing, communications, human factors, strategy | **22** | the remainder |
 
-![Figure 1](figs/fig1_portfolio.svg)
+![](figs/fig1_portfolio.svg)
 
 **Figure 1.** Composition of the 37 AAWSAP DIRDs. Only 8 address the exotic spacetime/negative-energy channel; the majority are conventional aerospace research.
 
@@ -79,7 +79,7 @@ $$E_{\rm wormhole}\sim-\frac{c^4}{G}b\approx-1.2\times10^{44}\left(\frac{b}{1\ \
 
 about the rest energy of Jupiter for $b=1$ m. Antigravity at white-dwarf or neutron-star density requires $9\times10^{25}$ or $9\times10^{33}$ J per cubic metre.
 
-![Figure 2](figs/fig2_negative_energy.svg)
+![](figs/fig2_negative_energy.svg)
 
 **Figure 2.** Negative-energy ledger. The optimistic Casimir limit is $4.3\times10^8$ J; the targets span $10^{26}$–$10^{44}$ J. The vertical axis is logarithmic.
 

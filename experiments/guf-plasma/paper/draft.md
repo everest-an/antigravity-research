@@ -86,7 +86,7 @@ $$\frac1r\frac{d}{dr}\left(rB_F\frac{d\varphi}{dr}\right)=-\rho_q, \tag{13}$$
 
 $$\frac1r\frac{d}{dr}\left(r\frac{d\Phi}{dr}\right)=V_{,\Phi}-\frac12B_{F,\Phi}\varphi'^2+\sum_s\alpha_sn_s\left(m_s-\tfrac32T_s\right). \tag{14}$$
 
-![Figure 1](figs/fig1_geometry.svg)
+![](figs/fig1_geometry.svg)
 
 **Figure 1.** Coaxial geometry (regions I–IV) and the scalar profile $\Phi(r)$ for the electron–ion benchmark at $R=40$ m. The profile is drawn from the sample values in the JSON output of `radial.mjs`.
 
@@ -135,7 +135,7 @@ At $N=4001$, $R=40$ m, fixed $N$ ($N_e=N_i=25$), $V_b=0.5$:
 
 The e⁺e⁻ field is smaller by a factor 260 because the source is mass-weighted: in e–i the ion term is $\approx1834n_i$, while in e⁺e⁻ both terms are $-0.5n$ at $T=m_e$. The electric field is almost identical, since it is fixed by the charge distribution; only the scalar field distinguishes the masses.
 
-![Figure 2](figs/fig2_ei_ee.svg)
+![](figs/fig2_ei_ee.svg)
 
 **Figure 2.** Electron–ion versus electron–positron: $\max|\Phi|$ and $\max|a_\Phi|$ on a logarithmic scale. The e⁺e⁻ field is 260 times smaller but not zero.
 
@@ -152,7 +152,7 @@ The planar suite separates $\beta$ (matter) from $\kappa$ (EM):
 
 The $\kappa$-only case produces a scalar field but **no fifth force**, because $a_\Phi=-\beta\nabla\Phi/M_{\rm Pl}$ is proportional to $\beta$. A purely electromagnetic coupling changes the effective fine-structure constant, not the force on matter. This is a clean no-go for "EM-only" GUF variants.
 
-![Figure 3](figs/fig3_beta_kappa.svg)
+![](figs/fig3_beta_kappa.svg)
 
 **Figure 3.** Matter coupling $\beta$ versus electromagnetic coupling $\kappa$. Case A ($\kappa$ only) has a field but zero fifth force; cases B and C are indistinguishable at this precision.
 
@@ -211,7 +211,7 @@ $$\frac{\Delta\alpha_{\rm em}}{\alpha_{\rm em}}=-\frac{\kappa}{M_{\rm Pl}}\Delta
 
 For $\kappa=10^{-4}$ and $\Delta\Phi/M_{\rm Pl}\sim1$ (the benchmark unit choice), $\Delta\alpha/\alpha\sim10^{-4}$, many orders above atomic-clock sensitivities ($\sim10^{-18}$) [10]. The bound is unit-dependent; a quantitative comparison requires the physical normalization of $\Phi$, which the benchmark does not fix. We state this as an order-of-magnitude constraint, not a precise exclusion.
 
-![Figure 4](figs/fig4_constraints.svg)
+![](figs/fig4_constraints.svg)
 
 **Figure 4.** Exclusion factors at the benchmark point. MICROSCOPE and the atomic-clock estimate are direct; the density-screening factor shows that the copper term is negligible. The Casimir exclusion of §5.3 is a separate, parameter-space constraint and is not shown as a factor.
 
@@ -233,7 +233,7 @@ Three routes remain open, all requiring a change of model rather than a change o
 
 The third GUF claim — antigravity or warp-like metric engineering — requires negative energy. The Casimir effect provides at most $\sim10^{8}$ J in an optimistic one-cubic-metre nanolaminate, while an Alcubierre bubble [8] of radius 10 m at 20 km/s requires $\sim1.5\times10^{36}$ J, a 1 m wormhole $\sim1.2\times10^{44}$ J, and antigravity at white-dwarf density $\sim9\times10^{25}$ J. The gap is 17–35 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times [7]. A parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. This is the subject of a companion audit.
 
-![Figure 5](figs/fig5_negative_energy.svg)
+![](figs/fig5_negative_energy.svg)
 
 **Figure 5.** Negative-energy ledger: the optimistic Casimir limit ($4.3\times10^{8}$ J for a 1 m³ nanolaminate) versus the requirements of antigravity, warp, and wormhole configurations. The vertical axis is logarithmic; the gap is 17–35 orders of magnitude.
 

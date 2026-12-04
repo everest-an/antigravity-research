@@ -1,4 +1,4 @@
-﻿# Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWSAP reference documents
+# Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWSAP reference documents
 
 **Draft v0.1**
 
@@ -7,7 +7,7 @@
 
 ## Abstract
 
-A public corpus of 37 Defense Intelligence Reference Documents (DIRDs), commissioned by the US Defense Intelligence Agency's Advanced Aerospace Weapon System Applications (AAWSAP) program between 2008 and 2012, surveys a wide range of advanced aerospace concepts. We audit the corpus, classify the documents by propulsion concept, and quantify the negative-energy requirements of the exotic subset. We find that 8 of the 37 address spacetime or negative-energy propulsion, 7 address advanced but conventional propulsion, and 22 address materials, sensing, communications, or human factors. Every exotic concept is bottlenecked on macroscopic negative energy: the Casimir limit is $\sim10^{8}$ J for an optimistic one-cubic-metre nanolaminate, while warp, wormhole, and antigravity requirements are $10^{26}$鈥?10^{44}$ J, a gap of 17鈥?5 orders of magnitude. Quantum inequalities forbid storing negative energy for macroscopic times, and a parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner. The corpus is a set of theoretical reviews, not a validated design; it supports a requirements list, not an engineering blueprint.
+A public corpus of 37 Defense Intelligence Reference Documents (DIRDs), commissioned by the US Defense Intelligence Agency's Advanced Aerospace Weapon System Applications (AAWSAP) program between 2008 and 2012, surveys a wide range of advanced aerospace concepts. We audit the corpus, classify the documents by propulsion concept, and quantify the negative-energy requirements of the exotic subset. We find that 8 of the 37 address spacetime or negative-energy propulsion, 7 address advanced but conventional propulsion, and 22 address materials, sensing, communications, or human factors. Every exotic concept is bottlenecked on macroscopic negative energy: the Casimir limit is $\sim10^{8}$ J for an optimistic one-cubic-metre nanolaminate, while warp, wormhole, and antigravity requirements are $10^{26}$–$10^{44}$ J, a gap of 17–35 orders of magnitude. Quantum inequalities forbid storing negative energy for macroscopic times, and a parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner. The corpus is a set of theoretical reviews, not a validated design; it supports a requirements list, not an engineering blueprint.
 
 ## 1. Introduction
 
@@ -25,7 +25,7 @@ Section 2 describes the corpus and its provenance. Section 3 classifies the docu
 
 ## 2. The corpus
 
-The 37 DIRDs are numbered 01鈥?7 and cover materials, power, propulsion, sensing, communications, human factors, and strategy. They were produced under AAWSAP and are dated 2010鈥?011. The full list is given in Appendix A. The documents are theoretical reviews and concept studies; none reports a laboratory demonstration of the exotic effects it discusses.
+The 37 DIRDs are numbered 01–37 and cover materials, power, propulsion, sensing, communications, human factors, and strategy. They were produced under AAWSAP and are dated 2010–2011. The full list is given in Appendix A. The documents are theoretical reviews and concept studies; none reports a laboratory demonstration of the exotic effects it discusses.
 
 The corpus is broad. It includes metallic glasses, programmable matter, metamaterials, spintronics, positron propulsion, inertial electrostatic confinement, nuclear propulsion, aneutronic fusion, MHD air-breathing propulsion, high-power microwaves, laser weapons, quantum computing, biosensors, and a statistical Drake equation. This breadth matters for the audit: a program that had a working exotic device would be expected to concentrate on that device, not on metallic glasses and cockpit design. The breadth is consistent with a technology-assessment program.
 
@@ -37,7 +37,7 @@ The corpus is broad. It includes metallic glasses, programmable matter, metamate
 | Advanced but conventional propulsion/energy | **7** | 08, 09, 11, 30, 32, 33, 37 |
 | Materials, sensing, communications, human factors, strategy | **22** | the remainder |
 
-![Figure 1](figs/fig1_portfolio.png)
+![](figs/fig1_portfolio.png)
 
 **Figure 1.** Composition of the 37 AAWSAP DIRDs. Only 8 address the exotic spacetime/negative-energy channel; the majority are conventional aerospace research.
 
@@ -47,9 +47,9 @@ The exotic subset reduces to a single chain:
 2. **Storage.** Long duration, large volume, controllable.
 3. **Field shaping.** A thin shell or throat with the required metric.
 4. **Thrust/coupling.** The craft follows the bubble.
-5. **Power and heat.** GW鈥揟W levels, with waste heat.
+5. **Power and heat.** GW–TW levels, with waste heat.
 
-Step 1 exists only at microscopic scales (Section 4). Step 2 has no proposal in any of the 37 documents. Steps 3鈥? are metric solutions and concept drawings. The chain is only as strong as its weakest link, and the weakest link is the first.
+Step 1 exists only at microscopic scales (Section 4). Step 2 has no proposal in any of the 37 documents. Steps 3–5 are metric solutions and concept drawings. The chain is only as strong as its weakest link, and the weakest link is the first.
 
 ## 4. The negative-energy requirements
 
@@ -63,9 +63,9 @@ For $d=1$ nm, $E/A=-0.43$ J/m$^2$; a one-cubic-metre stack of $10^9$ layers woul
 
 $$P=-\frac{\pi^2\hbar c}{240\,d^4}\approx-1.3\ \text{GPa}, $$
 
-above the yield strength of ordinary steel ($\sim0.5$ GPa): the stack would collapse. At $d=3$ nm the pressure is $\sim16$ MPa and the stack energy is $\sim5\times10^6$ J. The laboratory-scale budget is therefore $10^6$鈥?10^8$ J, and it is static boundary energy, not a freely extractable fuel.
+above the yield strength of ordinary steel ($\sim0.5$ GPa): the stack would collapse. At $d=3$ nm the pressure is $\sim16$ MPa and the stack energy is $\sim5\times10^6$ J. The laboratory-scale budget is therefore $10^6$–$10^8$ J, and it is static boundary energy, not a freely extractable fuel.
 
-Squeezed light produces transient negative energy at nJ鈥撀礘 levels; moving mirrors produce negative fluxes at even smaller totals. None of these is a macroscopic source.
+Squeezed light produces transient negative energy at nJ–µJ levels; moving mirrors produce negative fluxes at even smaller totals. None of these is a macroscopic source.
 
 ### 4.2 What the concepts require
 
@@ -79,15 +79,15 @@ $$E_{\mathrm{wormhole}}\sim-\frac{c^4}{G}b\approx-1.2\times10^{44}\left(\frac{b}
 
 about the rest energy of Jupiter for $b=1$ m. Antigravity at white-dwarf or neutron-star density requires $9\times10^{25}$ or $9\times10^{33}$ J per cubic metre.
 
-![Figure 2](figs/fig2_negative_energy.png)
+![](figs/fig2_negative_energy.png)
 
-**Figure 2.** Negative-energy ledger. The optimistic Casimir limit is $4.3\times10^8$ J; the targets span $10^{26}$鈥?10^{44}$ J. The vertical axis is logarithmic.
+**Figure 2.** Negative-energy ledger. The optimistic Casimir limit is $4.3\times10^8$ J; the targets span $10^{26}$–$10^{44}$ J. The vertical axis is logarithmic.
 
-The gap is 17鈥?5 orders of magnitude. A parameter sweep over $R\in[10^{-3},10^{2}]$ m, $v\in[1,2\times10^4]$ m/s, and $\delta/R\in[0.01,1]$ finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. To reach $10^8$ J, the bubble radius must be $\sim10^{-17}$ m, a subnuclear scale where the classical metric description fails.
+The gap is 17–35 orders of magnitude. A parameter sweep over $R\in[10^{-3},10^{2}]$ m, $v\in[1,2\times10^4]$ m/s, and $\delta/R\in[0.01,1]$ finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. To reach $10^8$ J, the bubble radius must be $\sim10^{-17}$ m, a subnuclear scale where the classical metric description fails.
 
 ### 4.3 Why the gap cannot be "stored"
 
-The Ford鈥揜oman quantum inequality bounds the sampled negative energy density by
+The Ford–Roman quantum inequality bounds the sampled negative energy density by
 
 $$\int\rho(t)f(t)\,dt\gtrsim-\frac{C}{\tau^4}, $$
 
@@ -115,7 +115,7 @@ Until one of these exists, the engineering question is not "which configuration?
 
 ## 7. Conclusion
 
-The 37 AAWSAP DIRDs are a broad technology-assessment corpus. Eight of them address exotic spacetime/negative-energy propulsion; all eight are bottlenecked on macroscopic negative energy. The laboratory limit is $10^6$鈥?10^8$ J, while warp, wormhole, and antigravity requirements are $10^{26}$鈥?10^{44}$ J; the gap is 17鈥?5 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times. The corpus is a requirements list, not a design. A serious program would begin with the negative-energy source; no such source is described in the corpus.
+The 37 AAWSAP DIRDs are a broad technology-assessment corpus. Eight of them address exotic spacetime/negative-energy propulsion; all eight are bottlenecked on macroscopic negative energy. The laboratory limit is $10^6$–$10^8$ J, while warp, wormhole, and antigravity requirements are $10^{26}$–$10^{44}$ J; the gap is 17–35 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times. The corpus is a requirements list, not a design. A serious program would begin with the negative-energy source; no such source is described in the corpus.
 
 ## Appendix A. The 37 DIRDs
 
@@ -161,7 +161,7 @@ The 37 AAWSAP DIRDs are a broad technology-assessment corpus. Eight of them addr
 
 ## Appendix B. Calculations
 
-- Casimir: eqs. (1)鈥?2); stack energy $E_{\mathrm{stack}}=E_A H/d$ for height $H=1$ m and area 1 m$^2$.
+- Casimir: eqs. (1)–(2); stack energy $E_{\mathrm{stack}}=E_A H/d$ for height $H=1$ m and area 1 m$^2$.
 - Warp: eq. (3), numerically integrated with $f(r)=\tfrac12[1-\tanh((r-R)/\delta)]$; see `experiments/advanced-propulsion/results-warp-sweep.md`.
 - Wormhole: eq. (4); $c^4/G=1.21\times10^{44}$ J/m.
 - Antigravity: $\rho c^2V$ for $\rho=10^9$ (white dwarf) and $10^{17}$ kg/m$^3$ (neutron star), $V=1$ m$^3$.
@@ -194,4 +194,3 @@ All scripts, tables, and figures are in this repository; the DIRD texts are publ
 [4] L. H. Ford and T. A. Roman, "Quantum field theory constrains traversable wormhole geometries," *Phys. Rev. D* **53**, 5496 (1996).
 
 [5] H. B. G. Casimir, "On the attraction between two perfectly conducting plates," *Proc. K. Ned. Akad. Wet.* **51**, 793 (1948).
-

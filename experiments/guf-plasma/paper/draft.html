@@ -243,10 +243,10 @@
 </head>
 <body>
 <h1
-id="a-numerical-audit-and-experimental-exclusion-of-a-scalar-field鈥損lasma-fifth-force">A
-numerical audit and experimental exclusion of a scalar-field鈥損lasma
+id="a-numerical-audit-and-experimental-exclusion-of-a-scalar-fieldplasma-fifth-force">A
+numerical audit and experimental exclusion of a scalar-field–plasma
 fifth force</h1>
-<p><strong>Draft v0.3 鈥?author and submission metadata added. All
+<p><strong>Draft v0.3 — author and submission metadata added. All
 numbers are reproducible from the scripts listed in Appendix
 D.</strong></p>
 <p><strong>ANMUNING</strong><br />
@@ -263,7 +263,7 @@ validate them against analytic Bessel solutions (<span
 class="math inline">\(2.35\times10^{-6}\)</span>), the discrete Gauss
 law (<span class="math inline">\(\sim6\times10^{-10}\)</span> absolute),
 grid refinement, and domain-extension tests. We show that the
-electron鈥搃on and electron鈥損ositron cases differ through the
+electron–ion and electron–positron cases differ through the
 mass-weighted trace: charge symmetry does not imply a vanishing scalar
 source. Separating the matter coupling <span
 class="math inline">\(\beta\)</span> from the electromagnetic coupling
@@ -288,9 +288,9 @@ class="math inline">\(\beta/M_{\mathrm{Pl}}\)</span>, fifth-force tests
 constrain it severely unless a screening mechanism suppresses the field
 in dense environments [1,2]. The chameleon mechanism, in which the
 scalar mass grows with the ambient density, is the canonical example
-[1]. Laboratory tests 鈥?torsion balances, atom interferometry, neutron
-experiments, and Casimir-force measurements 鈥?have excluded large parts
-of the chameleon parameter space [2鈥?].</p>
+[1]. Laboratory tests — torsion balances, atom interferometry, neutron
+experiments, and Casimir-force measurements — have excluded large parts
+of the chameleon parameter space [2–6].</p>
 <p>A separate line of work, often labelled “global unified field” (GUF),
 proposes that a scalar field coupled to a plasma can produce anomalous
 forces, and that plasma-based devices can generate or control such
@@ -303,13 +303,13 @@ effects. The first two are ordinary scalar-tensor physics and can be
 tested with existing data; the third requires macroscopic negative
 energy, which is tightly constrained by quantum inequalities [7].</p>
 <p>This paper does not attempt to discover a new force. It asks a
-narrower question: <strong>can the GUF scalar鈥損lasma model, as
-specified by its own equations and benchmark parameters, survive the
-existing experimental constraints?</strong> We answer this by (a)
-building a solver that passes a set of numerical acceptance tests, (b)
-computing the electron鈥搃on and electron鈥損ositron cases, (c)
-separating the matter and electromagnetic couplings, and (d) mapping the
-model to standard chameleon constraints.</p>
+narrower question: <strong>can the GUF scalar–plasma model, as specified
+by its own equations and benchmark parameters, survive the existing
+experimental constraints?</strong> We answer this by (a) building a
+solver that passes a set of numerical acceptance tests, (b) computing
+the electron–ion and electron–positron cases, (c) separating the matter
+and electromagnetic couplings, and (d) mapping the model to standard
+chameleon constraints.</p>
 <p>The paper is organized as follows. Section 2 specifies the model and
 the two thermodynamic ensembles. Section 3 describes the numerical
 method and its validation. Section 4 presents the results. Section 5
@@ -376,18 +376,17 @@ class="math inline">\(\int n_s\,dV=N_s\)</span>.</li>
 report both; at <span class="math inline">\(R=40\)</span> m the
 difference in <span class="math inline">\(\max|\Phi|\)</span> is
 1.3%.</p>
-<h3 id="trace-and-the-e鈥搃-e鈦篹鈦distinction">2.3 Trace and the e鈥搃
-/ e鈦篹鈦?distinction</h3>
+<h3 id="trace-and-the-ei-ee-distinction">2.3 Trace and the e–i / e⁺e⁻
+distinction</h3>
 <p>For a non-relativistic ideal gas the trace is</p>
 <p><span class="math display">\[T_s=-n_s\left(m_s-\tfrac32T_s\right).
 \]</span></p>
 <p>The scalar source is <span
 class="math inline">\(-\alpha_sT_s=+\alpha_sn_s(m_s-\tfrac32T_s)\)</span>.
-For an electron鈥搃on plasma at <span class="math inline">\(T\ll
+For an electron–ion plasma at <span class="math inline">\(T\ll
 m_i\)</span>, the ion term <span class="math inline">\(\sim
-n_im_i\)</span> dominates. For an electron鈥損ositron plasma, both
-species have <span class="math inline">\(m_s=m_e\)</span>, and the trace
-is</p>
+n_im_i\)</span> dominates. For an electron–positron plasma, both species
+have <span class="math inline">\(m_s=m_e\)</span>, and the trace is</p>
 <p><span
 class="math display">\[T_{\mathrm{pl}}=-2n\left(m_e-\tfrac32T_e\right).
 \]</span></p>
@@ -396,7 +395,7 @@ class="math inline">\(T_e=\tfrac23m_e\)</span>, is negative for <span
 class="math inline">\(T_e&gt;\tfrac23m_e\)</span>, and positive for
 <span class="math inline">\(T_e&lt;\tfrac23m_e\)</span>. <strong>Charge
 symmetry does not imply a vanishing scalar source.</strong> The sign
-flip is a testable feature of the e鈦篹鈦?case.</p>
+flip is a testable feature of the e⁺e⁻ case.</p>
 <h3 id="one-dimensional-equations">2.4 One-dimensional equations</h3>
 <p>For the planar case, with <span class="math inline">\(z\)</span> the
 coordinate and <span class="math inline">\(\varphi\)</span> the electric
@@ -415,13 +414,10 @@ class="math display">\[\frac1r\frac{d}{dr}\left(rB_F\frac{d\varphi}{dr}\right)=-
 <p><span
 class="math display">\[\frac1r\frac{d}{dr}\left(r\frac{d\Phi}{dr}\right)=V_{,\Phi}-\frac12B_{F,\Phi}\varphi&#39;^2+\sum_s\alpha_sn_s\left(m_s-\tfrac32T_s\right).
 \]</span></p>
-<figure>
-<img src="figs/fig1_geometry.png" alt="Figure 1" />
-<figcaption aria-hidden="true">Figure 1</figcaption>
-</figure>
-<p><strong>Figure 1.</strong> Coaxial geometry (regions I鈥揑V) and the
+<p><img src="figs/fig1_geometry.png" /></p>
+<p><strong>Figure 1.</strong> Coaxial geometry (regions I–IV) and the
 scalar profile <span class="math inline">\(\Phi(r)\)</span> for the
-electron鈥搃on benchmark at <span class="math inline">\(R=40\)</span> m.
+electron–ion benchmark at <span class="math inline">\(R=40\)</span> m.
 The profile is drawn from the sample values in the JSON output of
 <code>radial.mjs</code>.</p>
 <h2 id="numerical-method-and-validation">3. Numerical method and
@@ -507,8 +503,8 @@ pure operator because the material interfaces carry a discontinuous
 source. This is stated as a limitation, not hidden: interface-adjacent
 values have an accuracy of order 1%.</p>
 <h2 id="results">4. Results</h2>
-<h3 id="electron鈥搃on-versus-electron鈥損ositron">4.1 Electron鈥搃on
-versus electron鈥損ositron</h3>
+<h3 id="electronion-versus-electronpositron">4.1 Electron–ion versus
+electron–positron</h3>
 <p>At <span class="math inline">\(N=4001\)</span>, <span
 class="math inline">\(R=40\)</span> m, fixed <span
 class="math inline">\(N\)</span> (<span
@@ -524,8 +520,8 @@ class="math inline">\(V_b=0.5\)</span>:</p>
 <thead>
 <tr>
 <th>Quantity</th>
-<th>e鈥搃</th>
-<th>e鈦篹鈦?</th>
+<th>e–i</th>
+<th>e⁺e⁻</th>
 <th>Ratio</th>
 </tr>
 </thead>
@@ -559,25 +555,22 @@ a_\Phi\vert=\beta\vert\nabla\Phi\vert\)</span></td>
 <td>Discrete Gauss (relative)</td>
 <td><span class="math inline">\(4.7\times10^{-8}\)</span></td>
 <td><span class="math inline">\(1.3\times10^{-6}\)</span></td>
-<td>鈥?</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>The e鈦篹鈦?field is smaller by a factor 260 because the source is
-mass-weighted: in e鈥搃 the ion term is <span
-class="math inline">\(\approx1834n_i\)</span>, while in e鈦篹鈦?both
-terms are <span class="math inline">\(-0.5n\)</span> at <span
+<p>The e⁺e⁻ field is smaller by a factor 260 because the source is
+mass-weighted: in e–i the ion term is <span
+class="math inline">\(\approx1834n_i\)</span>, while in e⁺e⁻ both terms
+are <span class="math inline">\(-0.5n\)</span> at <span
 class="math inline">\(T=m_e\)</span>. The electric field is almost
 identical, since it is fixed by the charge distribution; only the scalar
 field distinguishes the masses.</p>
-<figure>
-<img src="figs/fig2_ei_ee.png" alt="Figure 2" />
-<figcaption aria-hidden="true">Figure 2</figcaption>
-</figure>
-<p><strong>Figure 2.</strong> Electron鈥搃on versus electron鈥損ositron:
+<p><img src="figs/fig2_ei_ee.png" /></p>
+<p><strong>Figure 2.</strong> Electron–ion versus electron–positron:
 <span class="math inline">\(\max|\Phi|\)</span> and <span
 class="math inline">\(\max|a_\Phi|\)</span> on a logarithmic scale. The
-e鈦篹鈦?field is 260 times smaller but not zero.</p>
+e⁺e⁻ field is 260 times smaller but not zero.</p>
 <h3 id="matter-versus-electromagnetic-coupling">4.2 Matter versus
 electromagnetic coupling</h3>
 <p>The planar suite separates <span class="math inline">\(\beta\)</span>
@@ -637,10 +630,7 @@ is proportional to <span class="math inline">\(\beta\)</span>. A purely
 electromagnetic coupling changes the effective fine-structure constant,
 not the force on matter. This is a clean no-go for “EM-only” GUF
 variants.</p>
-<figure>
-<img src="figs/fig3_beta_kappa.png" alt="Figure 3" />
-<figcaption aria-hidden="true">Figure 3</figcaption>
-</figure>
+<p><img src="figs/fig3_beta_kappa.png" /></p>
 <p><strong>Figure 3.</strong> Matter coupling <span
 class="math inline">\(\beta\)</span> versus electromagnetic coupling
 <span class="math inline">\(\kappa\)</span>. Case A (<span
@@ -743,10 +733,9 @@ or a much larger <span class="math inline">\(\beta\)</span>, the latter
 being constrained by eq. (18).</p>
 <h3 id="chameleon-mapping-and-casimir">5.3 Chameleon mapping and
 Casimir</h3>
-<p>Mapping to the Ratra鈥揚eebles <span
-class="math inline">\(n=1\)</span> chameleon <span
-class="math inline">\(V=\Lambda^5/\phi\)</span> with coupling <span
-class="math inline">\(A=e^{\phi/M_c}\)</span> (<span
+<p>Mapping to the Ratra–Peebles <span class="math inline">\(n=1\)</span>
+chameleon <span class="math inline">\(V=\Lambda^5/\phi\)</span> with
+coupling <span class="math inline">\(A=e^{\phi/M_c}\)</span> (<span
 class="math inline">\(\beta=M_{\mathrm{Pl}}/M_c\)</span>), the
 dark-energy-scale point <span class="math inline">\(\Lambda=2.4\)</span>
 meV is electrode-dominated: <span class="math inline">\(\Delta
@@ -783,14 +772,11 @@ unit-dependent; a quantitative comparison requires the physical
 normalization of <span class="math inline">\(\Phi\)</span>, which the
 benchmark does not fix. We state this as an order-of-magnitude
 constraint, not a precise exclusion.</p>
-<figure>
-<img src="figs/fig4_constraints.png" alt="Figure 4" />
-<figcaption aria-hidden="true">Figure 4</figcaption>
-</figure>
+<p><img src="figs/fig4_constraints.png" /></p>
 <p><strong>Figure 4.</strong> Exclusion factors at the benchmark point.
 MICROSCOPE and the atomic-clock estimate are direct; the
 density-screening factor shows that the copper term is negligible. The
-Casimir exclusion of 搂5.3 is a separate, parameter-space constraint and
+Casimir exclusion of §5.3 is a separate, parameter-space constraint and
 is not shown as a factor.</p>
 <h2 id="discussion">6. Discussion</h2>
 <h3 id="why-plasma-is-a-weak-scalar-source">6.1 Why plasma is a weak
@@ -803,7 +789,7 @@ class="math inline">\(^3\)</span> (hydrogen) or <span
 class="math inline">\(1.1\times10^{-7}\)</span> kg/m<span
 class="math inline">\(^3\)</span> (copper), versus <span
 class="math inline">\(8.96\times10^{3}\)</span> kg/m<span
-class="math inline">\(^3\)</span> for solid copper 鈥?a gap of 11鈥?3
+class="math inline">\(^3\)</span> for solid copper — a gap of 11–13
 orders of magnitude. Hot plasma is not a better source: the trace <span
 class="math inline">\(T_{\mathrm{pl}}=-n(m-\tfrac32T)\)</span> decreases
 with temperature and vanishes at <span
@@ -829,29 +815,26 @@ fields, which makes the signal unobservable.</li>
 </ol>
 <h3 id="negative-energy-and-the-warpwormhole-route">6.3 Negative energy
 and the warp/wormhole route</h3>
-<p>The third GUF claim 鈥?antigravity or warp-like metric engineering
-鈥?requires negative energy. The Casimir effect provides at most <span
+<p>The third GUF claim — antigravity or warp-like metric engineering —
+requires negative energy. The Casimir effect provides at most <span
 class="math inline">\(\sim10^{8}\)</span> J in an optimistic
 one-cubic-metre nanolaminate, while an Alcubierre bubble [8] of radius
 10 m at 20 km/s requires <span
 class="math inline">\(\sim1.5\times10^{36}\)</span> J, a 1 m wormhole
 <span class="math inline">\(\sim1.2\times10^{44}\)</span> J, and
 antigravity at white-dwarf density <span
-class="math inline">\(\sim9\times10^{25}\)</span> J. The gap is 17鈥?5
+class="math inline">\(\sim9\times10^{25}\)</span> J. The gap is 17–35
 orders of magnitude, and quantum inequalities forbid storing negative
 energy for macroscopic times [7]. A parameter sweep over bubble radius,
 speed, and wall thickness finds no macroscopic corner: even a 1 mm
 bubble at 1 m/s is <span class="math inline">\(10^{14}\)</span> times
 above the Casimir bound. This is the subject of a companion audit.</p>
-<figure>
-<img src="figs/fig5_negative_energy.png" alt="Figure 5" />
-<figcaption aria-hidden="true">Figure 5</figcaption>
-</figure>
+<p><img src="figs/fig5_negative_energy.png" /></p>
 <p><strong>Figure 5.</strong> Negative-energy ledger: the optimistic
 Casimir limit (<span class="math inline">\(4.3\times10^{8}\)</span> J
-for a 1 m鲁 nanolaminate) versus the requirements of antigravity, warp,
+for a 1 m³ nanolaminate) versus the requirements of antigravity, warp,
 and wormhole configurations. The vertical axis is logarithmic; the gap
-is 17鈥?5 orders of magnitude.</p>
+is 17–35 orders of magnitude.</p>
 <h3 id="limitations">6.4 Limitations</h3>
 <ul>
 <li>One-dimensional, isothermal, collisionless; no Bohm condition,
@@ -867,10 +850,10 @@ refinement.</li>
 any experiment.</li>
 <li>The MICROSCOPE bound assumes an unscreened light scalar; screening
 would weaken it, which is precisely why the density-screening check in
-搂5.2 matters.</li>
+§5.2 matters.</li>
 </ul>
 <h2 id="conclusion">7. Conclusion</h2>
-<p>The GUF scalar鈥損lasma model, as specified by its own equations and
+<p>The GUF scalar–plasma model, as specified by its own equations and
 benchmark parameters, passes a set of numerical acceptance tests but
 fails the experimental ones. The benchmark point is excluded by
 MICROSCOPE by a factor <span
@@ -878,14 +861,13 @@ class="math inline">\(\sim4\times10^{6}\)</span>; the
 cosine-plus-exponential model does not screen in copper; and the
 candidate chameleon window consistent with a plasma source lies inside
 the quantum Casimir pressure exclusion region reported in Ref. [4]. The
-electron鈥損ositron case is not a null source: its trace is
-mass-weighted and changes sign at <span
-class="math inline">\(T=\tfrac23m_e\)</span>. The <span
-class="math inline">\(\kappa\)</span>-only case produces a field but no
-fifth force. We conclude that the model class, in its current form, is
-not a viable fifth-force candidate. A viable successor must introduce
-screening, non-universal coupling, or a different mechanism 鈥?not a
-different parameter point.</p>
+electron–positron case is not a null source: its trace is mass-weighted
+and changes sign at <span class="math inline">\(T=\tfrac23m_e\)</span>.
+The <span class="math inline">\(\kappa\)</span>-only case produces a
+field but no fifth force. We conclude that the model class, in its
+current form, is not a viable fifth-force candidate. A viable successor
+must introduce screening, non-universal coupling, or a different
+mechanism — not a different parameter point.</p>
 <h2 id="appendix-a.-numerical-operators">Appendix A. Numerical
 operators</h2>
 <p>The planar and coaxial operators are discretized in conservative
@@ -948,9 +930,8 @@ arXiv:1709.09071.</p>
 <p>[3] C. Burrage and J. Sakstein, “A compendium of chameleon
 constraints,” <em>JCAP</em> <strong>11</strong> (2016) 045,
 arXiv:1609.01192.</p>
-<p>[4] H. Fischer, C. K盲ding, and M. Pitschmann, “Screened scalar
-fields in the laboratory and the solar system,” arXiv:2405.14638
-(2024).</p>
+<p>[4] H. Fischer, C. Käding, and M. Pitschmann, “Screened scalar fields
+in the laboratory and the solar system,” arXiv:2405.14638 (2024).</p>
 <p>[5] H. Lemmel <em>et al.</em>, “Neutron interferometry constrains
 dark energy chameleon fields,” <em>Phys. Lett. B</em>
 <strong>743</strong>, 310 (2015).</p>

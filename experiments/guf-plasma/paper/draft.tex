@@ -122,10 +122,10 @@
 \begin{document}
 
 \section{A numerical audit and experimental exclusion of a
-scalar-field鈥損lasma fifth
-force}\label{a-numerical-audit-and-experimental-exclusion-of-a-scalar-fieldux9225ux640dlasma-fifth-force}
+scalar-field--plasma fifth
+force}\label{a-numerical-audit-and-experimental-exclusion-of-a-scalar-fieldplasma-fifth-force}
 
-\textbf{Draft v0.3 鈥?author and submission metadata added. All numbers
+\textbf{Draft v0.3 --- author and submission metadata added. All numbers
 are reproducible from the scripts listed in Appendix D.}
 
 \textbf{ANMUNING}\\
@@ -141,8 +141,8 @@ and coaxial solvers with both fixed-particle-number and
 fixed-chemical-potential ensembles, and validate them against analytic
 Bessel solutions (\(2.35\times10^{-6}\)), the discrete Gauss law
 (\(\sim6\times10^{-10}\) absolute), grid refinement, and
-domain-extension tests. We show that the electron鈥搃on and
-electron鈥損ositron cases differ through the mass-weighted trace: charge
+domain-extension tests. We show that the electron--ion and
+electron--positron cases differ through the mass-weighted trace: charge
 symmetry does not imply a vanishing scalar source. Separating the matter
 coupling \(\beta\) from the electromagnetic coupling \(\kappa\), we find
 that the \(\kappa\)-only case produces a scalar field but no fifth
@@ -165,9 +165,9 @@ constructions. If a scalar couples to matter with strength
 unless a screening mechanism suppresses the field in dense environments
 {[}1,2{]}. The chameleon mechanism, in which the scalar mass grows with
 the ambient density, is the canonical example {[}1{]}. Laboratory tests
-鈥?torsion balances, atom interferometry, neutron experiments, and
-Casimir-force measurements 鈥?have excluded large parts of the chameleon
-parameter space {[}2鈥?{]}.
+--- torsion balances, atom interferometry, neutron experiments, and
+Casimir-force measurements --- have excluded large parts of the
+chameleon parameter space {[}2--6{]}.
 
 A separate line of work, often labelled ``global unified field'' (GUF),
 proposes that a scalar field coupled to a plasma can produce anomalous
@@ -181,11 +181,11 @@ tested with existing data; the third requires macroscopic negative
 energy, which is tightly constrained by quantum inequalities {[}7{]}.
 
 This paper does not attempt to discover a new force. It asks a narrower
-question: \textbf{can the GUF scalar鈥損lasma model, as specified by its
+question: \textbf{can the GUF scalar--plasma model, as specified by its
 own equations and benchmark parameters, survive the existing
 experimental constraints?} We answer this by (a) building a solver that
 passes a set of numerical acceptance tests, (b) computing the
-electron鈥搃on and electron鈥損ositron cases, (c) separating the matter
+electron--ion and electron--positron cases, (c) separating the matter
 and electromagnetic couplings, and (d) mapping the model to standard
 chameleon constraints.
 
@@ -256,16 +256,16 @@ Two ensembles must be distinguished:
 The two ensembles are not interchangeable. In the coaxial runs we report
 both; at \(R=40\) m the difference in \(\max|\Phi|\) is 1.3\%.
 
-\subsubsection{2.3 Trace and the e鈥搃 /
-e鈦篹鈦?distinction}\label{trace-and-the-eux9225ux6403-eux9226ux7bf9ux9226distinction}
+\subsubsection{2.3 Trace and the e--i / e⁺e⁻
+distinction}\label{trace-and-the-ei-ee-distinction}
 
 For a non-relativistic ideal gas the trace is
 
 \[T_s=-n_s\left(m_s-\tfrac32T_s\right). \]
 
 The scalar source is \(-\alpha_sT_s=+\alpha_sn_s(m_s-\tfrac32T_s)\). For
-an electron鈥搃on plasma at \(T\ll m_i\), the ion term \(\sim n_im_i\)
-dominates. For an electron鈥損ositron plasma, both species have
+an electron--ion plasma at \(T\ll m_i\), the ion term \(\sim n_im_i\)
+dominates. For an electron--positron plasma, both species have
 \(m_s=m_e\), and the trace is
 
 \[T_{\mathrm{pl}}=-2n\left(m_e-\tfrac32T_e\right). \]
@@ -273,7 +273,7 @@ dominates. For an electron鈥損ositron plasma, both species have
 This vanishes at \(T_e=\tfrac23m_e\), is negative for
 \(T_e>\tfrac23m_e\), and positive for \(T_e<\tfrac23m_e\).
 \textbf{Charge symmetry does not imply a vanishing scalar source.} The
-sign flip is a testable feature of the e鈦篹鈦?case.
+sign flip is a testable feature of the e⁺e⁻ case.
 
 \subsubsection{2.4 One-dimensional
 equations}\label{one-dimensional-equations}
@@ -291,14 +291,10 @@ For the coaxial case, with cylindrical radius \(r\),
 
 \[\frac1r\frac{d}{dr}\left(r\frac{d\Phi}{dr}\right)=V_{,\Phi}-\frac12B_{F,\Phi}\varphi'^2+\sum_s\alpha_sn_s\left(m_s-\tfrac32T_s\right). \]
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 1}]{figs/fig1_geometry.png}}
-\caption{Figure 1}
-\end{figure}
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig1_geometry.png}}
 
-\textbf{Figure 1.} Coaxial geometry (regions I鈥揑V) and the scalar
-profile \(\Phi(r)\) for the electron鈥搃on benchmark at \(R=40\) m. The
+\textbf{Figure 1.} Coaxial geometry (regions I--IV) and the scalar
+profile \(\Phi(r)\) for the electron--ion benchmark at \(R=40\) m. The
 profile is drawn from the sample values in the JSON output of
 \texttt{radial.mjs}.
 
@@ -364,8 +360,8 @@ interface-adjacent values have an accuracy of order 1\%.
 
 \subsection{4. Results}\label{results}
 
-\subsubsection{4.1 Electron鈥搃on versus
-electron鈥損ositron}\label{electronux9225ux6403on-versus-electronux9225ux640dositron}
+\subsubsection{4.1 Electron--ion versus
+electron--positron}\label{electronion-versus-electronpositron}
 
 At \(N=4001\), \(R=40\) m, fixed \(N\) (\(N_e=N_i=25\)), \(V_b=0.5\):
 
@@ -379,9 +375,9 @@ At \(N=4001\), \(R=40\) m, fixed \(N\) (\(N_e=N_i=25\)), \(V_b=0.5\):
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantity
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-e鈥搃
+e--i
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-e鈦篹鈦?
+e⁺e⁻
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Ratio
 \end{minipage} \\
@@ -396,25 +392,21 @@ Ratio
 \(2.27\times10^{-5}\) & \(8.04\times10^{-8}\) & 283 \\
 \(\max\vert E_r\vert\) & \(0.686\) & \(0.673\) & 1.02 \\
 Discrete Gauss (relative) & \(4.7\times10^{-8}\) & \(1.3\times10^{-6}\)
-& 鈥? \\
+& --- \\
 \end{longtable}
 }
 
-The e鈦篹鈦?field is smaller by a factor 260 because the source is
-mass-weighted: in e鈥搃 the ion term is \(\approx1834n_i\), while in
-e鈦篹鈦?both terms are \(-0.5n\) at \(T=m_e\). The electric field is
-almost identical, since it is fixed by the charge distribution; only the
-scalar field distinguishes the masses.
+The e⁺e⁻ field is smaller by a factor 260 because the source is
+mass-weighted: in e--i the ion term is \(\approx1834n_i\), while in e⁺e⁻
+both terms are \(-0.5n\) at \(T=m_e\). The electric field is almost
+identical, since it is fixed by the charge distribution; only the scalar
+field distinguishes the masses.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 2}]{figs/fig2_ei_ee.png}}
-\caption{Figure 2}
-\end{figure}
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig2_ei_ee.png}}
 
-\textbf{Figure 2.} Electron鈥搃on versus electron鈥損ositron:
-\(\max|\Phi|\) and \(\max|a_\Phi|\) on a logarithmic scale. The
-e鈦篹鈦?field is 260 times smaller but not zero.
+\textbf{Figure 2.} Electron--ion versus electron--positron:
+\(\max|\Phi|\) and \(\max|a_\Phi|\) on a logarithmic scale. The e⁺e⁻
+field is 260 times smaller but not zero.
 
 \subsubsection{4.2 Matter versus electromagnetic
 coupling}\label{matter-versus-electromagnetic-coupling}
@@ -460,11 +452,7 @@ proportional to \(\beta\). A purely electromagnetic coupling changes the
 effective fine-structure constant, not the force on matter. This is a
 clean no-go for ``EM-only'' GUF variants.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 3}]{figs/fig3_beta_kappa.png}}
-\caption{Figure 3}
-\end{figure}
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig3_beta_kappa.png}}
 
 \textbf{Figure 3.} Matter coupling \(\beta\) versus electromagnetic
 coupling \(\kappa\). Case A (\(\kappa\) only) has a field but zero fifth
@@ -545,7 +533,7 @@ chameleon interpretation requires a runaway potential or a much larger
 \subsubsection{5.3 Chameleon mapping and
 Casimir}\label{chameleon-mapping-and-casimir}
 
-Mapping to the Ratra鈥揚eebles \(n=1\) chameleon \(V=\Lambda^5/\phi\)
+Mapping to the Ratra--Peebles \(n=1\) chameleon \(V=\Lambda^5/\phi\)
 with coupling \(A=e^{\phi/M_c}\) (\(\beta=M_{\mathrm{Pl}}/M_c\)), the
 dark-energy-scale point \(\Lambda=2.4\) meV is electrode-dominated:
 \(\Delta R/R=5.7\%\) and the electrode residual is \(8.4\times10^{-8}\)
@@ -574,15 +562,11 @@ is unit-dependent; a quantitative comparison requires the physical
 normalization of \(\Phi\), which the benchmark does not fix. We state
 this as an order-of-magnitude constraint, not a precise exclusion.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 4}]{figs/fig4_constraints.png}}
-\caption{Figure 4}
-\end{figure}
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig4_constraints.png}}
 
 \textbf{Figure 4.} Exclusion factors at the benchmark point. MICROSCOPE
 and the atomic-clock estimate are direct; the density-screening factor
-shows that the copper term is negligible. The Casimir exclusion of 搂5.3
+shows that the copper term is negligible. The Casimir exclusion of §5.3
 is a separate, parameter-space constraint and is not shown as a factor.
 
 \subsection{6. Discussion}\label{discussion}
@@ -594,7 +578,7 @@ In the non-relativistic trace coupling, the source is the mass density.
 A plasma at \(n_e=10^{18}\) m\(^{-3}\) has
 \(\rho\approx1.7\times10^{-9}\) kg/m\(^3\) (hydrogen) or
 \(1.1\times10^{-7}\) kg/m\(^3\) (copper), versus \(8.96\times10^{3}\)
-kg/m\(^3\) for solid copper 鈥?a gap of 11鈥?3 orders of magnitude. Hot
+kg/m\(^3\) for solid copper --- a gap of 11--13 orders of magnitude. Hot
 plasma is not a better source: the trace
 \(T_{\mathrm{pl}}=-n(m-\tfrac32T)\) decreases with temperature and
 vanishes at \(T=\tfrac23m\). The plasma's advantage is controllability,
@@ -627,28 +611,24 @@ change of parameters:
 \subsubsection{6.3 Negative energy and the warp/wormhole
 route}\label{negative-energy-and-the-warpwormhole-route}
 
-The third GUF claim 鈥?antigravity or warp-like metric engineering
-鈥?requires negative energy. The Casimir effect provides at most
+The third GUF claim --- antigravity or warp-like metric engineering ---
+requires negative energy. The Casimir effect provides at most
 \(\sim10^{8}\) J in an optimistic one-cubic-metre nanolaminate, while an
 Alcubierre bubble {[}8{]} of radius 10 m at 20 km/s requires
 \(\sim1.5\times10^{36}\) J, a 1 m wormhole \(\sim1.2\times10^{44}\) J,
 and antigravity at white-dwarf density \(\sim9\times10^{25}\) J. The gap
-is 17鈥?5 orders of magnitude, and quantum inequalities forbid storing
+is 17--35 orders of magnitude, and quantum inequalities forbid storing
 negative energy for macroscopic times {[}7{]}. A parameter sweep over
 bubble radius, speed, and wall thickness finds no macroscopic corner:
 even a 1 mm bubble at 1 m/s is \(10^{14}\) times above the Casimir
 bound. This is the subject of a companion audit.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5}]{figs/fig5_negative_energy.png}}
-\caption{Figure 5}
-\end{figure}
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig5_negative_energy.png}}
 
 \textbf{Figure 5.} Negative-energy ledger: the optimistic Casimir limit
-(\(4.3\times10^{8}\) J for a 1 m鲁 nanolaminate) versus the requirements
+(\(4.3\times10^{8}\) J for a 1 m³ nanolaminate) versus the requirements
 of antigravity, warp, and wormhole configurations. The vertical axis is
-logarithmic; the gap is 17鈥?5 orders of magnitude.
+logarithmic; the gap is 17--35 orders of magnitude.
 
 \subsubsection{6.4 Limitations}\label{limitations}
 
@@ -671,24 +651,24 @@ logarithmic; the gap is 17鈥?5 orders of magnitude.
 \item
   The MICROSCOPE bound assumes an unscreened light scalar; screening
   would weaken it, which is precisely why the density-screening check in
-  搂5.2 matters.
+  §5.2 matters.
 \end{itemize}
 
 \subsection{7. Conclusion}\label{conclusion}
 
-The GUF scalar鈥損lasma model, as specified by its own equations and
+The GUF scalar--plasma model, as specified by its own equations and
 benchmark parameters, passes a set of numerical acceptance tests but
 fails the experimental ones. The benchmark point is excluded by
 MICROSCOPE by a factor \(\sim4\times10^{6}\); the
 cosine-plus-exponential model does not screen in copper; and the
 candidate chameleon window consistent with a plasma source lies inside
 the quantum Casimir pressure exclusion region reported in Ref. {[}4{]}.
-The electron鈥損ositron case is not a null source: its trace is
+The electron--positron case is not a null source: its trace is
 mass-weighted and changes sign at \(T=\tfrac23m_e\). The \(\kappa\)-only
 case produces a field but no fifth force. We conclude that the model
 class, in its current form, is not a viable fifth-force candidate. A
 viable successor must introduce screening, non-universal coupling, or a
-different mechanism 鈥?not a different parameter point.
+different mechanism --- not a different parameter point.
 
 \subsection{Appendix A. Numerical
 operators}\label{appendix-a.-numerical-operators}
@@ -754,7 +734,7 @@ surprises for tests of gravity in space,'' \emph{Phys. Rev.~Lett.}
 {[}3{]} C. Burrage and J. Sakstein, ``A compendium of chameleon
 constraints,'' \emph{JCAP} \textbf{11} (2016) 045, arXiv:1609.01192.
 
-{[}4{]} H. Fischer, C. K盲ding, and M. Pitschmann, ``Screened scalar
+{[}4{]} H. Fischer, C. Käding, and M. Pitschmann, ``Screened scalar
 fields in the laboratory and the solar system,'' arXiv:2405.14638
 (2024).
 

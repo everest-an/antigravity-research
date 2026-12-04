@@ -5,20 +5,20 @@ Two independent English research drafts by **ANMUNING** (*Independent Researcher
 ## 1. A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
 
 - **File:** [`experiments/guf-plasma/paper/draft.md`](experiments/guf-plasma/paper/draft.md)
-- **Exports:** `draft.docx`, `draft.tex`, `draft.html`
+- **Exports:** `draft.docx`, `draft.tex`, `draft.html`, `draft.pdf`
 - **arXiv metadata:** [`ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md) · **bundle:** `arxiv-submission.zip`
 - **Categories:** `gr-qc` (primary), `physics.plasm-ph` (cross-list)
-- **Status:** v0.3, author/metadata complete; final PDF compile pending.
+- **Status:** v0.3; PDF compiled with Typst (12 pages); final arXiv upload pending.
 
 **One-line:** A 1D/coaxial scalar–plasma solver passes Bessel, discrete-Gauss, grid, and boundary tests ($2.35\times10^{-6}$, $\sim6\times10^{-10}$), but the benchmark point is excluded by MICROSCOPE ($\sim4\times10^{6}$), the cosine-plus-exponential model has no density screening (28 orders), and the remaining chameleon window lies inside the quantum Casimir pressure exclusion region.
 
 ## 2. Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWSAP reference documents
 
 - **File:** [`experiments/advanced-propulsion/paper/draft.md`](experiments/advanced-propulsion/paper/draft.md)
-- **Exports:** `draft.docx`, `draft.tex`, `draft.html`
+- **Exports:** `draft.docx`, `draft.tex`, `draft.html`, `draft.pdf`
 - **arXiv metadata:** [`ARXIV.md`](experiments/advanced-propulsion/paper/ARXIV.md) · **bundle:** `arxiv-submission.zip`
 - **Categories:** `gr-qc` (primary), `physics.pop-ph` (cross-list)
-- **Status:** v0.1, author/metadata complete; final PDF compile pending.
+- **Status:** v0.1; PDF compiled with Typst (8 pages); final arXiv upload pending.
 
 **One-line:** Of the 37 public AAWSAP DIRDs, 8 address exotic spacetime/negative-energy propulsion; all are bottlenecked on macroscopic negative energy. The Casimir limit is $\sim10^{8}$ J, while warp, wormhole, and antigravity requirements are $10^{26}$–$10^{44}$ J — a gap of 17–35 orders of magnitude, with quantum inequalities forbidding storage.
 
@@ -32,7 +32,7 @@ Two independent English research drafts by **ANMUNING** (*Independent Researcher
 | LaTeX source | ✅ | ✅ |
 | arXiv metadata | ✅ | ✅ |
 | Source bundle | ✅ | ✅ |
-| Final PDF compile | ⬜ | ⬜ |
+| Final PDF compile | ✅ (Typst, 12 pp.) | ✅ (Typst, 8 pp.) |
 | arXiv upload | ⬜ | ⬜ |
 
 ## Reproducibility
