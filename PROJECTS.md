@@ -52,6 +52,8 @@ GUF 标量场—等离子体：v0.2 / v0.9 的模型闭合与一维求解器。
 | **E3.6** | 屏蔽 go/no-go | `screening.mjs`、`SCREENING.md` | 完成 | 等离子体源可探测；$M\sim10^{-15}$ GeV 窗口内电极屏蔽 $10^{-9}$、等离子体占优 5 倍 |
 | **E3.7** | 约束叠图 | `CONSTRAINTS.md` | 完成 | 暗能量尺度不可行；超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭 |
 | **E3.8** | 论文大纲 | `paper/OUTLINE.md` | 完成 | 负结果论文：数值审计 + 实验排除；摘要/章节/图表/缺口 |
+| **E3.9** | 同轴 e⁺e⁻ | `results-ee.md` | 完成 | e⁺e⁻ 场小 260 倍；源非零，$T=2m/3$ 符号翻转 |
+| **E3.10** | chameleon 线性化 | `chameleon.mjs`、`results-chameleon.md` | 完成 | $M=10^{-15}$ GeV：范围 9.1 cm、$\chi_{\rm mid}=0.65$；全非线性待做 |
 
 ### E3 的下一个可发表点
 

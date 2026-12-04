@@ -61,6 +61,8 @@ node experiments/guf-plasma/solver.mjs
 - 屏蔽 go/no-go：[`SCREENING.md`](experiments/guf-plasma/SCREENING.md)（$M\sim10^{-15}$ GeV 窗口；电极屏蔽 $10^{-9}$，等离子体占优 5 倍）
 - 约束叠图：[`CONSTRAINTS.md`](experiments/guf-plasma/CONSTRAINTS.md)（超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭）
 - 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 实验排除；投稿前缺口）
+- e–i vs e⁺e⁻：[`results-ee.md`](experiments/guf-plasma/results-ee.md)（e⁺e⁻ 场小 260 倍；电荷对称 ≠ 源为零）
+- chameleon 线性化：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、中心场 0.65；全非线性待做）
 
 ### `experiments/ufo-reports` — UAP 报告物理审计
 
