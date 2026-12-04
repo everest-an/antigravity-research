@@ -61,6 +61,12 @@ node experiments/guf-plasma/solver.mjs
 - 屏蔽 go/no-go：[`SCREENING.md`](experiments/guf-plasma/SCREENING.md)（$M\sim10^{-15}$ GeV 窗口；电极屏蔽 $10^{-9}$，等离子体占优 5 倍）
 - 约束叠图：[`CONSTRAINTS.md`](experiments/guf-plasma/CONSTRAINTS.md)（超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭）
 
+### `experiments/ufo-reports` — UAP 报告物理审计
+
+公开来源（AARO 年报、Nimitz 定量分析）的约束审计，不是外星技术证据。
+
+- 审计：[`AUDIT.md`](experiments/ufo-reports/AUDIT.md)（证据分级、~1100 GW 功率、Mach 60 热/音爆约束、Lazar 与访谈文本的证据标准）
+
 ## 工具
 
 等距绘图用的是 [anatomy](https://github.com/everest-an/anatomy) skill（fork of [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)）。安装：
@@ -78,7 +84,8 @@ antigravity-research/
 ├── experiments/
 │   ├── searl-seg/          模型、构建、模拟、页面、史料、论文、定理与证书
 │   ├── gravity-controller/ 交互实验台 + 能量账单注记
-│   └── guf-plasma/         标量场—等离子体模型 + 一维求解器
+│   ├── guf-plasma/         标量场—等离子体模型 + 一维求解器
+│   └── ufo-reports/        UAP 公开报告的物理审计（约束，不是证据）
 ├── assets/                 索引图
 ├── METHOD.md               七步审计法（可复用）
 ├── PROJECTS.md             两个实验拆成 5 个子项目
