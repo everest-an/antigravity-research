@@ -50,7 +50,7 @@ GUF 标量场—等离子体：v0.2 / v0.9 的模型闭合与一维求解器。
 | **E3.4** | 材料模块 | `MATERIALS.md` | 完成 | 铜的三种角色、导体标量边界、Cu/Al/石墨对照 |
 | **E3.5** | 同轴径向 | `radial.mjs`、`RADIAL.md`、`results-v10.md`、`results-convergence.md` | 完成 | Bessel 基准 + 四区联立；验收 4/6；第五力排除 |
 | **E3.6** | 屏蔽 go/no-go | `screening.mjs`、`SCREENING.md` | 完成 | 等离子体源可探测；$M\sim10^{-15}$ GeV 窗口内电极屏蔽 $10^{-9}$、等离子体占优 5 倍 |
-| **E3.7** | 约束叠图 | `CONSTRAINTS.md` | 完成 | 暗能量尺度不可行；超轻窗口 $\Lambda\sim10^{-15}$ GeV，需 $r\lesssim10$ cm；低 $\Lambda$ 约束待查 |
+| **E3.7** | 约束叠图 | `CONSTRAINTS.md` | 完成 | 暗能量尺度不可行；超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭 |
 
 ### E3 的下一个可发表点
 
