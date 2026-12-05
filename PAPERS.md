@@ -1,6 +1,6 @@
 # Papers
 
-Two independent English research drafts by **ANMUNING** (*Independent Researcher*). Both are negative-result / constraint studies: they do not claim a new force or a recovered technology.
+Two independent English research drafts by **ANMUNING** (*Everest Holdings Group Co., Limited*). Both are negative-result / constraint studies: they do not claim a new force or a recovered technology.
 
 ## 1. A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
 

@@ -8,7 +8,7 @@ A numerical audit and experimental exclusion of a scalar-field–plasma fifth fo
 
 ANMUNING
 
-Affiliation: Independent Researcher
+Affiliation: Everest Holdings Group Co., Limited
 
 ## Abstract
 
@@ -31,7 +31,7 @@ CC BY 4.0 (recommended for maximum reuse; the repository is MIT-licensed for cod
 ## Submission checklist
 
 - [x] Title and abstract
-- [x] Author: ANMUNING, Independent Researcher
+- [x] Author: ANMUNING, Everest Holdings Group Co., Limited
 - [x] Categories: gr-qc (primary), physics.plasm-ph (cross-list)
 - [x] Figures: `paper/figs/*.png` (5 files)
 - [x] LaTeX source: `paper/draft.tex`

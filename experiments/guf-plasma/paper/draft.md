@@ -3,7 +3,7 @@
 **Draft v0.3 — author and submission metadata added. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
-*Independent Researcher*
+*Everest Holdings Group Co., Limited*
 
 ## Abstract
 

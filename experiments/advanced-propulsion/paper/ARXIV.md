@@ -8,7 +8,7 @@ Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWS
 
 ANMUNING
 
-Affiliation: Independent Researcher
+Affiliation: Everest Holdings Group Co., Limited
 
 ## Abstract
 
@@ -30,7 +30,7 @@ CC BY 4.0.
 ## Submission checklist
 
 - [x] Title and abstract
-- [x] Author: ANMUNING, Independent Researcher
+- [x] Author: ANMUNING, Everest Holdings Group Co., Limited
 - [x] Categories: gr-qc (primary), physics.pop-ph (cross-list)
 - [x] Figures: `paper/figs/fig1_portfolio.png`, `fig2_negative_energy.png`
 - [x] LaTeX source: `paper/draft.tex`
