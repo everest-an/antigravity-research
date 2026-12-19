@@ -75,6 +75,8 @@ node experiments/guf-plasma/solver.mjs
 - chameleon 全解：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、$\chi_{\rm mid}=0.648$（线性）/ $0.854$（全非线性）、壁层 $\sim10^{-7}$ m；RK45 校验）
 - 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.9，含 §6.1 标度 no-go，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
 - 下一步路线：[`ROADMAP.md`](experiments/guf-plasma/ROADMAP.md)（三条逃生路径的可行性、修正与近期计算）
+- 引力 vs 电力：[`GRAVITY-EM.md`](experiments/guf-plasma/GRAVITY-EM.md)（基本力比 $10^{39}$–$10^{42}$、β–κ 独立、装置内电场/第五力实测比值）
+- 参数空间图：[`results-paramspace.md`](experiments/guf-plasma/results-paramspace.md)（$M_c$–$\Lambda$ 平面：可行业 97% 落在 Casimir 区）
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 
