@@ -246,9 +246,10 @@
 id="a-numerical-audit-of-a-scalar-fieldplasma-fifth-force-benchmark-solver-and-constraints-from-existing-experiments">A
 numerical audit of a scalar-field–plasma fifth force: benchmark solver
 and constraints from existing experiments</h1>
-<p><strong>Draft v0.5. Claims separated into benchmark and chameleon
-branch; e⁺e⁻ temperature scan added. All numbers are reproducible from
-the scripts listed in Appendix D.</strong></p>
+<p><strong>Draft v0.6. Claims separated into benchmark and chameleon
+branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir
+boundary added. All numbers are reproducible from the scripts listed in
+Appendix D.</strong></p>
 <p><strong>ANMUNING</strong><br />
 <em>Everest Holdings Group Co., Limited</em></p>
 <h2 id="abstract">Abstract</h2>
@@ -261,10 +262,13 @@ confront two representative parameter choices with existing constraints.
 At the benchmark coupling <span
 class="math inline">\(\beta=\kappa=10^{-4}\)</span>, MICROSCOPE excludes
 the unscreened fifth force by a factor <span
-class="math inline">\(\sim4\times10^{6}\)</span>, and the
+class="math inline">\(\sim4\times10^{6}\)</span>. The
 cosine-plus-exponential model shows no density screening: the copper
-density term is 28 orders of magnitude below the bare mass. For the
-chameleon branch at <span class="math inline">\(\beta=10\)</span> (<span
+density term is 28 orders of magnitude below the bare mass. Screening
+would require <span
+class="math inline">\(\beta\approx7.7\times10^{9}\)</span>, 17 orders
+above the MICROSCOPE bound. For the chameleon branch at <span
+class="math inline">\(\beta=10\)</span> (<span
 class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>), the only
 window that a plasma source can reach (<span
 class="math inline">\(\Lambda\sim10^{-6}\)</span> eV) lies inside the
@@ -816,10 +820,19 @@ class="math inline">\(^{-1}\)</span>:</p>
 class="math display">\[\frac{\beta^2\rho_{\mathrm{Cu}}/M_{\mathrm{Pl}}^2}{m_0^2}\approx1.7\times10^{-28}.
 \]</span></p>
 <p>The density term is 28 orders of magnitude below the bare mass.
-<strong>The cosine-plus-exponential model does not screen in
-copper.</strong> A chameleon interpretation requires a runaway potential
-or a much larger <span class="math inline">\(\beta\)</span>, the latter
-being constrained by eq. (18).</p>
+<strong>The cosine-plus-exponential model does not screen in copper at
+the benchmark.</strong> Varying <span
+class="math inline">\(\beta\)</span> does not help: the ratio scales as
+<span class="math inline">\(\beta^2\)</span>, so <span
+class="math inline">\(R=1\)</span> requires <span
+class="math inline">\(\beta\approx7.7\times10^{9}\)</span>, while
+MICROSCOPE requires <span
+class="math inline">\(\beta\lesssim5\times10^{-8}\)</span>. The two
+conditions are separated by 17 orders of magnitude, so no <span
+class="math inline">\(\beta\)</span> satisfies both. A chameleon
+interpretation therefore requires a runaway potential or a non-universal
+coupling, not a different <span
+class="math inline">\(\beta\)</span>.</p>
 <h3 id="chameleon-mapping-and-casimir">5.3 Chameleon mapping and
 Casimir</h3>
 <p>Mapping to the Ratra–Peebles <span class="math inline">\(n=1\)</span>
@@ -837,14 +850,18 @@ class="math inline">\(10^{-6}\)</span> eV), where the electrode is
 screened to <span class="math inline">\(\sim3\times10^{-10}\)</span> and
 the plasma signal can reach <span
 class="math inline">\(8.8\times10^{-15}\)</span> m/s<span
-class="math inline">\(^2\)</span> at 5 cm. However, the point <span
-class="math inline">\(M_c/m_{\mathrm{pl}}=0.1\)</span>, <span
-class="math inline">\(\Lambda=10^{-6}\)</span> eV lies inside the
-<strong>Quantum Casimir pressure</strong> exclusion region of Fig. 1b of
-Ref. [4]. The window is therefore excluded at the stated confidence
-level. A direct overlay requires the numerical data behind that figure;
-the published figure is sufficient for the order-of-magnitude
-conclusion.</p>
+class="math inline">\(^2\)</span> at 5 cm. However, we digitized the
+boundary of the <strong>Quantum Casimir pressure</strong> region from
+the published vector figure (Fig. 1b of Ref. [4]): at <span
+class="math inline">\(M_c/m_{\mathrm{pl}}=0.1\)</span> the top of the
+region is <span
+class="math inline">\(\log_{10}(\Lambda/{\mathrm{eV}})\approx-3.82\)</span>
+(<span class="math inline">\(\Lambda\approx1.5\times10^{-4}\)</span>
+eV). The candidate point <span
+class="math inline">\(\Lambda=10^{-6}\)</span> eV lies 2.2 orders of
+magnitude inside the region. The window is therefore excluded at the
+stated confidence level; the digitized boundary and the script are in
+the repository.</p>
 <h3 id="atomic-clocks-and-the-kappa-channel">5.4 Atomic clocks and the
 <span class="math inline">\(\kappa\)</span> channel</h3>
 <p>The electromagnetic coupling shifts the fine-structure constant:</p>
@@ -889,7 +906,12 @@ class="math inline">\(T=2m_e/3\)</span>. In the coaxial geometry the
 total field crosses zero at <span
 class="math inline">\(T\approx3.47\,m_e\)</span>, because the copper
 wall adds a positive offset; the trace zero and the device-field zero
-are therefore distinct.</p>
+are therefore distinct. The <span class="math inline">\(\beta\)</span>
+scaling points the same way: density screening needs <span
+class="math inline">\(\beta\approx7.7\times10^{9}\)</span>, while
+MICROSCOPE requires <span
+class="math inline">\(\beta\lesssim5\times10^{-8}\)</span>, so no single
+<span class="math inline">\(\beta\)</span> satisfies both.</p>
 <h3 id="what-would-survive">6.2 What would survive</h3>
 <p>Three routes could change the conclusion, and each requires a
 different model rather than a different parameter point. A screened
@@ -1001,8 +1023,10 @@ class="math inline">\(\mu\)</span>).</p>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/radial.mjs <span class="at">--N</span> 4001 <span class="at">--R</span> 40</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/radial.mjs <span class="at">--N</span> 4001 <span class="at">--R</span> 40 <span class="at">--comp</span> ee</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/ee-scan.mjs</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/param-scan.mjs</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> experiments/guf-plasma/casimir_digitize.py Chameleonn=1.pdf</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
 <h2 id="acknowledgements">Acknowledgements</h2>
 <p>The author thanks the open-source scientific community for the tools
 used in this work (Node.js, Pandoc, and PyMuPDF), and acknowledges the

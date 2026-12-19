@@ -1,13 +1,13 @@
 # A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
-**Draft v0.5. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan added. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.6. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir boundary added. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
 *Everest Holdings Group Co., Limited*
 
 ## Abstract
 
-Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$, and the cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\mathrm{Pl}}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
+Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$. The cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. Screening would require $\beta\approx7.7\times10^{9}$, 17 orders above the MICROSCOPE bound. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\mathrm{Pl}}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
 
 ## 1. Introduction
 
@@ -214,11 +214,11 @@ For copper, $\rho_{\mathrm{Cu}}=8.96$ g/cm$^3=3.9\times10^{-17}$ GeV$^4$, $M_{\m
 
 $$\frac{\beta^2\rho_{\mathrm{Cu}}/M_{\mathrm{Pl}}^2}{m_0^2}\approx1.7\times10^{-28}. $$
 
-The density term is 28 orders of magnitude below the bare mass. **The cosine-plus-exponential model does not screen in copper.** A chameleon interpretation requires a runaway potential or a much larger $\beta$, the latter being constrained by eq. (18).
+The density term is 28 orders of magnitude below the bare mass. **The cosine-plus-exponential model does not screen in copper at the benchmark.** Varying $\beta$ does not help: the ratio scales as $\beta^2$, so $R=1$ requires $\beta\approx7.7\times10^{9}$, while MICROSCOPE requires $\beta\lesssim5\times10^{-8}$. The two conditions are separated by 17 orders of magnitude, so no $\beta$ satisfies both. A chameleon interpretation therefore requires a runaway potential or a non-universal coupling, not a different $\beta$.
 
 ### 5.3 Chameleon mapping and Casimir
 
-Mapping to the Ratra–Peebles $n=1$ chameleon $V=\Lambda^5/\phi$ with coupling $A=e^{\phi/M_c}$ ($\beta=M_{\mathrm{Pl}}/M_c$), the dark-energy-scale point $\Lambda=2.4$ meV is electrode-dominated: $\Delta R/R=5.7\%$ and the electrode residual is $8.4\times10^{-8}$ m/s$^2$, six orders above the plasma signal. The only surviving window is ultralight, $\Lambda\sim10^{-15}$ GeV ($10^{-6}$ eV), where the electrode is screened to $\sim3\times10^{-10}$ and the plasma signal can reach $8.8\times10^{-15}$ m/s$^2$ at 5 cm. However, the point $M_c/m_{\mathrm{pl}}=0.1$, $\Lambda=10^{-6}$ eV lies inside the **Quantum Casimir pressure** exclusion region of Fig. 1b of Ref. [4]. The window is therefore excluded at the stated confidence level. A direct overlay requires the numerical data behind that figure; the published figure is sufficient for the order-of-magnitude conclusion.
+Mapping to the Ratra–Peebles $n=1$ chameleon $V=\Lambda^5/\phi$ with coupling $A=e^{\phi/M_c}$ ($\beta=M_{\mathrm{Pl}}/M_c$), the dark-energy-scale point $\Lambda=2.4$ meV is electrode-dominated: $\Delta R/R=5.7\%$ and the electrode residual is $8.4\times10^{-8}$ m/s$^2$, six orders above the plasma signal. The only surviving window is ultralight, $\Lambda\sim10^{-15}$ GeV ($10^{-6}$ eV), where the electrode is screened to $\sim3\times10^{-10}$ and the plasma signal can reach $8.8\times10^{-15}$ m/s$^2$ at 5 cm. However, we digitized the boundary of the **Quantum Casimir pressure** region from the published vector figure (Fig. 1b of Ref. [4]): at $M_c/m_{\mathrm{pl}}=0.1$ the top of the region is $\log_{10}(\Lambda/{\mathrm{eV}})\approx-3.82$ ($\Lambda\approx1.5\times10^{-4}$ eV). The candidate point $\Lambda=10^{-6}$ eV lies 2.2 orders of magnitude inside the region. The window is therefore excluded at the stated confidence level; the digitized boundary and the script are in the repository.
 
 ### 5.4 Atomic clocks and the $\kappa$ channel
 
@@ -238,7 +238,7 @@ Taken together, the results exclude the benchmark point and the chameleon window
 
 ### 6.1 Why plasma is a weak scalar source
 
-The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$. In the coaxial geometry the total field crosses zero at $T\approx3.47\,m_e$, because the copper wall adds a positive offset; the trace zero and the device-field zero are therefore distinct.
+The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$. In the coaxial geometry the total field crosses zero at $T\approx3.47\,m_e$, because the copper wall adds a positive offset; the trace zero and the device-field zero are therefore distinct. The $\beta$ scaling points the same way: density screening needs $\beta\approx7.7\times10^{9}$, while MICROSCOPE requires $\beta\lesssim5\times10^{-8}$, so no single $\beta$ satisfies both.
 
 ### 6.2 What would survive
 
@@ -281,6 +281,8 @@ node experiments/guf-plasma/solver.mjs --suite
 node experiments/guf-plasma/radial.mjs --N 4001 --R 40
 node experiments/guf-plasma/radial.mjs --N 4001 --R 40 --comp ee
 node experiments/guf-plasma/ee-scan.mjs
+node experiments/guf-plasma/param-scan.mjs
+python experiments/guf-plasma/casimir_digitize.py Chameleonn=1.pdf
 node experiments/guf-plasma/convergence.mjs
 node experiments/guf-plasma/chameleon.mjs
 ```
