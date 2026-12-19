@@ -89,9 +89,10 @@ We revisit a class of models in which a light scalar field couples to the trace 
 
 ## 5. 还缺什么（投稿前）
 
-1. **同轴的 e–i vs e⁺e⁻**：已完成。$N=4001$、$R=40$：$\max|\Phi|=1.324$（e–i）vs $5.057\times10^{-3}$（e⁺e⁻），小 262 倍；电荷对称 ≠ 源为零；迹零点 $T=2m/3$，同轴总场零点 $T\approx3.46\,m_e$。见 `results-ee.md`、`results-ee-scan.md`。
+1. **同轴的 e–i vs e⁺e⁻**：已完成。$N=4001$、$R=40$：$\max|\Phi|=1.324$（e–i）vs $5.057\times10^{-3}$（e⁺e⁻），小 262 倍；电荷对称 ≠ 源为零；迹零点 $T=2m/3$，同轴总场零点 $T\approx3.46\,m_e$，且零点偏移随壁源 $\rho_w$ 线性移动（`results-zero-offset.md`：$T^*-2m/3=0.278\,\rho_w$，$\rho_w\to0$ 回到 $2m/3$）。见 `results-ee.md`、`results-ee-scan.md`。
 2. **收敛阶**：已修到二阶。根因是 fixedN 归一化积分的半格/右端点误差与界面处 $\nabla\varphi$、$\Phi'$ 的差分处理；现在固定半径场值 $p=2.00$、梯度 $p=1.99$（`results-convergence.md`）。
-3. **chameleon 全解**：线性化外部解已完成（`results-chameleon.md`：$M=10^{-15}$ GeV 时 $m_{\rm eff}=2.18\times10^{-15}$ GeV、范围 9.1 cm、$\chi_{\rm mid}=0.65$）；全非线性解需要自适应网格解析 $\sim10^{-10}$ m 的铜壁薄壳，留作后续工作。Casimir 排除已是决定性的。
+3. **chameleon 全解**：线性化外部解 + 全非线性平板解都已完成（`results-chameleon.md`：$M=10^{-15}$ GeV 时 $m_{\rm eff}=2.18\times10^{-15}$ GeV、范围 9.1 cm、线性化 $\chi_{\rm mid}=0.648$、全非线性 $\chi_{\rm mid}=0.854$、壁面边界层 $\sim10^{-7}$ m，RK45 打靶独立校验）。Casimir 排除仍具决定性。
+3b. **标度 no-go**：§6.1 给出 $a_5/a_N=2\beta^2(1+mr)e^{-mr}$，证明未屏蔽时等离子体是房间里最弱的源、被自己的固体电极压过；屏蔽是唯一出路，而唯一窗口被 Casimir 排除。
 4. **文献**：把 GUF 的原始报告/说法列成 claim 表，逐条对应本文的检验。
 5. **英文写作**：目前是中文大纲；投稿需要英文全文。
 

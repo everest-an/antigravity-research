@@ -71,8 +71,10 @@ node experiments/guf-plasma/solver.mjs
 - 约束叠图：[`CONSTRAINTS.md`](experiments/guf-plasma/CONSTRAINTS.md)（超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭）
 - 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 现有实验约束；投稿前缺口）
 - e–i vs e⁺e⁻：[`results-ee.md`](experiments/guf-plasma/results-ee.md)（e⁺e⁻ 场小 262 倍；电荷对称 ≠ 源为零；迹零点 $T=2m/3$，同轴总场零点 $T\approx3.46\,m_e$）
-- chameleon 线性化：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、中心场 0.65；全非线性待做）
-- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.7，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
+- 零点偏移律：[`results-zero-offset.md`](experiments/guf-plasma/results-zero-offset.md)（改壁源 $\rho_w$：$T^*-2m_e/3=0.278\,\rho_w$，$\rho_w\to0$ 回到 $2m_e/3$）
+- chameleon 全解：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、$\chi_{\rm mid}=0.648$（线性）/ $0.854$（全非线性）、壁层 $\sim10^{-7}$ m；RK45 校验）
+- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.9，含 §6.1 标度 no-go，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
+- 下一步路线：[`ROADMAP.md`](experiments/guf-plasma/ROADMAP.md)（三条逃生路径的可行性、修正与近期计算）
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 

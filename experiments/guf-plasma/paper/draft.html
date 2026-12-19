@@ -246,11 +246,13 @@
 id="a-numerical-audit-of-a-scalar-fieldplasma-fifth-force-benchmark-solver-and-constraints-from-existing-experiments">A
 numerical audit of a scalar-field–plasma fifth force: benchmark solver
 and constraints from existing experiments</h1>
-<p><strong>Draft v0.7. Claims separated into benchmark and chameleon
-branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir
-boundary added; fixed-<span class="math inline">\(N\)</span>
-normalization and interface derivatives corrected so the coaxial solver
-is second-order. All numbers are reproducible from the scripts listed in
+<p><strong>Draft v0.9. Claims separated into benchmark and chameleon
+branch; e⁺e⁻ temperature scan, zero-offset scaling with the wall source,
+β-screening scan, and digitized Casimir boundary added; fixed-<span
+class="math inline">\(N\)</span> normalization and interface derivatives
+corrected so the coaxial solver is second-order; a scaling no-go for
+unscreened plasma sources is added and the chameleon slab is solved
+nonlinearly. All numbers are reproducible from the scripts listed in
 Appendix D.</strong></p>
 <p><strong>ANMUNING</strong><br />
 <em>Everest Holdings Group Co., Limited</em></p>
@@ -260,10 +262,17 @@ anomalous forces. We test this proposal with one-dimensional planar and
 coaxial solvers that keep the fixed-particle-number and
 fixed-chemical-potential ensembles separate, and validate them against
 analytic Bessel, discrete-Gauss, second-order grid, and boundary tests.
-We then confront two representative parameter choices with existing
-constraints. At the benchmark coupling <span
-class="math inline">\(\beta=\kappa=10^{-4}\)</span>, MICROSCOPE excludes
-the unscreened fifth force by a factor <span
+A scaling argument then closes the unscreened channel: for a universal
+coupling the fifth force at distance <span
+class="math inline">\(r\)</span> is <span
+class="math inline">\(2\beta^2(1+mr)e^{-mr}\)</span> times the Newtonian
+force of the same mass, so a plasma is 11 orders of magnitude weaker per
+unit volume than solid copper and its own solid electrodes dominate—at
+<span class="math inline">\(\beta=10\)</span> a 10 kg electrode already
+produces <span class="math inline">\(1.5\times10^{-6}\)</span> m/s<span
+class="math inline">\(^2\)</span> at 0.3 m. At the benchmark coupling
+<span class="math inline">\(\beta=\kappa=10^{-4}\)</span>, MICROSCOPE
+excludes the unscreened fifth force by a factor <span
 class="math inline">\(\sim4\times10^{6}\)</span>. The
 cosine-plus-exponential model shows no density screening: the copper
 density term is 28 orders of magnitude below the bare mass. Screening
@@ -274,15 +283,18 @@ class="math inline">\(\beta=10\)</span> (<span
 class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>), the only
 window that a plasma source can reach (<span
 class="math inline">\(\Lambda\sim10^{-6}\)</span> eV) lies inside the
-quantum Casimir pressure exclusion region. Charge symmetry does not
-cancel the scalar source: the electron–positron trace is mass-weighted
-and changes sign at <span class="math inline">\(T=2m_e/3\)</span>. In
-the coaxial geometry the total field changes sign at <span
+quantum Casimir pressure exclusion region; the full nonlinear slab
+solution confirms the thin-shell picture, with a <span
+class="math inline">\(10^{-7}\)</span> m wall layer. Charge symmetry
+does not cancel the scalar source: the electron–positron trace is
+mass-weighted and changes sign at <span
+class="math inline">\(T=2m_e/3\)</span>. In the coaxial geometry the
+total field changes sign at <span
 class="math inline">\(T\approx3.46\,m_e\)</span>, because the copper
-wall adds a positive offset. A purely electromagnetic coupling produces
-a field but no fifth force. These results exclude the benchmark point
-and the chameleon window, and define the conditions for a screened
-successor.</p>
+wall adds a positive offset that scales linearly with the wall density.
+A purely electromagnetic coupling produces a field but no fifth force. A
+viable successor therefore needs screening, a non-universal coupling, or
+a different mechanism.</p>
 <h2 id="introduction">1. Introduction</h2>
 <p>Light scalar fields are generic in modified gravity and dark-energy
 models. A scalar coupled to matter with strength <span
@@ -312,8 +324,13 @@ parameter choices with existing constraints: a benchmark point (<span
 class="math inline">\(\beta=\kappa=10^{-4}\)</span>, <span
 class="math inline">\(m_0=0.1\)</span>) and a chameleon branch (<span
 class="math inline">\(\beta=10\)</span>, <span
-class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>). We do not test
-the negative-energy channel; it lies outside the model studied here.</p>
+class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>). A scaling
+argument, independent of the solver, shows that an unscreened plasma is
+the weakest scalar source in the device and that its own electrodes
+bound it; only a screened model can escape, and that window is tested
+with the solver and the Casimir bound and solved nonlinearly. We do not
+test the negative-energy channel; it lies outside the model studied
+here.</p>
 <p>The paper is organized as follows. Section 2 specifies the model.
 Section 3 describes the solver and its validation. Section 4 presents
 the results. Section 5 compares with MICROSCOPE, atomic-clock, and
@@ -692,6 +709,72 @@ class="math inline">\(T_e=T_i=T\)</span>). The trace zero at <span
 class="math inline">\(T=2m_e/3\)</span> does not coincide with the
 device-field zero at <span
 class="math inline">\(T=3.456\,m_e\)</span>.</p>
+<p>The offset is not a universal constant: it is the wall source.
+Because the scalar equation is affine in the plasma source <span
+class="math inline">\(n(m-\tfrac32T)\)</span> while the wall source
+<span class="math inline">\(\beta\rho_w A(\Phi)\)</span> is <span
+class="math inline">\(T\)</span>-independent, the device field is of the
+form <span class="math inline">\(\Phi(0)=c_0+c_1(1-\tfrac32T)\)</span>,
+with <span class="math inline">\(c_0\)</span> the wall bias at <span
+class="math inline">\(T=\tfrac23m_e\)</span>. Scanning the wall density
+<span class="math inline">\(\rho_w\)</span> at fixed geometry confirms
+this: <span class="math inline">\(c_1=-1.324\times10^{-3}\)</span> is
+independent of <span class="math inline">\(\rho_w\)</span> (fit residual
+<span class="math inline">\(&lt;6\times10^{-4}\)</span> relative), and
+the offset <span class="math inline">\(T^*-2m_e/3\)</span> scales
+linearly with <span class="math inline">\(\rho_w\)</span> over a factor
+16,</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th><span class="math inline">\(\rho_w\)</span></th>
+<th>2.5</th>
+<th>5</th>
+<th>10</th>
+<th>20</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(T^*/m_e\)</span></td>
+<td>1.355</td>
+<td>2.055</td>
+<td>3.456</td>
+<td>6.256</td>
+<td>11.856</td>
+</tr>
+<tr>
+<td><span class="math inline">\((T^*-\tfrac23m_e)/\rho_w\)</span></td>
+<td>0.2753</td>
+<td>0.2777</td>
+<td>0.2789</td>
+<td>0.2795</td>
+<td>0.2797</td>
+</tr>
+</tbody>
+</table>
+<p>so that <span class="math inline">\(T^*-2m_e/3=0.278\,\rho_w\)</span>
+(mean; spread 1.6%). Removing the wall (<span
+class="math inline">\(\rho_w\to0\)</span>) returns the zero to <span
+class="math inline">\(2m_e/3\)</span>. Two consequences follow. (i) A
+pair plasma at <span class="math inline">\(T=2m_e/3\)</span> is a
+scalar-null source, and the sign of its fifth force reverses as <span
+class="math inline">\(T\)</span> crosses that value; a device with
+screened or low-density walls would show the reversal at <span
+class="math inline">\(2m_e/3\)</span> rather than at <span
+class="math inline">\(3.46\,m_e\)</span>. (ii) Measuring <span
+class="math inline">\(T^*\)</span> and the geometry fixes the wall bias,
+so the pair-plasma scan is a null test of the trace coupling rather than
+a probe of an unknown offset.</p>
 <h3 id="matter-versus-electromagnetic-coupling">4.2 Matter versus
 electromagnetic coupling</h3>
 <p>The planar suite separates <span class="math inline">\(\beta\)</span>
@@ -803,7 +886,8 @@ class="math inline">\(R=6\)</span> they differ by 10%, because the
 ensemble difference is entangled with the domain truncation. This is a
 caution for any comparison: the domain must be large enough before the
 ensembles are compared.</p>
-<h3 id="chameleon-linearized-check">4.4 Chameleon linearized check</h3>
+<h3 id="chameleon-linearized-check-and-full-nonlinear-slab">4.4
+Chameleon: linearized check and full nonlinear slab</h3>
 <p>For the exponential chameleon <span
 class="math inline">\(V=M^4e^{M/\phi}\)</span> with <span
 class="math inline">\(M=10^{-15}\)</span> GeV, <span
@@ -811,17 +895,89 @@ class="math inline">\(\beta=10\)</span>, and <span
 class="math inline">\(L=0.3\)</span> m, the linearized outer solution
 gives <span
 class="math inline">\(m_{\mathrm{eff}}=2.18\times10^{-15}\)</span> GeV,
-range <span class="math inline">\(9.05\)</span> cm, and a midpoint field
-<span class="math inline">\(\chi_{\mathrm{mid}}=0.648\)</span> (in units
-of the plasma minimum). The copper wall pulls the field below its plasma
-minimum; the plasma is not “free”. The wall gradient in the linearized
-solution is <span
-class="math inline">\(a_\Phi=4.58\times10^{-32}\)</span> GeV before the
-thin-shell suppression; the thin-shell factor is <span
-class="math inline">\(2.9\times10^{-10}\)</span>. A full nonlinear
-solution requires resolving a <span
-class="math inline">\(\sim10^{-10}\)</span> m boundary layer and is left
-for future work.</p>
+range <span class="math inline">\(9.05\)</span> cm, <span
+class="math inline">\(\kappa=Lm_{\mathrm{eff}}=3.31\)</span>, and a
+midpoint field <span
+class="math inline">\(\chi_{\mathrm{mid}}=0.648\)</span> in units of the
+plasma minimum <span class="math inline">\(\phi_{\mathrm{pl}}\)</span>.
+The copper wall (<span
+class="math inline">\(\chi_c=\phi_{\mathrm{Cu}}/\phi_{\mathrm{pl}}=4.44\times10^{-2}\)</span>)
+pulls the field below its plasma minimum; the plasma is not “free”.</p>
+<p>We also solved the full nonlinear equation for the same slab, <span
+class="math inline">\(\chi&#39;&#39;=C_0[1-\chi^{-2}e^{a(\chi^{-1}-1)}]\)</span>
+with <span
+class="math inline">\(C_0=(LM)^2u_{\mathrm{pl}}^3e^{u_{\mathrm{pl}}}=3.812\)</span>
+and <span class="math inline">\(a=u_{\mathrm{pl}}=0.881\)</span>, using
+its first integral and the half-width condition; a Dormand–Prince RK45
+shooting check from the centre reproduces <span
+class="math inline">\(\chi_{\mathrm{wall}}\)</span> to <span
+class="math inline">\(10^{-5}\)</span> and <span
+class="math inline">\(|\chi&#39;_{\mathrm{wall}}|\)</span> to <span
+class="math inline">\(4\times10^{-4}\)</span> relative. The nonlinear
+solution is much closer to the plasma minimum (<span
+class="math inline">\(\chi_{\mathrm{mid}}=0.854\)</span> instead of
+<span class="math inline">\(0.648\)</span>) and much steeper at the wall
+(<span class="math inline">\(\chi&#39;(0)=3.81\times10^4\)</span>
+instead of <span class="math inline">\(2.94\)</span>); the excess slope
+is confined to the last <span class="math inline">\(\sim10^{-7}\)</span>
+m. In physical units the wall gradient is <span
+class="math inline">\(\nabla\phi=2.85\times10^{-26}\)</span> GeV<span
+class="math inline">\(^2\)</span>, i.e. <span
+class="math inline">\(a_\Phi=\beta|\nabla\phi|/M_{\mathrm{Pl}}=1.17\times10^{-43}\)</span>
+GeV <span class="math inline">\(=5.3\times10^{-11}\)</span> m/s<span
+class="math inline">\(^2\)</span>. This is an internal boundary-layer
+gradient, not an external signal: applying the spherical thin-shell
+factor <span class="math inline">\(\Delta R/R=3.0\times10^{-10}\)</span>
+leaves <span class="math inline">\(1.6\times10^{-20}\)</span> m/s<span
+class="math inline">\(^2\)</span> at the surface, five orders below the
+<span class="math inline">\(10^{-15}\)</span> m/s<span
+class="math inline">\(^2\)</span> atom-interferometry threshold, before
+the Yukawa factor. (The earlier linear estimate of <span
+class="math inline">\(a_\Phi\)</span> omitted the <span
+class="math inline">\(1\,{\mathrm{m}}=5.07\times10^{15}\)</span>
+GeV<span class="math inline">\(^{-1}\)</span> conversion; the corrected
+linearized value is <span
+class="math inline">\(9.0\times10^{-48}\)</span> GeV <span
+class="math inline">\(=4.1\times10^{-15}\)</span> m/s<span
+class="math inline">\(^2\)</span>.)</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Linearized</th>
+<th>Full nonlinear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\chi_{\mathrm{mid}}\)</span></td>
+<td>0.648</td>
+<td>0.854</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\chi&#39;(0)\)</span></td>
+<td><span class="math inline">\(2.94\)</span></td>
+<td><span class="math inline">\(3.81\times10^4\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\nabla\phi\)</span> (GeV<span
+class="math inline">\(^2\)</span>)</td>
+<td><span class="math inline">\(2.20\times10^{-30}\)</span></td>
+<td><span class="math inline">\(2.85\times10^{-26}\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(a_\Phi\)</span> at wall (GeV)</td>
+<td><span class="math inline">\(9.03\times10^{-48}\)</span></td>
+<td><span class="math inline">\(1.17\times10^{-43}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table.</strong> Exponential chameleon slab (<span
+class="math inline">\(M=10^{-15}\)</span> GeV, <span
+class="math inline">\(\beta=10\)</span>, <span
+class="math inline">\(L=0.3\)</span> m): linearized versus full
+nonlinear solution. Both put the plasma at its minimum; the nonlinear
+solution confirms strong screening rather than removing it.</p>
 <h2 id="constraints">5. Constraints</h2>
 <h3 id="microscope">5.1 MICROSCOPE</h3>
 <p>For an unscreened light scalar, the fifth force relative to Newton
@@ -925,33 +1081,164 @@ MICROSCOPE, the cosine-plus-exponential model does not screen in copper,
 and the chameleon window lies inside the Casimir exclusion. Each failure
 would be sufficient; together they leave no adjustable parameter at
 these two parameter choices.</p>
-<h3 id="why-plasma-is-a-weak-scalar-source">6.1 Why plasma is a weak
-scalar source</h3>
-<p>The reason is structural: the trace coupling makes mass density the
-source. A plasma at <span class="math inline">\(n_e=10^{18}\)</span>
-m<span class="math inline">\(^{-3}\)</span> is 11–13 orders of magnitude
-less dense than solid copper. A hot plasma also has a smaller trace than
-a cold one, vanishing at <span class="math inline">\(T=2m/3\)</span>.
-Plasma is therefore a controllable source, not a strong one. The e⁺e⁻
-result makes the same point from the other side: charge symmetry does
-not cancel the mass-weighted trace, which changes sign at <span
-class="math inline">\(T=2m_e/3\)</span>. In the coaxial geometry the
-total field crosses zero at <span
-class="math inline">\(T\approx3.46\,m_e\)</span>, because the copper
-wall adds a positive offset; the trace zero and the device-field zero
-are therefore distinct. The <span class="math inline">\(\beta\)</span>
-scaling points the same way: density screening needs <span
-class="math inline">\(\beta\approx7.7\times10^{9}\)</span>, while
+<h3 id="why-a-plasma-is-a-weak-scalar-source-a-scaling-no-go">6.1 Why a
+plasma is a weak scalar source: a scaling no-go</h3>
+<p>For a universal, unscreened coupling, the fifth force at distance
+<span class="math inline">\(r\)</span> from a source of mass <span
+class="math inline">\(M_s\)</span> is</p>
+<p><span
+class="math display">\[\frac{a_5(r)}{a_N(r)}=2\beta^2(1+mr)e^{-mr},\qquad
+a_N(r)=\frac{GM_s}{r^2}. \]</span></p>
+<p>The ratio depends only on <span class="math inline">\(\beta\)</span>
+and the range <span class="math inline">\(1/m\)</span>. Temperature,
+ionization fraction, particle number, and composition enter only through
+<span class="math inline">\(M_s\)</span> (for a non-relativistic gas,
+through <span class="math inline">\(\int n_s m_s\,dV\)</span>). Two
+consequences close the unscreened channel without solving any field
+equation.</p>
+<p>First, per unit volume a plasma is a poor source. At <span
+class="math inline">\(n_e=10^{18}\)</span> m<span
+class="math inline">\(^{-3}\)</span> a copper plasma has <span
+class="math inline">\(\rho=1.06\times10^{-7}\)</span> kg/m<span
+class="math inline">\(^3\)</span>, <span
+class="math inline">\(8.5\times10^{10}\)</span> times less than solid
+copper, and a hydrogen plasma <span
+class="math inline">\(1.7\times10^{-9}\)</span> kg/m<span
+class="math inline">\(^3\)</span>. Any fifth force a plasma produces, a
+solid block of the same volume produces eleven orders of magnitude more
+strongly.</p>
+<p>Second, the device’s own electrodes are solid. At <span
+class="math inline">\(\beta=10\)</span> an unscreened <span
+class="math inline">\(10\)</span> kg copper electrode at <span
+class="math inline">\(0.3\)</span> m already produces <span
+class="math inline">\(a_5=1.5\times10^{-6}\)</span> m/s<span
+class="math inline">\(^2\)</span>, nine orders above the <span
+class="math inline">\(10^{-15}\)</span> m/s<span
+class="math inline">\(^2\)</span> threshold and eight orders above the
+<span class="math inline">\(1\text{ m}^3\)</span> copper-plasma signal
+at the same distance. Short-range gravitational tests at centimetre
+scales therefore bound the electrodes long before the plasma signal
+becomes detectable. The “plasma amplification” of an unscreened model is
+an artefact of omitting the walls.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Mass (kg)</th>
+<th><span class="math inline">\(a_N\)</span> (m/s<span
+class="math inline">\(^2\)</span>)</th>
+<th><span class="math inline">\(a_5\)</span>, <span
+class="math inline">\(\beta=10^{-4}\)</span></th>
+<th><span class="math inline">\(a_5\)</span>, <span
+class="math inline">\(\beta=10\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H plasma</td>
+<td><span class="math inline">\(1.7\times10^{-9}\)</span></td>
+<td><span class="math inline">\(1.2\times10^{-18}\)</span></td>
+<td><span class="math inline">\(2.5\times10^{-26}\)</span></td>
+<td><span class="math inline">\(2.5\times10^{-16}\)</span></td>
+</tr>
+<tr>
+<td>Cu plasma</td>
+<td><span class="math inline">\(1.1\times10^{-7}\)</span></td>
+<td><span class="math inline">\(7.8\times10^{-17}\)</span></td>
+<td><span class="math inline">\(1.6\times10^{-24}\)</span></td>
+<td><span class="math inline">\(1.6\times10^{-14}\)</span></td>
+</tr>
+<tr>
+<td>Solid Cu</td>
+<td><span class="math inline">\(8.96\times10^3\)</span></td>
+<td><span class="math inline">\(6.6\times10^{-6}\)</span></td>
+<td><span class="math inline">\(1.3\times10^{-13}\)</span></td>
+<td><span class="math inline">\(1.3\times10^{-3}\)</span></td>
+</tr>
+<tr>
+<td>Electrode (10 kg)</td>
+<td><span class="math inline">\(10\)</span></td>
+<td><span class="math inline">\(7.4\times10^{-9}\)</span></td>
+<td><span class="math inline">\(1.5\times10^{-16}\)</span></td>
+<td><span class="math inline">\(1.5\times10^{-6}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table.</strong> Unscreened fifth-force signal of laboratory
+sources at <span class="math inline">\(r=0.3\)</span> m from eq. (22)
+with <span class="math inline">\(mr\ll1\)</span>. All sources are 1
+m<span class="math inline">\(^3\)</span> except the electrode; plasma
+densities are <span class="math inline">\(n=10^{18}\)</span> m<span
+class="math inline">\(^{-3}\)</span>. The plasma is always the weakest
+source in the room.</p>
+<p>Screening is therefore the only route by which a plasma can outshine
+its electrodes: a dense solid is thin-shell suppressed while a dilute
+plasma is not. That is the chameleon branch of §4.4, whose only
+surviving window is excluded by the Casimir bound (§5.3). The same
+scaling explains the e<span class="math inline">\(^+\)</span>e<span
+class="math inline">\(^-\)</span> result from the other side: charge
+symmetry does not cancel the mass-weighted trace, which changes sign at
+<span class="math inline">\(T=2m_e/3\)</span>, and in the coaxial
+geometry the total field crosses zero at <span
+class="math inline">\(T\approx3.46\,m_e\)</span> through a wall offset
+that scales linearly with <span class="math inline">\(\rho_w\)</span>
+(§4.1). The <span class="math inline">\(\beta\)</span> scan agrees:
+density screening needs <span
+class="math inline">\(\beta\approx7.7\times10^{9}\)</span> while
 MICROSCOPE requires <span
 class="math inline">\(\beta\lesssim5\times10^{-8}\)</span>, so no single
 <span class="math inline">\(\beta\)</span> satisfies both.</p>
 <h3 id="what-would-survive">6.2 What would survive</h3>
 <p>Three routes could change the conclusion, and each requires a
-different model rather than a different parameter point. A screened
-potential with a thin shell in the electrodes could suppress the
-electrode background while leaving the plasma unscreened. A
-non-universal coupling could evade the Casimir constraint if the scalar
-couples only to the plasma and not to the walls. A much smaller <span
+different model rather than a different parameter point.</p>
+<p><em>Asymmetric screening.</em> A screened potential with a thin shell
+in the electrodes could suppress the electrode background while leaving
+the plasma unscreened. This is the chameleon branch of §4.4: the
+thin-shell factor <span class="math inline">\(3.0\times10^{-10}\)</span>
+does bring the <span class="math inline">\(10\)</span> kg electrode
+below threshold, but the parameter window that makes the plasma signal
+observable lies inside the Casimir region (§5.3). A viable potential
+must satisfy both conditions at once.</p>
+<p><em>Non-universal coupling.</em> A coupling that selects a species
+cannot evade the electrode bound for an ordinary species: the wall
+contains every standard-model species at <span
+class="math inline">\(10^{11}\)</span>–<span
+class="math inline">\(10^{12}\)</span> times the plasma number density
+(<span class="math inline">\(n_{\mathrm{Cu}}=8.5\times10^{28}\)</span>
+m<span class="math inline">\(^{-3}\)</span> and <span
+class="math inline">\(n_e=2.5\times10^{30}\)</span> m<span
+class="math inline">\(^{-3}\)</span> versus <span
+class="math inline">\(10^{18}\)</span> m<span
+class="math inline">\(^{-3}\)</span>), so the wall still dominates by
+the same factor. Selectivity helps only if it targets a species absent
+from the walls. The natural candidate, positrons, makes the coupling odd
+under charge conjugation; a Lorentz-invariant scalar cannot couple to a
+C-odd density at leading order, and a pseudoscalar coupling to <span
+class="math inline">\(F\tilde F\)</span> is a total derivative. A viable
+version therefore requires a new species, such as a dark-sector plasma—a
+different model, not a variant of this one.</p>
+<p><em>Different source or observable.</em> A Lorentz-invariant scalar
+couples to the trace <span
+class="math inline">\(T^\mu{}_{\mu}=-\rho+3p\)</span>; the pressure term
+is part of the same trace, not an independent knob. For a
+non-relativistic plasma <span
+class="math inline">\(3p/\rho\simeq3T/m\le1\)</span>, and a relativistic
+gas has vanishing trace; hence <span
+class="math inline">\(|T^\mu{}_{\mu}|\le nm\)</span>, maximal at <span
+class="math inline">\(T=0\)</span> and zero at <span
+class="math inline">\(T=2m/3\)</span>. There is no pressure-driven
+amplification. Coupling to <span class="math inline">\(T_{00}\)</span>
+or to an anisotropic stress requires a preferred frame and is bounded by
+the same equivalence-principle data. A different observable—a drift of
+fundamental constants, a composition-dependent force—is bounded by
+atomic-clock data (§5.4); a much smaller <span
 class="math inline">\(\kappa\)</span> could keep the <span
 class="math inline">\(\alpha_{\mathrm{em}}\)</span> shift unobservable,
 at the cost of the signal. None of these is described by the action
@@ -985,11 +1272,11 @@ copper interior is not solved, so the wall potential is a constant. The
 discretization is second order for fixed-radius field values and
 interface gradients (§3.3), so the remaining error is dominated by the
 physical approximations, not by the grid. The chameleon comparison uses
-the thin-shell and linearized approximations. A full nonlinear solution
-requires adaptive mesh refinement, but the Casimir exclusion is a
-parameter-space bound independent of that solution. The benchmark
-parameters are demonstration values, so a best-fit model would require
-its own parameter scan. Finally, the MICROSCOPE bound assumes an
+the standard thin-shell approximation for the spherical electrode; the
+slab profile itself is solved nonlinearly (§4.4). The Casimir exclusion,
+however, is a parameter-space bound independent of the profile. The
+benchmark parameters are demonstration values, so a best-fit model would
+require its own parameter scan. Finally, the MICROSCOPE bound assumes an
 unscreened light scalar; screening would weaken it, which is why the
 density-screening check in §5.2 is essential. The scope is also limited:
 we study two representative parameter choices rather than a full scan
@@ -1006,10 +1293,16 @@ excludes the benchmark coupling by a factor <span
 class="math inline">\(\sim4\times10^{6}\)</span>, the
 cosine-plus-exponential model does not screen in copper, and the
 chameleon window lies inside the quantum Casimir pressure exclusion
-region. The electron–positron trace is not zero and changes sign at
-<span class="math inline">\(T=2m_e/3\)</span>; in the coaxial geometry
-the total field changes sign at <span
-class="math inline">\(T\approx3.46\,m_e\)</span>. A <span
+region. Independently of the solver, the scaling relation <span
+class="math inline">\(a_5/a_N=2\beta^2(1+mr)e^{-mr}\)</span> shows that
+a plasma is the weakest scalar source per unit volume in the device, so
+an unscreened model is bounded by its own solid electrodes; screening is
+the only escape, and the surviving screened window is excluded by
+Casimir data. The electron–positron trace is not zero and changes sign
+at <span class="math inline">\(T=2m_e/3\)</span>; in the coaxial
+geometry the total field changes sign at <span
+class="math inline">\(T\approx3.46\,m_e\)</span> through a wall offset
+that scales linearly with the wall density and vanishes with it. A <span
 class="math inline">\(\kappa\)</span>-only coupling produces a field but
 no fifth force. The benchmark point and the chameleon window are not
 viable fifth-force candidates; excluding the full parameter space would
@@ -1065,7 +1358,8 @@ class="math inline">\(\mu\)</span>).</p>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/param-scan.mjs</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> experiments/guf-plasma/casimir_digitize.py Chameleonn=1.pdf</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/zero-offset.mjs</span></code></pre></div>
 <h2 id="acknowledgements">Acknowledgements</h2>
 <p>The author thanks the open-source scientific community for the tools
 used in this work (Node.js, Pandoc, and PyMuPDF), and acknowledges the
