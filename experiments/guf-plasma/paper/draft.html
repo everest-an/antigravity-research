@@ -246,9 +246,11 @@
 id="a-numerical-audit-of-a-scalar-fieldplasma-fifth-force-benchmark-solver-and-constraints-from-existing-experiments">A
 numerical audit of a scalar-field–plasma fifth force: benchmark solver
 and constraints from existing experiments</h1>
-<p><strong>Draft v0.6. Claims separated into benchmark and chameleon
+<p><strong>Draft v0.7. Claims separated into benchmark and chameleon
 branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir
-boundary added. All numbers are reproducible from the scripts listed in
+boundary added; fixed-<span class="math inline">\(N\)</span>
+normalization and interface derivatives corrected so the coaxial solver
+is second-order. All numbers are reproducible from the scripts listed in
 Appendix D.</strong></p>
 <p><strong>ANMUNING</strong><br />
 <em>Everest Holdings Group Co., Limited</em></p>
@@ -257,9 +259,9 @@ Appendix D.</strong></p>
 anomalous forces. We test this proposal with one-dimensional planar and
 coaxial solvers that keep the fixed-particle-number and
 fixed-chemical-potential ensembles separate, and validate them against
-analytic Bessel, discrete-Gauss, grid, and boundary tests. We then
-confront two representative parameter choices with existing constraints.
-At the benchmark coupling <span
+analytic Bessel, discrete-Gauss, second-order grid, and boundary tests.
+We then confront two representative parameter choices with existing
+constraints. At the benchmark coupling <span
 class="math inline">\(\beta=\kappa=10^{-4}\)</span>, MICROSCOPE excludes
 the unscreened fifth force by a factor <span
 class="math inline">\(\sim4\times10^{6}\)</span>. The
@@ -276,7 +278,7 @@ quantum Casimir pressure exclusion region. Charge symmetry does not
 cancel the scalar source: the electron–positron trace is mass-weighted
 and changes sign at <span class="math inline">\(T=2m_e/3\)</span>. In
 the coaxial geometry the total field changes sign at <span
-class="math inline">\(T\approx3.47\,m_e\)</span>, because the copper
+class="math inline">\(T\approx3.46\,m_e\)</span>, because the copper
 wall adds a positive offset. A purely electromagnetic coupling produces
 a field but no fifth force. These results exclude the benchmark point
 and the chameleon window, and define the conditions for a screened
@@ -376,7 +378,7 @@ class="math inline">\(\int n_s\,dV=N_s\)</span>.</li>
 <p>The two ensembles are not interchangeable. In the coaxial runs we
 report both; at <span class="math inline">\(R=40\)</span> m the
 difference in <span class="math inline">\(\max|\Phi|\)</span> is
-1.3%.</p>
+2.1%.</p>
 <h3 id="trace-and-the-ei-ee-distinction">2.3 Trace and the e–i / e⁺e⁻
 distinction</h3>
 <p>For a non-relativistic ideal gas the trace is</p>
@@ -469,40 +471,53 @@ class="math inline">\(\max\vert\text{FD}-\text{Bessel}\vert=2.35\times10^{-6}\)<
 <tr>
 <td>Grid refinement at <span class="math inline">\(R=40\)</span> m
 (<span class="math inline">\(h=0.02/0.01/0.005\)</span>)</td>
-<td><span class="math inline">\(\Delta\Phi=1.17\%/0.39\%/0\)</span>;
-<span
-class="math inline">\(\Delta\text{grad}=1.39\%/0.47\%/0\)</span></td>
+<td><span
+class="math inline">\(\Phi(1)=-1.32379535/-1.32379565/-1.32379572\)</span>;
+observed order <span class="math inline">\(p=2.00\)</span>; gradient
+order <span class="math inline">\(p=1.99\)</span></td>
 </tr>
 <tr>
 <td>Domain extension (<span class="math inline">\(h=0.01\)</span> m,
 <span class="math inline">\(R=6/12/24/40/60\)</span> m)</td>
 <td><span
-class="math inline">\(\Delta\Phi=42.7\%/14.4\%/1.5\%/0.06\%/0\)</span>;
+class="math inline">\(\Delta\Phi=42.7\%/14.4\%/1.5\%/0.065\%/0\)</span>;
 <span
-class="math inline">\(\Delta\text{grad}=2.2\%/0.56\%/0.05\%/0.002\%/0\)</span></td>
+class="math inline">\(\Delta\text{grad}=2.2\%/0.55\%/0.05\%/0.002\%/0\)</span></td>
 </tr>
 <tr>
 <td>Discrete Gauss law</td>
 <td>absolute residual <span
-class="math inline">\(\sim6\times10^{-10}\)</span></td>
+class="math inline">\(\sim5\times10^{-10}\)</span></td>
 </tr>
 <tr>
 <td>Scalar equation residual</td>
-<td><span class="math inline">\(\sim4\times10^{-10}\)</span>
+<td><span class="math inline">\(\sim3\times10^{-10}\)</span>
 relative</td>
 </tr>
 <tr>
 <td>Poisson residual</td>
-<td><span class="math inline">\(\sim1\times10^{-9}\)</span>
+<td><span class="math inline">\(\sim6\times10^{-10}\)</span>
 relative</td>
 </tr>
 </tbody>
 </table>
-<p>The global convergence order is <span
-class="math inline">\(\approx1.6\)</span>, below the second order of the
-pure operator because the material interfaces carry a discontinuous
-source. This is stated as a limitation, not hidden: interface-adjacent
-values have an accuracy of order 1%.</p>
+<p>The discretization is second order in fixed-radius field values and
+in the interface gradient: at <span class="math inline">\(R=40\)</span>
+m the observed orders are <span class="math inline">\(p=2.00\)</span>
+for <span class="math inline">\(\Phi(1)\)</span> and <span
+class="math inline">\(p=1.99\)</span> for <span
+class="math inline">\(\max|d\Phi/dr|\)</span>, and <span
+class="math inline">\(R=6\)</span> m gives the same orders. (The
+previously reported order of <span
+class="math inline">\(\approx1.6\)</span> came from two quadrature
+errors in the fixed-<span class="math inline">\(N\)</span> normalization
+and from a centered-difference stencil crossing the source jump at
+material interfaces; all three are fixed.) The pure operator reproduces
+the Bessel solution with second-order accuracy. The discrete maximum
+<span class="math inline">\(\max|\Phi|\)</span> is sampled at grid
+points near a flat peak and carries a <span
+class="math inline">\(10^{-7}\)</span> phase wobble; fixed-radius values
+and the gradient do not.</p>
 <h2 id="results">4. Results</h2>
 <h3 id="electronion-versus-electronpositron">4.1 Electron–ion versus
 electron–positron</h3>
@@ -529,38 +544,38 @@ class="math inline">\(V_b=0.5\)</span>:</p>
 <tbody>
 <tr>
 <td><span class="math inline">\(\max\vert\Phi\vert\)</span></td>
-<td><span class="math inline">\(1.313\)</span></td>
-<td><span class="math inline">\(5.04\times10^{-3}\)</span></td>
-<td>260</td>
+<td><span class="math inline">\(1.3238\)</span></td>
+<td><span class="math inline">\(5.057\times10^{-3}\)</span></td>
+<td>262</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert d\Phi/dr\vert\)</span></td>
-<td><span class="math inline">\(0.2272\)</span></td>
-<td><span class="math inline">\(8.04\times10^{-4}\)</span></td>
-<td>283</td>
+<td><span class="math inline">\(0.2294\)</span></td>
+<td><span class="math inline">\(8.074\times10^{-4}\)</span></td>
+<td>284</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert
 a_\Phi\vert=\beta\vert\nabla\Phi\vert\)</span></td>
-<td><span class="math inline">\(2.27\times10^{-5}\)</span></td>
-<td><span class="math inline">\(8.04\times10^{-8}\)</span></td>
-<td>283</td>
+<td><span class="math inline">\(2.294\times10^{-5}\)</span></td>
+<td><span class="math inline">\(8.074\times10^{-8}\)</span></td>
+<td>284</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert E_r\vert\)</span></td>
-<td><span class="math inline">\(0.686\)</span></td>
-<td><span class="math inline">\(0.673\)</span></td>
+<td><span class="math inline">\(0.6873\)</span></td>
+<td><span class="math inline">\(0.6741\)</span></td>
 <td>1.02</td>
 </tr>
 <tr>
 <td>Discrete Gauss (relative)</td>
-<td><span class="math inline">\(4.7\times10^{-8}\)</span></td>
-<td><span class="math inline">\(1.3\times10^{-6}\)</span></td>
+<td><span class="math inline">\(5.7\times10^{-8}\)</span></td>
+<td><span class="math inline">\(1.9\times10^{-6}\)</span></td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<p>The e⁺e⁻ field is smaller by a factor 260 because the source is
+<p>The e⁺e⁻ field is smaller by a factor 262 because the source is
 mass-weighted: in e–i the ion term is <span
 class="math inline">\(\approx1834n_i\)</span>, while in e⁺e⁻ both terms
 are <span class="math inline">\(-0.5n\)</span> at <span
@@ -571,7 +586,7 @@ field distinguishes the masses.</p>
 <p><strong>Figure 2.</strong> Electron–ion versus electron–positron:
 <span class="math inline">\(\max|\Phi|\)</span> and <span
 class="math inline">\(\max|a_\Phi|\)</span> on a logarithmic scale. The
-e⁺e⁻ field is 260 times smaller but not zero.</p>
+e⁺e⁻ field is 262 times smaller but not zero.</p>
 <p>The temperature dependence separates the plasma trace from the device
 field. At fixed geometry and particle number, we varied <span
 class="math inline">\(T_e=T_i=T\)</span> from <span
@@ -580,10 +595,11 @@ class="math inline">\(6\,m_e\)</span>. The plasma trace <span
 class="math inline">\(T_{\mathrm{pl}}=-2n(m-\tfrac32T)\)</span> changes
 sign at <span class="math inline">\(T=\tfrac23m_e\)</span>, but the
 total field <span class="math inline">\(\Phi(0)\)</span> crosses zero
-only at <span class="math inline">\(T\approx3.47\,m_e\)</span> (table
-below). The copper wall contributes a positive source, so the device
-field is offset from the plasma trace. The field magnitude reaches a
-minimum near the crossing.</p>
+only at <span class="math inline">\(T=3.456\,m_e\)</span> (linear
+interpolation between the last negative and first positive points in the
+table below). The copper wall contributes a positive source, so the
+device field is offset from the plasma trace. The field magnitude
+reaches a minimum near the crossing.</p>
 <table>
 <thead>
 <tr>
@@ -597,25 +613,25 @@ minimum near the crossing.</p>
 <tr>
 <td>0.1</td>
 <td><span class="math inline">\(0.85\)</span></td>
-<td><span class="math inline">\(-6.64\times10^{-3}\)</span></td>
+<td><span class="math inline">\(-6.69\times10^{-3}\)</span></td>
 <td>−</td>
 </tr>
 <tr>
 <td>0.5</td>
 <td><span class="math inline">\(0.25\)</span></td>
-<td><span class="math inline">\(-5.84\times10^{-3}\)</span></td>
+<td><span class="math inline">\(-5.87\times10^{-3}\)</span></td>
 <td>−</td>
 </tr>
 <tr>
 <td>0.6667</td>
 <td><span class="math inline">\(-5.0\times10^{-5}\)</span></td>
-<td><span class="math inline">\(-5.52\times10^{-3}\)</span></td>
+<td><span class="math inline">\(-5.54\times10^{-3}\)</span></td>
 <td>−</td>
 </tr>
 <tr>
 <td>1.0</td>
 <td><span class="math inline">\(-0.50\)</span></td>
-<td><span class="math inline">\(-4.86\times10^{-3}\)</span></td>
+<td><span class="math inline">\(-4.88\times10^{-3}\)</span></td>
 <td>−</td>
 </tr>
 <tr>
@@ -627,31 +643,43 @@ minimum near the crossing.</p>
 <tr>
 <td>3.0</td>
 <td><span class="math inline">\(-3.50\)</span></td>
-<td><span class="math inline">\(-9.19\times10^{-4}\)</span></td>
+<td><span class="math inline">\(-9.05\times10^{-4}\)</span></td>
 <td>−</td>
 </tr>
 <tr>
 <td>3.4</td>
 <td><span class="math inline">\(-4.10\)</span></td>
-<td><span class="math inline">\(-1.30\times10^{-4}\)</span></td>
+<td><span class="math inline">\(-1.11\times10^{-4}\)</span></td>
 <td>−</td>
+</tr>
+<tr>
+<td>3.45</td>
+<td><span class="math inline">\(-4.18\)</span></td>
+<td><span class="math inline">\(-1.12\times10^{-5}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>3.46</td>
+<td><span class="math inline">\(-4.19\)</span></td>
+<td><span class="math inline">\(8.65\times10^{-6}\)</span></td>
+<td>+</td>
 </tr>
 <tr>
 <td>3.5</td>
 <td><span class="math inline">\(-4.25\)</span></td>
-<td><span class="math inline">\(6.71\times10^{-5}\)</span></td>
+<td><span class="math inline">\(8.81\times10^{-5}\)</span></td>
 <td>+</td>
 </tr>
 <tr>
 <td>4.0</td>
 <td><span class="math inline">\(-5.00\)</span></td>
-<td><span class="math inline">\(1.05\times10^{-3}\)</span></td>
+<td><span class="math inline">\(1.08\times10^{-3}\)</span></td>
 <td>+</td>
 </tr>
 <tr>
 <td>6.0</td>
 <td><span class="math inline">\(-8.00\)</span></td>
-<td><span class="math inline">\(5.00\times10^{-3}\)</span></td>
+<td><span class="math inline">\(5.05\times10^{-3}\)</span></td>
 <td>+</td>
 </tr>
 </tbody>
@@ -663,7 +691,7 @@ class="math inline">\(N\)</span>, <span
 class="math inline">\(T_e=T_i=T\)</span>). The trace zero at <span
 class="math inline">\(T=2m_e/3\)</span> does not coincide with the
 device-field zero at <span
-class="math inline">\(T\approx3.47\,m_e\)</span>.</p>
+class="math inline">\(T=3.456\,m_e\)</span>.</p>
 <h3 id="matter-versus-electromagnetic-coupling">4.2 Matter versus
 electromagnetic coupling</h3>
 <p>The planar suite separates <span class="math inline">\(\beta\)</span>
@@ -734,6 +762,11 @@ force; cases B and C are indistinguishable at this precision.</p>
 class="math inline">\(N=4001\)</span>, fixed <span
 class="math inline">\(N\)</span>:</p>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -744,27 +777,27 @@ class="math inline">\(N\)</span>:</p>
 <tbody>
 <tr>
 <td><span class="math inline">\(\max\vert\Phi\vert\)</span></td>
-<td>1.313</td>
-<td>1.297</td>
+<td>1.3238</td>
+<td>1.2972</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert d\Phi/dr\vert\)</span></td>
-<td>0.2272</td>
-<td>0.2244</td>
+<td>0.2294</td>
+<td>0.2247</td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert a_\Phi\vert\)</span></td>
-<td><span class="math inline">\(2.27\times10^{-5}\)</span></td>
-<td><span class="math inline">\(2.24\times10^{-5}\)</span></td>
+<td><span class="math inline">\(2.294\times10^{-5}\)</span></td>
+<td><span class="math inline">\(2.247\times10^{-5}\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(\max\vert E_r\vert\)</span></td>
-<td>0.686</td>
-<td>0.529</td>
+<td>0.6873</td>
+<td>0.5287</td>
 </tr>
 </tbody>
 </table>
-<p>The two ensembles differ by 1.3% at <span
+<p>The two ensembles differ by 2.1% at <span
 class="math inline">\(R=40\)</span>; at <span
 class="math inline">\(R=6\)</span> they differ by 10%, because the
 ensemble difference is entangled with the domain truncation. This is a
@@ -904,7 +937,7 @@ result makes the same point from the other side: charge symmetry does
 not cancel the mass-weighted trace, which changes sign at <span
 class="math inline">\(T=2m_e/3\)</span>. In the coaxial geometry the
 total field crosses zero at <span
-class="math inline">\(T\approx3.47\,m_e\)</span>, because the copper
+class="math inline">\(T\approx3.46\,m_e\)</span>, because the copper
 wall adds a positive offset; the trace zero and the device-field zero
 are therefore distinct. The <span class="math inline">\(\beta\)</span>
 scaling points the same way: density screening needs <span
@@ -949,18 +982,18 @@ omits sheath dynamics and can shift interface-adjacent fields. It cannot
 remove the MICROSCOPE exclusion, which depends on <span
 class="math inline">\(\beta\)</span> rather than on the profile. The
 copper interior is not solved, so the wall potential is a constant. The
-global convergence order of 1.6 reflects the interface source treatment
-and limits interface values to about 1%, not the sign or scale of the
-benchmark. The chameleon comparison uses the thin-shell and linearized
-approximations. A full nonlinear solution requires adaptive mesh
-refinement, but the Casimir exclusion is a parameter-space bound
-independent of that solution. The benchmark parameters are demonstration
-values, so a best-fit model would require its own parameter scan.
-Finally, the MICROSCOPE bound assumes an unscreened light scalar;
-screening would weaken it, which is why the density-screening check in
-§5.2 is essential. The scope is also limited: we study two
-representative parameter choices rather than a full scan over <span
-class="math inline">\(\beta\)</span>, <span
+discretization is second order for fixed-radius field values and
+interface gradients (§3.3), so the remaining error is dominated by the
+physical approximations, not by the grid. The chameleon comparison uses
+the thin-shell and linearized approximations. A full nonlinear solution
+requires adaptive mesh refinement, but the Casimir exclusion is a
+parameter-space bound independent of that solution. The benchmark
+parameters are demonstration values, so a best-fit model would require
+its own parameter scan. Finally, the MICROSCOPE bound assumes an
+unscreened light scalar; screening would weaken it, which is why the
+density-screening check in §5.2 is essential. The scope is also limited:
+we study two representative parameter choices rather than a full scan
+over <span class="math inline">\(\beta\)</span>, <span
 class="math inline">\(\kappa\)</span>, <span
 class="math inline">\(m_0\)</span>, <span
 class="math inline">\(T_e/T_i\)</span>, and <span
@@ -976,7 +1009,7 @@ chameleon window lies inside the quantum Casimir pressure exclusion
 region. The electron–positron trace is not zero and changes sign at
 <span class="math inline">\(T=2m_e/3\)</span>; in the coaxial geometry
 the total field changes sign at <span
-class="math inline">\(T\approx3.47\,m_e\)</span>. A <span
+class="math inline">\(T\approx3.46\,m_e\)</span>. A <span
 class="math inline">\(\kappa\)</span>-only coupling produces a field but
 no fifth force. The benchmark point and the chameleon window are not
 viable fifth-force candidates; excluding the full parameter space would
@@ -993,15 +1026,21 @@ class="math inline">\(O(N)\)</span>.</p>
 <h2 id="appendix-b.-convergence">Appendix B. Convergence</h2>
 <p>See <code>results-convergence.md</code> for the full tables. The grid
 study at <span class="math inline">\(R=40\)</span> m gives <span
-class="math inline">\(\Delta\Phi=1.17\%/0.39\%/0\)</span> and <span
-class="math inline">\(\Delta\text{grad}=1.39\%/0.47\%/0\)</span> for
-<span class="math inline">\(h=0.02/0.01/0.005\)</span> m; the domain
-study gives <span class="math inline">\(\Delta\Phi=1.5\%\)</span> at
-<span class="math inline">\(R=24\)</span> m and <span
-class="math inline">\(0.06\%\)</span> at <span
+class="math inline">\(\Phi(1)=-1.32379535/-1.32379565/-1.32379572\)</span>
+and <span
+class="math inline">\(\max|d\Phi/dr|=0.2293728/0.2293744/0.2293748\)</span>
+for <span class="math inline">\(h=0.02/0.01/0.005\)</span> m, with
+observed orders <span class="math inline">\(2.00\)</span> and <span
+class="math inline">\(1.99\)</span>. The domain study gives <span
+class="math inline">\(\Phi(1)\)</span> within <span
+class="math inline">\(1.5\%\)</span> at <span
+class="math inline">\(R=24\)</span> m and <span
+class="math inline">\(0.065\%\)</span> at <span
 class="math inline">\(R=40\)</span> m relative to <span
-class="math inline">\(R=60\)</span> m. The discrete Gauss residual is
-<span class="math inline">\(\sim6\times10^{-10}\)</span> absolute.</p>
+class="math inline">\(R=60\)</span> m; the gradient is within <span
+class="math inline">\(0.05\%\)</span> at <span
+class="math inline">\(R=24\)</span> m. The discrete Gauss residual is
+<span class="math inline">\(\sim5\times10^{-10}\)</span> absolute.</p>
 <h2 id="appendix-c.-units-and-parameters">Appendix C. Units and
 parameters</h2>
 <p><span

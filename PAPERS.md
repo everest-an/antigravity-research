@@ -8,9 +8,9 @@ Two independent English research drafts by **ANMUNING** (*Everest Holdings Group
 - **Exports:** `draft.docx`, `draft.tex`, `draft.html`, `draft.pdf`
 - **arXiv metadata:** [`ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md) · **bundle:** `arxiv-submission.zip`
 - **Categories:** `gr-qc` (primary), `physics.plasm-ph` (cross-list)
-- **Status:** v0.6, claims separated; e⁺e⁻ T scan, β-screening scan, digitized Casimir boundary; PDF compiled with Typst (13 pages); arXiv endorsement pending.
+- **Status:** v0.7, claims separated; e⁺e⁻ T scan, β-screening scan, digitized Casimir boundary; fixed-N quadrature and interface derivatives corrected (second-order convergence); PDF compiled with Typst (14 pages); arXiv endorsement pending.
 
-**One-line:** A 1D/coaxial scalar–plasma solver passes Bessel, discrete-Gauss, grid, and boundary tests ($2.35\times10^{-6}$, $\sim6\times10^{-10}$), but the benchmark point is excluded by MICROSCOPE ($\sim4\times10^{6}$), the cosine-plus-exponential model has no density screening (28 orders), and the remaining chameleon window lies inside the quantum Casimir pressure exclusion region.
+**One-line:** A 1D/coaxial scalar–plasma solver passes Bessel, discrete-Gauss, second-order grid, and boundary tests ($2.35\times10^{-6}$, $\sim5\times10^{-10}$), but the benchmark point is excluded by MICROSCOPE ($\sim4\times10^{6}$), the cosine-plus-exponential model has no density screening (28 orders), and the remaining chameleon window lies inside the quantum Casimir pressure exclusion region.
 
 ## 2. Negative-energy constraints on exotic aerospace propulsion: an audit of the AAWSAP reference documents
 
@@ -32,7 +32,7 @@ Two independent English research drafts by **ANMUNING** (*Everest Holdings Group
 | LaTeX source | ✅ | ✅ |
 | arXiv metadata | ✅ | ✅ |
 | Source bundle | ✅ | ✅ |
-| Final PDF compile | ✅ (Typst, 12 pp.) | ✅ (Typst, 8 pp.) |
+| Final PDF compile | ✅ (Typst, 14 pp.) | ✅ (Typst, 8 pp.) |
 | arXiv upload | ⬜ | ⬜ |
 
 ## Reproducibility

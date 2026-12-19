@@ -33,7 +33,7 @@ const NI = Number(arg("Ni", ENSEMBLE === "fixedN" ? 25 : 1));
 const VB = Number(arg("Vb", 0.5));
 const OMEGA = 0.2;
 const MAXIT = 5000;
-const TOL = 1e-10;
+const TOL = Number(arg("tol", 1e-10));
 
 const zeros = () => new Float64Array(N);
 
@@ -136,7 +136,13 @@ function run() {
         nI[i] = NI * shapeI[i];
       }
     } else {
-      const area = (arr) => 2 * Math.PI * arr.reduce((s, v, i) => s + (i > 0 ? 0.5 * (v + arr[i - 1]) * H * r[i] : 0), 0);
+      const area = (arr) => {
+        let s = 0;
+        for (let i = IA + 1; i <= IB; i++) {
+          s += 0.5 * (arr[i] + arr[i - 1]) * H * 2 * Math.PI * ((i - 0.5) * H);
+        }
+        return s;
+      };
       const intE = Math.max(1e-300, area(shapeE));
       const intI = Math.max(1e-300, area(shapeI));
       for (let i = IA; i <= IB; i++) {
@@ -149,7 +155,14 @@ function run() {
 
   const plasmaSource = (i, phi, d) => {
     const c = coupling(Phi[i]);
-    const dphi = i > IA && i < IB ? (phi[i + 1] - phi[i - 1]) / (2 * H) : 0;
+    let dphi = 0;
+    if (i > IA && i < IB) {
+      dphi = (phi[i + 1] - phi[i - 1]) / (2 * H);
+    } else if (i === IA) {
+      dphi = (-3 * phi[IA] + 4 * phi[IA + 1] - phi[IA + 2]) / (2 * H);
+    } else if (i === IB) {
+      dphi = (3 * phi[IB] - 4 * phi[IB - 1] + phi[IB - 2]) / (2 * H);
+    }
     return (
       -0.5 * KAPPA * c.BF * dphi * dphi +
       c.alpha * d.nE[i] * (d.mE[i] - 1.5 * TE) +
@@ -161,7 +174,11 @@ function run() {
     const s = coupling(Phi[i]).Vp;
     if (i > IA && i < IB) return s + plasmaSource(i, phi, d);
     if (i < IA || (i > IB && i < IC)) return s + wallSource(i);
-    if (i === IA || i === IB) return s + 0.5 * (plasmaSource(i, phi, d) + wallSource(i));
+    const wL = 0.5 - H / (8 * r[i]);
+    const wR = 0.5 + H / (8 * r[i]);
+    if (i === IA) return s + wL * wallSource(i) + wR * plasmaSource(i, phi, d);
+    if (i === IB) return s + wL * plasmaSource(i, phi, d) + wR * wallSource(i);
+    if (i === IC) return s + wL * wallSource(i);
     return s;
   };
 
@@ -249,10 +266,22 @@ function run() {
   let maxE = 0;
   let maxPhiIn = 0;
   let maxGradIn = 0;
+  let iMaxPhi = 0;
+  let iMaxGrad = 0;
+  const gradPhi = zeros();
   for (let i = 1; i < N - 1; i++) {
-    maxPhi = Math.max(maxPhi, Math.abs(Phi[i]));
-    const grad = Math.abs((Phi[i + 1] - Phi[i - 1]) / (2 * H));
-    maxGrad = Math.max(maxGrad, grad);
+    if ((i === IA || i === IB || i === IC) && i >= 2 && i <= N - 3) {
+      const gl = (3 * Phi[i] - 4 * Phi[i - 1] + Phi[i - 2]) / (2 * H);
+      const gr = (-3 * Phi[i] + 4 * Phi[i + 1] - Phi[i + 2]) / (2 * H);
+      gradPhi[i] = 0.5 * (gl + gr);
+    } else {
+      gradPhi[i] = (Phi[i + 1] - Phi[i - 1]) / (2 * H);
+    }
+  }
+  for (let i = 1; i < N - 1; i++) {
+    if (Math.abs(Phi[i]) > maxPhi) { maxPhi = Math.abs(Phi[i]); iMaxPhi = i; }
+    const grad = Math.abs(gradPhi[i]);
+    if (grad > maxGrad) { maxGrad = grad; iMaxGrad = i; }
     maxA = Math.max(maxA, Math.abs(BETA * grad));
     if (i > IA && i < IB) maxE = Math.max(maxE, Math.abs((phi[i + 1] - phi[i - 1]) / (2 * H)));
     if (r[i] <= C) {
@@ -314,6 +343,7 @@ function run() {
     N, R, ensemble: ENSEMBLE, comp: COMP, Vb: VB,
     iterations, residual,
     maxPhi, maxGrad, maxA, maxE, maxPhiIn, maxGradIn,
+    rMaxPhi: r[iMaxPhi], rMaxGrad: r[iMaxGrad],
     Qv, flux, chargeRel,    resS, scaleS, eqRelS: resS / Math.max(scaleS, 1e-30),
     resP, scaleP, eqRelP: resP / Math.max(scaleP, 1e-30),
     ePhi, eEm,
@@ -340,7 +370,7 @@ const out = run();
 if (!process.argv.includes("--json")) {
   const doc = String.raw`# GUF v1.0 · 同轴径向模型
 
-由 **radial.mjs** 生成。四区：中心铜电极（$0<r<1$）、等离子体（$1<r<3$）、外部铜壁（$3<r<4$）、真空（$4<r<6$）。
+由 **radial.mjs** 生成。四区：中心铜电极（$0<r<1$）、等离子体（$1<r<3$）、外部铜壁（$3<r<4$）、真空（$4<r<${R}$）。
 
 ## 解析基准
 
@@ -373,9 +403,9 @@ $$\frac1r\frac{d}{dr}\left(r\frac{d\Phi}{dr}\right)-m^2\Phi=S$$
 - **fixedN**（默认）：$\int n_s\,2\pi r\,dr=N_s$，$N_s=25$。封闭系统：等离子体总粒子数固定，两个电极上的表面电荷等量异号。$n\sim1$，$\lambda_D\sim1$。
 - **fixedMu**：$n_s=n_{s0}\exp(\mp\varphi/T_s)$，$n_{s0}=1$。开放库：电极可以从等离子体吸收或释放电荷。
 
-两者的 $\max|\Phi|$ 在 $R=6$ 时差约 10%（$0.75$ vs $0.68$），$R=40$ 时降到 1.3%——集合差异与边界截断混在一起，必须把 $R$ 放大后再比较。
+两者的 $\max|\Phi|$ 在 $R=6$ 时差约 10%（$0.76$ vs $0.68$），$R=40$ 时降到 2.1%（$1.324$ vs $1.297$）——集合差异与边界截断混在一起，必须把 $R$ 放大后再比较。
 
-上轮的电荷误差 $\approx1$ 是 Poisson 装配 bug（多除了一次 $r$），已修；不是集合矛盾。修好后 fixedN 的离散 Gauss 误差为 $6\times10^{-8}$（受归一化求积限制），fixedMu 为 $6\times10^{-11}$。
+上轮的电荷误差 $\approx1$ 是 Poisson 装配 bug（多除了一次 $r$），已修；不是集合矛盾。修好后 fixedN 的离散 Gauss 绝对残差约 $5\times10^{-10}$（相对 $6\times10^{-8}$），fixedMu 绝对残差约 $6\times10^{-10}$（相对 $7\times10^{-11}$）。
 
 ## 模型说明
 

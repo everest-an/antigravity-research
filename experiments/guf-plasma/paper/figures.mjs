@@ -93,7 +93,7 @@ function geometry(file) {
   const px = 560, py = 120, pw = 150, ph = 220;
   svg += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#fafafa" stroke="#ccc"/>`;
   const rs = [0, 1, 2, 3, 4, 6];
-  const vals = [-1.311, -1.313, -1.231, -1.042, -0.849, -0.594];
+  const vals = [-1.3216, -1.3238, -1.2412, -1.0503, -0.8556, -0.5987];
   const vmin = -1.4, vmax = 0;
   const mapX = (r) => px + 10 + (r / 6) * (pw - 20);
   const mapY = (v) => py + 10 + ((v - vmax) / (vmin - vmax)) * (ph - 20);
@@ -114,8 +114,8 @@ barChart(
   "Electron–ion versus electron–positron",
   ["e–i", "e⁺e⁻"],
   [
-    { name: "max |Φ|", values: [1.313, 5.04e-3] },
-    { name: "max |aΦ|", values: [2.27e-5, 8.04e-8] },
+    { name: "max |Φ|", values: [1.3238, 5.0569e-3] },
+    { name: "max |aΦ|", values: [2.2937e-5, 8.0738e-8] },
   ],
   "value (log scale)",
   1e-9,

@@ -69,10 +69,10 @@ node experiments/guf-plasma/solver.mjs
 - 验收扫描：[`results-convergence.md`](experiments/guf-plasma/results-convergence.md)（网格/边界/电荷；第五力排除）
 - 屏蔽 go/no-go：[`SCREENING.md`](experiments/guf-plasma/SCREENING.md)（$M\sim10^{-15}$ GeV 窗口；电极屏蔽 $10^{-9}$，等离子体占优 5 倍）
 - 约束叠图：[`CONSTRAINTS.md`](experiments/guf-plasma/CONSTRAINTS.md)（超轻窗口被量子 Casimir 压力排除；$n=1$ 线路关闭）
-- 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 实验排除；投稿前缺口）
-- e–i vs e⁺e⁻：[`results-ee.md`](experiments/guf-plasma/results-ee.md)（e⁺e⁻ 场小 260 倍；电荷对称 ≠ 源为零）
+- 论文大纲：[`paper/OUTLINE.md`](experiments/guf-plasma/paper/OUTLINE.md)（负结果：数值审计 + 现有实验约束；投稿前缺口）
+- e–i vs e⁺e⁻：[`results-ee.md`](experiments/guf-plasma/results-ee.md)（e⁺e⁻ 场小 262 倍；电荷对称 ≠ 源为零；迹零点 $T=2m/3$，同轴总场零点 $T\approx3.46\,m_e$）
 - chameleon 线性化：[`results-chameleon.md`](experiments/guf-plasma/results-chameleon.md)（$M=10^{-15}$ GeV：范围 9.1 cm、中心场 0.65；全非线性待做）
-- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.3，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
+- 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.7，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 

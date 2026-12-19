@@ -1,13 +1,13 @@
 # A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
-**Draft v0.6. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir boundary added. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.7. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan, β-screening scan, and digitized Casimir boundary added; fixed-$N$ normalization and interface derivatives corrected so the coaxial solver is second-order. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
 *Everest Holdings Group Co., Limited*
 
 ## Abstract
 
-Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$. The cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. Screening would require $\beta\approx7.7\times10^{9}$, 17 orders above the MICROSCOPE bound. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\rm Pl}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
+Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, second-order grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$. The cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. Screening would require $\beta\approx7.7\times10^{9}$, 17 orders above the MICROSCOPE bound. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\rm Pl}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.46\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
 
 ## 1. Introduction
 
@@ -58,7 +58,7 @@ Two ensembles must be distinguished:
 $$n_s=n_{s0}\left(\frac{m_s}{m_{s,0}}\right)^{3/2}\exp\left[-\frac{m_s-m_{s,0}}{T_s}-\frac{q_s\varphi}{T_s}\right],\qquad n_{s0}=\frac{N_s}{\int S_s\,dV}, \tag{8}$$
 which avoids the exponential of $\mu_s/T_s$ and enforces $N_s$ exactly. Here $S_s$ is the normalized shape factor (the exponential in eq. (7) evaluated at the reference mass), so that $\int n_s\,dV=N_s$.
 
-The two ensembles are not interchangeable. In the coaxial runs we report both; at $R=40$ m the difference in $\max|\Phi|$ is 1.3%.
+The two ensembles are not interchangeable. In the coaxial runs we report both; at $R=40$ m the difference in $\max|\Phi|$ is 2.1%.
 
 ### 2.3 Trace and the e–i / e⁺e⁻ distinction
 
@@ -111,13 +111,13 @@ $$\int\rho_q\,2\pi r\,dr=2\pi\left(r_aB_F\varphi'_a-r_bB_F\varphi'_b\right). \ta
 | Test | Result |
 |---|---|
 | Bessel benchmark, $N=601$, $h=0.01$ | $\max\vert\text{FD}-\text{Bessel}\vert=2.35\times10^{-6}$ |
-| Grid refinement at $R=40$ m ($h=0.02/0.01/0.005$) | $\Delta\Phi=1.17\%/0.39\%/0$; $\Delta\text{grad}=1.39\%/0.47\%/0$ |
-| Domain extension ($h=0.01$ m, $R=6/12/24/40/60$ m) | $\Delta\Phi=42.7\%/14.4\%/1.5\%/0.06\%/0$; $\Delta\text{grad}=2.2\%/0.56\%/0.05\%/0.002\%/0$ |
-| Discrete Gauss law | absolute residual $\sim6\times10^{-10}$ |
-| Scalar equation residual | $\sim4\times10^{-10}$ relative |
-| Poisson residual | $\sim1\times10^{-9}$ relative |
+| Grid refinement at $R=40$ m ($h=0.02/0.01/0.005$) | $\Phi(1)=-1.32379535/-1.32379565/-1.32379572$; observed order $p=2.00$; gradient order $p=1.99$ |
+| Domain extension ($h=0.01$ m, $R=6/12/24/40/60$ m) | $\Delta\Phi=42.7\%/14.4\%/1.5\%/0.065\%/0$; $\Delta\text{grad}=2.2\%/0.55\%/0.05\%/0.002\%/0$ |
+| Discrete Gauss law | absolute residual $\sim5\times10^{-10}$ |
+| Scalar equation residual | $\sim3\times10^{-10}$ relative |
+| Poisson residual | $\sim6\times10^{-10}$ relative |
 
-The global convergence order is $\approx1.6$, below the second order of the pure operator because the material interfaces carry a discontinuous source. This is stated as a limitation, not hidden: interface-adjacent values have an accuracy of order 1%.
+The discretization is second order in fixed-radius field values and in the interface gradient: at $R=40$ m the observed orders are $p=2.00$ for $\Phi(1)$ and $p=1.99$ for $\max|d\Phi/dr|$, and $R=6$ m gives the same orders. (The previously reported order of $\approx1.6$ came from two quadrature errors in the fixed-$N$ normalization and from a centered-difference stencil crossing the source jump at material interfaces; all three are fixed.) The pure operator reproduces the Bessel solution with second-order accuracy. The discrete maximum $\max|\Phi|$ is sampled at grid points near a flat peak and carries a $10^{-7}$ phase wobble; fixed-radius values and the gradient do not.
 
 ## 4. Results
 
@@ -127,34 +127,36 @@ At $N=4001$, $R=40$ m, fixed $N$ ($N_e=N_i=25$), $V_b=0.5$:
 
 | Quantity | e–i | e⁺e⁻ | Ratio |
 |---|---|---|---|
-| $\max\vert\Phi\vert$ | $1.313$ | $5.04\times10^{-3}$ | 260 |
-| $\max\vert d\Phi/dr\vert$ | $0.2272$ | $8.04\times10^{-4}$ | 283 |
-| $\max\vert a_\Phi\vert=\beta\vert\nabla\Phi\vert$ | $2.27\times10^{-5}$ | $8.04\times10^{-8}$ | 283 |
-| $\max\vert E_r\vert$ | $0.686$ | $0.673$ | 1.02 |
-| Discrete Gauss (relative) | $4.7\times10^{-8}$ | $1.3\times10^{-6}$ | — |
+| $\max\vert\Phi\vert$ | $1.3238$ | $5.057\times10^{-3}$ | 262 |
+| $\max\vert d\Phi/dr\vert$ | $0.2294$ | $8.074\times10^{-4}$ | 284 |
+| $\max\vert a_\Phi\vert=\beta\vert\nabla\Phi\vert$ | $2.294\times10^{-5}$ | $8.074\times10^{-8}$ | 284 |
+| $\max\vert E_r\vert$ | $0.6873$ | $0.6741$ | 1.02 |
+| Discrete Gauss (relative) | $5.7\times10^{-8}$ | $1.9\times10^{-6}$ | — |
 
-The e⁺e⁻ field is smaller by a factor 260 because the source is mass-weighted: in e–i the ion term is $\approx1834n_i$, while in e⁺e⁻ both terms are $-0.5n$ at $T=m_e$. The electric field is almost identical, since it is fixed by the charge distribution; only the scalar field distinguishes the masses.
+The e⁺e⁻ field is smaller by a factor 262 because the source is mass-weighted: in e–i the ion term is $\approx1834n_i$, while in e⁺e⁻ both terms are $-0.5n$ at $T=m_e$. The electric field is almost identical, since it is fixed by the charge distribution; only the scalar field distinguishes the masses.
 
 ![](figs/fig2_ei_ee.svg)
 
-**Figure 2.** Electron–ion versus electron–positron: $\max|\Phi|$ and $\max|a_\Phi|$ on a logarithmic scale. The e⁺e⁻ field is 260 times smaller but not zero.
+**Figure 2.** Electron–ion versus electron–positron: $\max|\Phi|$ and $\max|a_\Phi|$ on a logarithmic scale. The e⁺e⁻ field is 262 times smaller but not zero.
 
-The temperature dependence separates the plasma trace from the device field. At fixed geometry and particle number, we varied $T_e=T_i=T$ from $0.1$ to $6\,m_e$. The plasma trace $T_{\rm pl}=-2n(m-\tfrac32T)$ changes sign at $T=\tfrac23m_e$, but the total field $\Phi(0)$ crosses zero only at $T\approx3.47\,m_e$ (table below). The copper wall contributes a positive source, so the device field is offset from the plasma trace. The field magnitude reaches a minimum near the crossing.
+The temperature dependence separates the plasma trace from the device field. At fixed geometry and particle number, we varied $T_e=T_i=T$ from $0.1$ to $6\,m_e$. The plasma trace $T_{\rm pl}=-2n(m-\tfrac32T)$ changes sign at $T=\tfrac23m_e$, but the total field $\Phi(0)$ crosses zero only at $T=3.456\,m_e$ (linear interpolation between the last negative and first positive points in the table below). The copper wall contributes a positive source, so the device field is offset from the plasma trace. The field magnitude reaches a minimum near the crossing.
 
 | $T/m_e$ | $m-\tfrac32T$ | $\Phi(0)$ | sign |
 |---|---|---|---|
-| 0.1 | $0.85$ | $-6.64\times10^{-3}$ | − |
-| 0.5 | $0.25$ | $-5.84\times10^{-3}$ | − |
-| 0.6667 | $-5.0\times10^{-5}$ | $-5.52\times10^{-3}$ | − |
-| 1.0 | $-0.50$ | $-4.86\times10^{-3}$ | − |
+| 0.1 | $0.85$ | $-6.69\times10^{-3}$ | − |
+| 0.5 | $0.25$ | $-5.87\times10^{-3}$ | − |
+| 0.6667 | $-5.0\times10^{-5}$ | $-5.54\times10^{-3}$ | − |
+| 1.0 | $-0.50$ | $-4.88\times10^{-3}$ | − |
 | 2.0 | $-2.00$ | $-2.89\times10^{-3}$ | − |
-| 3.0 | $-3.50$ | $-9.19\times10^{-4}$ | − |
-| 3.4 | $-4.10$ | $-1.30\times10^{-4}$ | − |
-| 3.5 | $-4.25$ | $6.71\times10^{-5}$ | + |
-| 4.0 | $-5.00$ | $1.05\times10^{-3}$ | + |
-| 6.0 | $-8.00$ | $5.00\times10^{-3}$ | + |
+| 3.0 | $-3.50$ | $-9.05\times10^{-4}$ | − |
+| 3.4 | $-4.10$ | $-1.11\times10^{-4}$ | − |
+| 3.45 | $-4.18$ | $-1.12\times10^{-5}$ | − |
+| 3.46 | $-4.19$ | $8.65\times10^{-6}$ | + |
+| 3.5 | $-4.25$ | $8.81\times10^{-5}$ | + |
+| 4.0 | $-5.00$ | $1.08\times10^{-3}$ | + |
+| 6.0 | $-8.00$ | $5.05\times10^{-3}$ | + |
 
-**Table.** Temperature scan of the e⁺e⁻ coaxial benchmark ($N=2001$, $R=20$ m, fixed $N$, $T_e=T_i=T$). The trace zero at $T=2m_e/3$ does not coincide with the device-field zero at $T\approx3.47\,m_e$.
+**Table.** Temperature scan of the e⁺e⁻ coaxial benchmark ($N=2001$, $R=20$ m, fixed $N$, $T_e=T_i=T$). The trace zero at $T=2m_e/3$ does not coincide with the device-field zero at $T=3.456\,m_e$.
 
 ### 4.2 Matter versus electromagnetic coupling
 
@@ -179,12 +181,12 @@ At $R=40$ m, $N=4001$, fixed $N$:
 
 | Quantity | fixed $N$ | fixed $\mu$ |
 |---|---|---|
-| $\max\vert\Phi\vert$ | 1.313 | 1.297 |
-| $\max\vert d\Phi/dr\vert$ | 0.2272 | 0.2244 |
-| $\max\vert a_\Phi\vert$ | $2.27\times10^{-5}$ | $2.24\times10^{-5}$ |
-| $\max\vert E_r\vert$ | 0.686 | 0.529 |
+| $\max\vert\Phi\vert$ | 1.3238 | 1.2972 |
+| $\max\vert d\Phi/dr\vert$ | 0.2294 | 0.2247 |
+| $\max\vert a_\Phi\vert$ | $2.294\times10^{-5}$ | $2.247\times10^{-5}$ |
+| $\max\vert E_r\vert$ | 0.6873 | 0.5287 |
 
-The two ensembles differ by 1.3% at $R=40$; at $R=6$ they differ by 10%, because the ensemble difference is entangled with the domain truncation. This is a caution for any comparison: the domain must be large enough before the ensembles are compared.
+The two ensembles differ by 2.1% at $R=40$; at $R=6$ they differ by 10%, because the ensemble difference is entangled with the domain truncation. This is a caution for any comparison: the domain must be large enough before the ensembles are compared.
 
 ### 4.4 Chameleon linearized check
 
@@ -238,7 +240,7 @@ Taken together, the results exclude the benchmark point and the chameleon window
 
 ### 6.1 Why plasma is a weak scalar source
 
-The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$. In the coaxial geometry the total field crosses zero at $T\approx3.47\,m_e$, because the copper wall adds a positive offset; the trace zero and the device-field zero are therefore distinct. The $\beta$ scaling points the same way: density screening needs $\beta\approx7.7\times10^{9}$, while MICROSCOPE requires $\beta\lesssim5\times10^{-8}$, so no single $\beta$ satisfies both.
+The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$. In the coaxial geometry the total field crosses zero at $T\approx3.46\,m_e$, because the copper wall adds a positive offset; the trace zero and the device-field zero are therefore distinct. The $\beta$ scaling points the same way: density screening needs $\beta\approx7.7\times10^{9}$, while MICROSCOPE requires $\beta\lesssim5\times10^{-8}$, so no single $\beta$ satisfies both.
 
 ### 6.2 What would survive
 
@@ -254,11 +256,11 @@ The negative-energy channel lies outside this paper. A companion audit finds tha
 
 ### 6.4 Limitations
 
-The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The global convergence order of 1.6 reflects the interface source treatment and limits interface values to about 1%, not the sign or scale of the benchmark. The chameleon comparison uses the thin-shell and linearized approximations. A full nonlinear solution requires adaptive mesh refinement, but the Casimir exclusion is a parameter-space bound independent of that solution. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential. The scope is also limited: we study two representative parameter choices rather than a full scan over $\beta$, $\kappa$, $m_0$, $T_e/T_i$, and $n_e$. A full scan could identify other corners of the parameter space.
+The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The discretization is second order for fixed-radius field values and interface gradients (§3.3), so the remaining error is dominated by the physical approximations, not by the grid. The chameleon comparison uses the thin-shell and linearized approximations. A full nonlinear solution requires adaptive mesh refinement, but the Casimir exclusion is a parameter-space bound independent of that solution. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential. The scope is also limited: we study two representative parameter choices rather than a full scan over $\beta$, $\kappa$, $m_0$, $T_e/T_i$, and $n_e$. A full scan could identify other corners of the parameter space.
 
 ## 7. Conclusion
 
-The scalar-field–plasma benchmark studied here passes numerical acceptance tests but fails existing experimental constraints. MICROSCOPE excludes the benchmark coupling by a factor $\sim4\times10^{6}$, the cosine-plus-exponential model does not screen in copper, and the chameleon window lies inside the quantum Casimir pressure exclusion region. The electron–positron trace is not zero and changes sign at $T=2m_e/3$; in the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$. A $\kappa$-only coupling produces a field but no fifth force. The benchmark point and the chameleon window are not viable fifth-force candidates; excluding the full parameter space would require a dedicated scan. A viable successor must introduce screening, non-universal coupling, or a different mechanism, not a different parameter point.
+The scalar-field–plasma benchmark studied here passes numerical acceptance tests but fails existing experimental constraints. MICROSCOPE excludes the benchmark coupling by a factor $\sim4\times10^{6}$, the cosine-plus-exponential model does not screen in copper, and the chameleon window lies inside the quantum Casimir pressure exclusion region. The electron–positron trace is not zero and changes sign at $T=2m_e/3$; in the coaxial geometry the total field changes sign at $T\approx3.46\,m_e$. A $\kappa$-only coupling produces a field but no fifth force. The benchmark point and the chameleon window are not viable fifth-force candidates; excluding the full parameter space would require a dedicated scan. A viable successor must introduce screening, non-universal coupling, or a different mechanism, not a different parameter point.
 
 ## Appendix A. Numerical operators
 
@@ -268,7 +270,7 @@ The Thomas algorithm solves the tridiagonal systems in $O(N)$.
 
 ## Appendix B. Convergence
 
-See `results-convergence.md` for the full tables. The grid study at $R=40$ m gives $\Delta\Phi=1.17\%/0.39\%/0$ and $\Delta\text{grad}=1.39\%/0.47\%/0$ for $h=0.02/0.01/0.005$ m; the domain study gives $\Delta\Phi=1.5\%$ at $R=24$ m and $0.06\%$ at $R=40$ m relative to $R=60$ m. The discrete Gauss residual is $\sim6\times10^{-10}$ absolute.
+See `results-convergence.md` for the full tables. The grid study at $R=40$ m gives $\Phi(1)=-1.32379535/-1.32379565/-1.32379572$ and $\max|d\Phi/dr|=0.2293728/0.2293744/0.2293748$ for $h=0.02/0.01/0.005$ m, with observed orders $2.00$ and $1.99$. The domain study gives $\Phi(1)$ within $1.5\%$ at $R=24$ m and $0.065\%$ at $R=40$ m relative to $R=60$ m; the gradient is within $0.05\%$ at $R=24$ m. The discrete Gauss residual is $\sim5\times10^{-10}$ absolute.
 
 ## Appendix C. Units and parameters
 
