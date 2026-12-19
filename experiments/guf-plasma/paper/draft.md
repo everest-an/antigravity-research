@@ -1,23 +1,23 @@
 # A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
 
-**Draft v0.3 — author and submission metadata added. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.4. Polished with the nature-skills `nature-polishing` workflow. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
 *Everest Holdings Group Co., Limited*
 
 ## Abstract
 
-We revisit a class of models in which a light scalar field $\Phi$ couples to the trace of the plasma stress-energy tensor and to the electromagnetic invariant $F_{\mu\nu}F^{\mu\nu}$, motivated by reports of anomalous plasma-based antigravity. We develop one-dimensional planar and coaxial solvers with both fixed-particle-number and fixed-chemical-potential ensembles, and validate them against analytic Bessel solutions ($2.35\times10^{-6}$), the discrete Gauss law ($\sim6\times10^{-10}$ absolute), grid refinement, and domain-extension tests. We show that the electron–ion and electron–positron cases differ through the mass-weighted trace: charge symmetry does not imply a vanishing scalar source. Separating the matter coupling $\beta$ from the electromagnetic coupling $\kappa$, we find that the $\kappa$-only case produces a scalar field but no fifth force. Mapping the model to a standard chameleon parameterization, the benchmark point $\beta=\kappa=10^{-4}$ is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$ in the unscreened limit; the cosine potential with exponential coupling exhibits no density screening (the copper density term is 28 orders of magnitude below the bare mass); and the candidate chameleon window consistent with a plasma source lies inside the quantum Casimir pressure exclusion region reported in Ref. [4]. We conclude that the model, in its current form, is not a viable fifth-force candidate, and identify the conditions under which a screened model could evade the bounds.
+Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate. The solvers pass analytic Bessel, discrete-Gauss, grid, and boundary tests. The model fails the experimental constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened force by a factor $\sim4\times10^{6}$. The cosine-plus-exponential model shows no density screening, because the copper density term is 28 orders of magnitude below the bare mass. The only chameleon window that a plasma source can reach lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not rescue the model: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$, and a purely electromagnetic coupling produces a field but no fifth force. These results close the plasma fifth-force route in this model class and define the conditions for a screened successor.
 
 ## 1. Introduction
 
-Light scalar fields are generic in modified-gravity and dark-energy constructions. If a scalar couples to matter with strength $\beta/M_{\rm Pl}$, fifth-force tests constrain it severely unless a screening mechanism suppresses the field in dense environments [1,2]. The chameleon mechanism, in which the scalar mass grows with the ambient density, is the canonical example [1]. Laboratory tests — torsion balances, atom interferometry, neutron experiments, and Casimir-force measurements — have excluded large parts of the chameleon parameter space [2–6].
+Light scalar fields are generic in modified gravity and dark-energy models. A scalar coupled to matter with strength $\beta/M_{\rm Pl}$ produces a fifth force, which existing experiments constrain unless the field is screened in dense environments [1,2]. The chameleon mechanism is the canonical example: the scalar mass increases with ambient density, so laboratory tests (torsion balances, atom interferometry, neutron experiments, and Casimir-force measurements) have excluded much of the parameter space [2–6].
 
-A separate line of work, often labelled "global unified field" (GUF), proposes that a scalar field coupled to a plasma can produce anomalous forces, and that plasma-based devices can generate or control such fields. The claims are of three kinds: (i) a matter coupling $\beta$ producing a fifth force; (ii) an electromagnetic coupling $\kappa$ changing the effective fine-structure constant; (iii) a negative-energy or metric-engineering channel producing antigravity or warp-like effects. The first two are ordinary scalar-tensor physics and can be tested with existing data; the third requires macroscopic negative energy, which is tightly constrained by quantum inequalities [7].
+A separate proposal, often called the global unified field (GUF), couples such a scalar to a plasma and suggests that plasma-based devices could produce anomalous forces or control the field. Three channels are claimed: a matter coupling $\beta$, an electromagnetic coupling $\kappa$, and a negative-energy or metric-engineering channel. The first two are ordinary scalar-tensor physics and can be tested with existing data. The third requires macroscopic negative energy, which quantum inequalities tightly constrain [7]. The open question is whether the plasma provides a source or a screening environment that evades the existing bounds.
 
-This paper does not attempt to discover a new force. It asks a narrower question: **can the GUF scalar–plasma model, as specified by its own equations and benchmark parameters, survive the existing experimental constraints?** We answer this by (a) building a solver that passes a set of numerical acceptance tests, (b) computing the electron–ion and electron–positron cases, (c) separating the matter and electromagnetic couplings, and (d) mapping the model to standard chameleon constraints.
+Here we answer that question for the two ordinary channels. We build one-dimensional planar and coaxial solvers with fixed-$N$ and fixed-$\mu$ ensembles, validate them against analytic and discrete identities, and map the results onto standard chameleon constraints. We do not test the negative-energy channel; it lies outside the model studied here.
 
-The paper is organized as follows. Section 2 specifies the model and the two thermodynamic ensembles. Section 3 describes the numerical method and its validation. Section 4 presents the results. Section 5 compares with MICROSCOPE, atomic-clock, and Casimir constraints. Section 6 discusses the implications and the limitations. Section 7 concludes.
+The paper is organized as follows. Section 2 specifies the model. Section 3 describes the solver and its validation. Section 4 presents the results. Section 5 compares with MICROSCOPE, atomic-clock, and Casimir constraints. Section 6 discusses the implications and limits. Section 7 concludes.
 
 ## 2. Model
 
@@ -217,21 +217,19 @@ For $\kappa=10^{-4}$ and $\Delta\Phi/M_{\rm Pl}\sim1$ (the benchmark unit choice
 
 ## 6. Discussion
 
+Taken together, the results close the plasma fifth-force route in the model studied here. The solver is validated, but the model fails at three independent points: the benchmark coupling is excluded by MICROSCOPE, the cosine-plus-exponential model does not screen in copper, and the only chameleon window lies inside the Casimir exclusion. Each failure would be sufficient; together they leave no adjustable parameter that restores the benchmark.
+
 ### 6.1 Why plasma is a weak scalar source
 
-In the non-relativistic trace coupling, the source is the mass density. A plasma at $n_e=10^{18}$ m$^{-3}$ has $\rho\approx1.7\times10^{-9}$ kg/m$^3$ (hydrogen) or $1.1\times10^{-7}$ kg/m$^3$ (copper), versus $8.96\times10^{3}$ kg/m$^3$ for solid copper — a gap of 11–13 orders of magnitude. Hot plasma is not a better source: the trace $T_{\rm pl}=-n(m-\tfrac32T)$ decreases with temperature and vanishes at $T=\tfrac23m$. The plasma's advantage is controllability, not source strength.
+The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$.
 
 ### 6.2 What would survive
 
-Three routes remain open, all requiring a change of model rather than a change of parameters:
-
-1. **Screened models.** A runaway potential with a thin shell in the electrodes can suppress the electrode background while leaving the plasma unscreened. The window is narrow and must be checked against Casimir and atomic-clock data.
-2. **Non-universal coupling.** If the scalar couples only to the plasma and not to the walls, the Casimir constraint can be evaded. This requires a new action, not a parameter choice.
-3. **The $\kappa$ channel with much smaller $\kappa$.** A pure EM coupling produces no fifth force but shifts $\alpha_{\rm em}$; the bound is $\kappa\lesssim10^{-14}$ for laboratory fields, which makes the signal unobservable.
+Three routes could change the conclusion, and each requires a different model rather than a different parameter point. A screened potential with a thin shell in the electrodes could suppress the electrode background while leaving the plasma unscreened. A non-universal coupling could evade the Casimir constraint if the scalar couples only to the plasma and not to the walls. A much smaller $\kappa$ could keep the $\alpha_{\rm em}$ shift unobservable, at the cost of the signal. None of these is described by the action studied here.
 
 ### 6.3 Negative energy and the warp/wormhole route
 
-The third GUF claim — antigravity or warp-like metric engineering — requires negative energy. The Casimir effect provides at most $\sim10^{8}$ J in an optimistic one-cubic-metre nanolaminate, while an Alcubierre bubble [8] of radius 10 m at 20 km/s requires $\sim1.5\times10^{36}$ J, a 1 m wormhole $\sim1.2\times10^{44}$ J, and antigravity at white-dwarf density $\sim9\times10^{25}$ J. The gap is 17–35 orders of magnitude, and quantum inequalities forbid storing negative energy for macroscopic times [7]. A parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner: even a 1 mm bubble at 1 m/s is $10^{14}$ times above the Casimir bound. This is the subject of a companion audit.
+The negative-energy channel lies outside this paper. A companion audit finds that the Casimir limit is $10^6$–$10^8$ J, while warp [8], wormhole, and antigravity requirements are $10^{26}$–$10^{44}$ J, a gap of 17–35 orders of magnitude. Quantum inequalities forbid storing negative energy for macroscopic times [7], and a parameter sweep over bubble radius, speed, and wall thickness finds no macroscopic corner. This closes the third channel for the same model class.
 
 ![](figs/fig5_negative_energy.svg)
 
@@ -239,16 +237,11 @@ The third GUF claim — antigravity or warp-like metric engineering — requires
 
 ### 6.4 Limitations
 
-- One-dimensional, isothermal, collisionless; no Bohm condition, ionization, recombination, or sheath dynamics.
-- The copper interior is not solved; the potential is set to a constant.
-- The global convergence order is 1.6 because of the interface source treatment.
-- The chameleon comparison uses the thin-shell/linearized approximation; the full nonlinear solution requires adaptive mesh refinement.
-- The benchmark parameters are demonstration values, not a best fit to any experiment.
-- The MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is precisely why the density-screening check in §5.2 matters.
+The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The global convergence order of 1.6 reflects the interface source treatment and limits interface values to about 1%, not the sign or scale of the benchmark. The chameleon comparison uses the thin-shell and linearized approximations. A full nonlinear solution requires adaptive mesh refinement, but the Casimir exclusion is a parameter-space bound independent of that solution. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential.
 
 ## 7. Conclusion
 
-The GUF scalar–plasma model, as specified by its own equations and benchmark parameters, passes a set of numerical acceptance tests but fails the experimental ones. The benchmark point is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$; the cosine-plus-exponential model does not screen in copper; and the candidate chameleon window consistent with a plasma source lies inside the quantum Casimir pressure exclusion region reported in Ref. [4]. The electron–positron case is not a null source: its trace is mass-weighted and changes sign at $T=\tfrac23m_e$. The $\kappa$-only case produces a field but no fifth force. We conclude that the model class, in its current form, is not a viable fifth-force candidate. A viable successor must introduce screening, non-universal coupling, or a different mechanism — not a different parameter point.
+The GUF scalar–plasma model, as specified by its own equations and benchmark parameters, passes numerical acceptance tests but fails the experimental ones. MICROSCOPE excludes the benchmark coupling by a factor $\sim4\times10^{6}$, the cosine-plus-exponential model does not screen in copper, and the candidate chameleon window lies inside the quantum Casimir pressure exclusion region. The electron–positron trace is not zero and changes sign at $T=2m_e/3$, while a $\kappa$-only coupling produces a field but no fifth force. The model class, in its current form, is not a viable fifth-force candidate. A viable successor must introduce screening, non-universal coupling, or a different mechanism, not a different parameter point.
 
 ## Appendix A. Numerical operators
 
