@@ -243,33 +243,40 @@
 </head>
 <body>
 <h1
-id="a-numerical-audit-and-experimental-exclusion-of-a-scalar-fieldplasma-fifth-force">A
-numerical audit and experimental exclusion of a scalar-field–plasma
-fifth force</h1>
-<p><strong>Draft v0.4. Polished with the nature-skills
-<code>nature-polishing</code> workflow. All numbers are reproducible
-from the scripts listed in Appendix D.</strong></p>
+id="a-numerical-audit-of-a-scalar-fieldplasma-fifth-force-benchmark-solver-and-constraints-from-existing-experiments">A
+numerical audit of a scalar-field–plasma fifth force: benchmark solver
+and constraints from existing experiments</h1>
+<p><strong>Draft v0.5. Claims separated into benchmark and chameleon
+branch; e⁺e⁻ temperature scan added. All numbers are reproducible from
+the scripts listed in Appendix D.</strong></p>
 <p><strong>ANMUNING</strong><br />
 <em>Everest Holdings Group Co., Limited</em></p>
 <h2 id="abstract">Abstract</h2>
 <p>Light scalars coupled to a plasma have been proposed as sources of
 anomalous forces. We test this proposal with one-dimensional planar and
 coaxial solvers that keep the fixed-particle-number and
-fixed-chemical-potential ensembles separate. The solvers pass analytic
-Bessel, discrete-Gauss, grid, and boundary tests. The model fails the
-experimental constraints. At the benchmark coupling <span
+fixed-chemical-potential ensembles separate, and validate them against
+analytic Bessel, discrete-Gauss, grid, and boundary tests. We then
+confront two representative parameter choices with existing constraints.
+At the benchmark coupling <span
 class="math inline">\(\beta=\kappa=10^{-4}\)</span>, MICROSCOPE excludes
-the unscreened force by a factor <span
-class="math inline">\(\sim4\times10^{6}\)</span>. The
-cosine-plus-exponential model shows no density screening, because the
-copper density term is 28 orders of magnitude below the bare mass. The
-only chameleon window that a plasma source can reach lies inside the
+the unscreened fifth force by a factor <span
+class="math inline">\(\sim4\times10^{6}\)</span>, and the
+cosine-plus-exponential model shows no density screening: the copper
+density term is 28 orders of magnitude below the bare mass. For the
+chameleon branch at <span class="math inline">\(\beta=10\)</span> (<span
+class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>), the only
+window that a plasma source can reach (<span
+class="math inline">\(\Lambda\sim10^{-6}\)</span> eV) lies inside the
 quantum Casimir pressure exclusion region. Charge symmetry does not
-rescue the model: the electron–positron trace is mass-weighted and
-changes sign at <span class="math inline">\(T=2m_e/3\)</span>, and a
-purely electromagnetic coupling produces a field but no fifth force.
-These results close the plasma fifth-force route in this model class and
-define the conditions for a screened successor.</p>
+cancel the scalar source: the electron–positron trace is mass-weighted
+and changes sign at <span class="math inline">\(T=2m_e/3\)</span>. In
+the coaxial geometry the total field changes sign at <span
+class="math inline">\(T\approx3.47\,m_e\)</span>, because the copper
+wall adds a positive offset. A purely electromagnetic coupling produces
+a field but no fifth force. These results exclude the benchmark point
+and the chameleon window, and define the conditions for a screened
+successor.</p>
 <h2 id="introduction">1. Introduction</h2>
 <p>Light scalar fields are generic in modified gravity and dark-energy
 models. A scalar coupled to matter with strength <span
@@ -294,9 +301,13 @@ a source or a screening environment that evades the existing bounds.</p>
 one-dimensional planar and coaxial solvers with fixed-<span
 class="math inline">\(N\)</span> and fixed-<span
 class="math inline">\(\mu\)</span> ensembles, validate them against
-analytic and discrete identities, and map the results onto standard
-chameleon constraints. We do not test the negative-energy channel; it
-lies outside the model studied here.</p>
+analytic and discrete identities, and confront two representative
+parameter choices with existing constraints: a benchmark point (<span
+class="math inline">\(\beta=\kappa=10^{-4}\)</span>, <span
+class="math inline">\(m_0=0.1\)</span>) and a chameleon branch (<span
+class="math inline">\(\beta=10\)</span>, <span
+class="math inline">\(M_c=0.1\,M_{\mathrm{Pl}}\)</span>). We do not test
+the negative-energy channel; it lies outside the model studied here.</p>
 <p>The paper is organized as follows. Section 2 specifies the model.
 Section 3 describes the solver and its validation. Section 4 presents
 the results. Section 5 compares with MICROSCOPE, atomic-clock, and
@@ -557,6 +568,98 @@ field distinguishes the masses.</p>
 <span class="math inline">\(\max|\Phi|\)</span> and <span
 class="math inline">\(\max|a_\Phi|\)</span> on a logarithmic scale. The
 e⁺e⁻ field is 260 times smaller but not zero.</p>
+<p>The temperature dependence separates the plasma trace from the device
+field. At fixed geometry and particle number, we varied <span
+class="math inline">\(T_e=T_i=T\)</span> from <span
+class="math inline">\(0.1\)</span> to <span
+class="math inline">\(6\,m_e\)</span>. The plasma trace <span
+class="math inline">\(T_{\mathrm{pl}}=-2n(m-\tfrac32T)\)</span> changes
+sign at <span class="math inline">\(T=\tfrac23m_e\)</span>, but the
+total field <span class="math inline">\(\Phi(0)\)</span> crosses zero
+only at <span class="math inline">\(T\approx3.47\,m_e\)</span> (table
+below). The copper wall contributes a positive source, so the device
+field is offset from the plasma trace. The field magnitude reaches a
+minimum near the crossing.</p>
+<table>
+<thead>
+<tr>
+<th><span class="math inline">\(T/m_e\)</span></th>
+<th><span class="math inline">\(m-\tfrac32T\)</span></th>
+<th><span class="math inline">\(\Phi(0)\)</span></th>
+<th>sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><span class="math inline">\(0.85\)</span></td>
+<td><span class="math inline">\(-6.64\times10^{-3}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td><span class="math inline">\(0.25\)</span></td>
+<td><span class="math inline">\(-5.84\times10^{-3}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>0.6667</td>
+<td><span class="math inline">\(-5.0\times10^{-5}\)</span></td>
+<td><span class="math inline">\(-5.52\times10^{-3}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td><span class="math inline">\(-0.50\)</span></td>
+<td><span class="math inline">\(-4.86\times10^{-3}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td><span class="math inline">\(-2.00\)</span></td>
+<td><span class="math inline">\(-2.89\times10^{-3}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td><span class="math inline">\(-3.50\)</span></td>
+<td><span class="math inline">\(-9.19\times10^{-4}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td><span class="math inline">\(-4.10\)</span></td>
+<td><span class="math inline">\(-1.30\times10^{-4}\)</span></td>
+<td>−</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td><span class="math inline">\(-4.25\)</span></td>
+<td><span class="math inline">\(6.71\times10^{-5}\)</span></td>
+<td>+</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td><span class="math inline">\(-5.00\)</span></td>
+<td><span class="math inline">\(1.05\times10^{-3}\)</span></td>
+<td>+</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td><span class="math inline">\(-8.00\)</span></td>
+<td><span class="math inline">\(5.00\times10^{-3}\)</span></td>
+<td>+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table.</strong> Temperature scan of the e⁺e⁻ coaxial
+benchmark (<span class="math inline">\(N=2001\)</span>, <span
+class="math inline">\(R=20\)</span> m, fixed <span
+class="math inline">\(N\)</span>, <span
+class="math inline">\(T_e=T_i=T\)</span>). The trace zero at <span
+class="math inline">\(T=2m_e/3\)</span> does not coincide with the
+device-field zero at <span
+class="math inline">\(T\approx3.47\,m_e\)</span>.</p>
 <h3 id="matter-versus-electromagnetic-coupling">4.2 Matter versus
 electromagnetic coupling</h3>
 <p>The planar suite separates <span class="math inline">\(\beta\)</span>
@@ -765,13 +868,13 @@ density-screening factor shows that the copper term is negligible. The
 Casimir exclusion of §5.3 is a separate, parameter-space constraint and
 is not shown as a factor.</p>
 <h2 id="discussion">6. Discussion</h2>
-<p>Taken together, the results close the plasma fifth-force route in the
-model studied here. The solver is validated, but the model fails at
-three independent points: the benchmark coupling is excluded by
+<p>Taken together, the results exclude the benchmark point and the
+chameleon window studied here. The solver is validated, but the model
+fails at three independent points: the benchmark coupling is excluded by
 MICROSCOPE, the cosine-plus-exponential model does not screen in copper,
-and the only chameleon window lies inside the Casimir exclusion. Each
-failure would be sufficient; together they leave no adjustable parameter
-that restores the benchmark.</p>
+and the chameleon window lies inside the Casimir exclusion. Each failure
+would be sufficient; together they leave no adjustable parameter at
+these two parameter choices.</p>
 <h3 id="why-plasma-is-a-weak-scalar-source">6.1 Why plasma is a weak
 scalar source</h3>
 <p>The reason is structural: the trace coupling makes mass density the
@@ -782,7 +885,11 @@ a cold one, vanishing at <span class="math inline">\(T=2m/3\)</span>.
 Plasma is therefore a controllable source, not a strong one. The e⁺e⁻
 result makes the same point from the other side: charge symmetry does
 not cancel the mass-weighted trace, which changes sign at <span
-class="math inline">\(T=2m_e/3\)</span>.</p>
+class="math inline">\(T=2m_e/3\)</span>. In the coaxial geometry the
+total field crosses zero at <span
+class="math inline">\(T\approx3.47\,m_e\)</span>, because the copper
+wall adds a positive offset; the trace zero and the device-field zero
+are therefore distinct.</p>
 <h3 id="what-would-survive">6.2 What would survive</h3>
 <p>Three routes could change the conclusion, and each requires a
 different model rather than a different parameter point. A screened
@@ -829,19 +936,29 @@ independent of that solution. The benchmark parameters are demonstration
 values, so a best-fit model would require its own parameter scan.
 Finally, the MICROSCOPE bound assumes an unscreened light scalar;
 screening would weaken it, which is why the density-screening check in
-§5.2 is essential.</p>
+§5.2 is essential. The scope is also limited: we study two
+representative parameter choices rather than a full scan over <span
+class="math inline">\(\beta\)</span>, <span
+class="math inline">\(\kappa\)</span>, <span
+class="math inline">\(m_0\)</span>, <span
+class="math inline">\(T_e/T_i\)</span>, and <span
+class="math inline">\(n_e\)</span>. A full scan could identify other
+corners of the parameter space.</p>
 <h2 id="conclusion">7. Conclusion</h2>
-<p>The GUF scalar–plasma model, as specified by its own equations and
-benchmark parameters, passes numerical acceptance tests but fails the
-experimental ones. MICROSCOPE excludes the benchmark coupling by a
-factor <span class="math inline">\(\sim4\times10^{6}\)</span>, the
+<p>The scalar-field–plasma benchmark studied here passes numerical
+acceptance tests but fails existing experimental constraints. MICROSCOPE
+excludes the benchmark coupling by a factor <span
+class="math inline">\(\sim4\times10^{6}\)</span>, the
 cosine-plus-exponential model does not screen in copper, and the
-candidate chameleon window lies inside the quantum Casimir pressure
-exclusion region. The electron–positron trace is not zero and changes
-sign at <span class="math inline">\(T=2m_e/3\)</span>, while a <span
+chameleon window lies inside the quantum Casimir pressure exclusion
+region. The electron–positron trace is not zero and changes sign at
+<span class="math inline">\(T=2m_e/3\)</span>; in the coaxial geometry
+the total field changes sign at <span
+class="math inline">\(T\approx3.47\,m_e\)</span>. A <span
 class="math inline">\(\kappa\)</span>-only coupling produces a field but
-no fifth force. The model class, in its current form, is not a viable
-fifth-force candidate. A viable successor must introduce screening,
+no fifth force. The benchmark point and the chameleon window are not
+viable fifth-force candidates; excluding the full parameter space would
+require a dedicated scan. A viable successor must introduce screening,
 non-universal coupling, or a different mechanism, not a different
 parameter point.</p>
 <h2 id="appendix-a.-numerical-operators">Appendix A. Numerical
@@ -883,8 +1000,9 @@ class="math inline">\(\mu\)</span>).</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/solver.mjs <span class="at">--suite</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/radial.mjs <span class="at">--N</span> 4001 <span class="at">--R</span> 40</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/radial.mjs <span class="at">--N</span> 4001 <span class="at">--R</span> 40 <span class="at">--comp</span> ee</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/ee-scan.mjs</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span></code></pre></div>
 <h2 id="acknowledgements">Acknowledgements</h2>
 <p>The author thanks the open-source scientific community for the tools
 used in this work (Node.js, Pandoc, and PyMuPDF), and acknowledges the

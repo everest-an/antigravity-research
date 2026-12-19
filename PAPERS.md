@@ -2,13 +2,13 @@
 
 Two independent English research drafts by **ANMUNING** (*Everest Holdings Group Co., Limited*). Both are negative-result / constraint studies: they do not claim a new force or a recovered technology.
 
-## 1. A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
+## 1. A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
 - **File:** [`experiments/guf-plasma/paper/draft.md`](experiments/guf-plasma/paper/draft.md)
 - **Exports:** `draft.docx`, `draft.tex`, `draft.html`, `draft.pdf`
 - **arXiv metadata:** [`ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md) · **bundle:** `arxiv-submission.zip`
 - **Categories:** `gr-qc` (primary), `physics.plasm-ph` (cross-list)
-- **Status:** v0.4, polished with the nature-skills `nature-polishing` workflow; PDF compiled with Typst (12 pages); arXiv endorsement pending.
+- **Status:** v0.5, claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan added; PDF compiled with Typst (12 pages); arXiv endorsement pending.
 
 **One-line:** A 1D/coaxial scalar–plasma solver passes Bessel, discrete-Gauss, grid, and boundary tests ($2.35\times10^{-6}$, $\sim6\times10^{-10}$), but the benchmark point is excluded by MICROSCOPE ($\sim4\times10^{6}$), the cosine-plus-exponential model has no density screening (28 orders), and the remaining chameleon window lies inside the quantum Casimir pressure exclusion region.
 

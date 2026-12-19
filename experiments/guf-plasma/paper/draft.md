@@ -1,13 +1,13 @@
-# A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
+# A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
-**Draft v0.4. Polished with the nature-skills `nature-polishing` workflow. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.5. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan added. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
 *Everest Holdings Group Co., Limited*
 
 ## Abstract
 
-Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate. The solvers pass analytic Bessel, discrete-Gauss, grid, and boundary tests. The model fails the experimental constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened force by a factor $\sim4\times10^{6}$. The cosine-plus-exponential model shows no density screening, because the copper density term is 28 orders of magnitude below the bare mass. The only chameleon window that a plasma source can reach lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not rescue the model: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$, and a purely electromagnetic coupling produces a field but no fifth force. These results close the plasma fifth-force route in this model class and define the conditions for a screened successor.
+Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$, and the cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\rm Pl}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
 
 ## 1. Introduction
 
@@ -15,7 +15,7 @@ Light scalar fields are generic in modified gravity and dark-energy models. A sc
 
 A separate proposal, often called the global unified field (GUF), couples such a scalar to a plasma and suggests that plasma-based devices could produce anomalous forces or control the field. Three channels are claimed: a matter coupling $\beta$, an electromagnetic coupling $\kappa$, and a negative-energy or metric-engineering channel. The first two are ordinary scalar-tensor physics and can be tested with existing data. The third requires macroscopic negative energy, which quantum inequalities tightly constrain [7]. The open question is whether the plasma provides a source or a screening environment that evades the existing bounds.
 
-Here we answer that question for the two ordinary channels. We build one-dimensional planar and coaxial solvers with fixed-$N$ and fixed-$\mu$ ensembles, validate them against analytic and discrete identities, and map the results onto standard chameleon constraints. We do not test the negative-energy channel; it lies outside the model studied here.
+Here we answer that question for the two ordinary channels. We build one-dimensional planar and coaxial solvers with fixed-$N$ and fixed-$\mu$ ensembles, validate them against analytic and discrete identities, and confront two representative parameter choices with existing constraints: a benchmark point ($\beta=\kappa=10^{-4}$, $m_0=0.1$) and a chameleon branch ($\beta=10$, $M_c=0.1\,M_{\rm Pl}$). We do not test the negative-energy channel; it lies outside the model studied here.
 
 The paper is organized as follows. Section 2 specifies the model. Section 3 describes the solver and its validation. Section 4 presents the results. Section 5 compares with MICROSCOPE, atomic-clock, and Casimir constraints. Section 6 discusses the implications and limits. Section 7 concludes.
 
@@ -139,6 +139,23 @@ The e⁺e⁻ field is smaller by a factor 260 because the source is mass-weighte
 
 **Figure 2.** Electron–ion versus electron–positron: $\max|\Phi|$ and $\max|a_\Phi|$ on a logarithmic scale. The e⁺e⁻ field is 260 times smaller but not zero.
 
+The temperature dependence separates the plasma trace from the device field. At fixed geometry and particle number, we varied $T_e=T_i=T$ from $0.1$ to $6\,m_e$. The plasma trace $T_{\rm pl}=-2n(m-\tfrac32T)$ changes sign at $T=\tfrac23m_e$, but the total field $\Phi(0)$ crosses zero only at $T\approx3.47\,m_e$ (table below). The copper wall contributes a positive source, so the device field is offset from the plasma trace. The field magnitude reaches a minimum near the crossing.
+
+| $T/m_e$ | $m-\tfrac32T$ | $\Phi(0)$ | sign |
+|---|---|---|---|
+| 0.1 | $0.85$ | $-6.64\times10^{-3}$ | − |
+| 0.5 | $0.25$ | $-5.84\times10^{-3}$ | − |
+| 0.6667 | $-5.0\times10^{-5}$ | $-5.52\times10^{-3}$ | − |
+| 1.0 | $-0.50$ | $-4.86\times10^{-3}$ | − |
+| 2.0 | $-2.00$ | $-2.89\times10^{-3}$ | − |
+| 3.0 | $-3.50$ | $-9.19\times10^{-4}$ | − |
+| 3.4 | $-4.10$ | $-1.30\times10^{-4}$ | − |
+| 3.5 | $-4.25$ | $6.71\times10^{-5}$ | + |
+| 4.0 | $-5.00$ | $1.05\times10^{-3}$ | + |
+| 6.0 | $-8.00$ | $5.00\times10^{-3}$ | + |
+
+**Table.** Temperature scan of the e⁺e⁻ coaxial benchmark ($N=2001$, $R=20$ m, fixed $N$, $T_e=T_i=T$). The trace zero at $T=2m_e/3$ does not coincide with the device-field zero at $T\approx3.47\,m_e$.
+
 ### 4.2 Matter versus electromagnetic coupling
 
 The planar suite separates $\beta$ (matter) from $\kappa$ (EM):
@@ -217,11 +234,11 @@ For $\kappa=10^{-4}$ and $\Delta\Phi/M_{\rm Pl}\sim1$ (the benchmark unit choice
 
 ## 6. Discussion
 
-Taken together, the results close the plasma fifth-force route in the model studied here. The solver is validated, but the model fails at three independent points: the benchmark coupling is excluded by MICROSCOPE, the cosine-plus-exponential model does not screen in copper, and the only chameleon window lies inside the Casimir exclusion. Each failure would be sufficient; together they leave no adjustable parameter that restores the benchmark.
+Taken together, the results exclude the benchmark point and the chameleon window studied here. The solver is validated, but the model fails at three independent points: the benchmark coupling is excluded by MICROSCOPE, the cosine-plus-exponential model does not screen in copper, and the chameleon window lies inside the Casimir exclusion. Each failure would be sufficient; together they leave no adjustable parameter at these two parameter choices.
 
 ### 6.1 Why plasma is a weak scalar source
 
-The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$.
+The reason is structural: the trace coupling makes mass density the source. A plasma at $n_e=10^{18}$ m$^{-3}$ is 11–13 orders of magnitude less dense than solid copper. A hot plasma also has a smaller trace than a cold one, vanishing at $T=2m/3$. Plasma is therefore a controllable source, not a strong one. The e⁺e⁻ result makes the same point from the other side: charge symmetry does not cancel the mass-weighted trace, which changes sign at $T=2m_e/3$. In the coaxial geometry the total field crosses zero at $T\approx3.47\,m_e$, because the copper wall adds a positive offset; the trace zero and the device-field zero are therefore distinct.
 
 ### 6.2 What would survive
 
@@ -237,11 +254,11 @@ The negative-energy channel lies outside this paper. A companion audit finds tha
 
 ### 6.4 Limitations
 
-The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The global convergence order of 1.6 reflects the interface source treatment and limits interface values to about 1%, not the sign or scale of the benchmark. The chameleon comparison uses the thin-shell and linearized approximations. A full nonlinear solution requires adaptive mesh refinement, but the Casimir exclusion is a parameter-space bound independent of that solution. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential.
+The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The global convergence order of 1.6 reflects the interface source treatment and limits interface values to about 1%, not the sign or scale of the benchmark. The chameleon comparison uses the thin-shell and linearized approximations. A full nonlinear solution requires adaptive mesh refinement, but the Casimir exclusion is a parameter-space bound independent of that solution. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential. The scope is also limited: we study two representative parameter choices rather than a full scan over $\beta$, $\kappa$, $m_0$, $T_e/T_i$, and $n_e$. A full scan could identify other corners of the parameter space.
 
 ## 7. Conclusion
 
-The GUF scalar–plasma model, as specified by its own equations and benchmark parameters, passes numerical acceptance tests but fails the experimental ones. MICROSCOPE excludes the benchmark coupling by a factor $\sim4\times10^{6}$, the cosine-plus-exponential model does not screen in copper, and the candidate chameleon window lies inside the quantum Casimir pressure exclusion region. The electron–positron trace is not zero and changes sign at $T=2m_e/3$, while a $\kappa$-only coupling produces a field but no fifth force. The model class, in its current form, is not a viable fifth-force candidate. A viable successor must introduce screening, non-universal coupling, or a different mechanism, not a different parameter point.
+The scalar-field–plasma benchmark studied here passes numerical acceptance tests but fails existing experimental constraints. MICROSCOPE excludes the benchmark coupling by a factor $\sim4\times10^{6}$, the cosine-plus-exponential model does not screen in copper, and the chameleon window lies inside the quantum Casimir pressure exclusion region. The electron–positron trace is not zero and changes sign at $T=2m_e/3$; in the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$. A $\kappa$-only coupling produces a field but no fifth force. The benchmark point and the chameleon window are not viable fifth-force candidates; excluding the full parameter space would require a dedicated scan. A viable successor must introduce screening, non-universal coupling, or a different mechanism, not a different parameter point.
 
 ## Appendix A. Numerical operators
 
@@ -263,6 +280,7 @@ $M_{\rm Pl}=2.435\times10^{18}$ GeV; $m_e=1$, $m_i=1836$ in code units; $\beta=\
 node experiments/guf-plasma/solver.mjs --suite
 node experiments/guf-plasma/radial.mjs --N 4001 --R 40
 node experiments/guf-plasma/radial.mjs --N 4001 --R 40 --comp ee
+node experiments/guf-plasma/ee-scan.mjs
 node experiments/guf-plasma/convergence.mjs
 node experiments/guf-plasma/chameleon.mjs
 ```

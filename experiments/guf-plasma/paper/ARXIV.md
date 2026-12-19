@@ -2,7 +2,7 @@
 
 ## Title
 
-A numerical audit and experimental exclusion of a scalar-field–plasma fifth force
+A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
 ## Author
 
@@ -12,7 +12,7 @@ Affiliation: Everest Holdings Group Co., Limited
 
 ## Abstract
 
-We revisit a class of models in which a light scalar field $\Phi$ couples to the trace of the plasma stress-energy tensor and to the electromagnetic invariant $F_{\mu\nu}F^{\mu\nu}$, motivated by reports of anomalous plasma-based antigravity. We develop one-dimensional planar and coaxial solvers with both fixed-particle-number and fixed-chemical-potential ensembles, and validate them against analytic Bessel solutions ($2.35\times10^{-6}$), the discrete Gauss law ($\sim6\times10^{-10}$ absolute), grid refinement, and domain-extension tests. We show that the electron–ion and electron–positron cases differ through the mass-weighted trace: charge symmetry does not imply a vanishing scalar source. Separating the matter coupling $\beta$ from the electromagnetic coupling $\kappa$, we find that the $\kappa$-only case produces a scalar field but no fifth force. Mapping the model to a standard chameleon parameterization, the benchmark point $\beta=\kappa=10^{-4}$ is excluded by MICROSCOPE by a factor $\sim4\times10^{6}$ in the unscreened limit; the cosine potential with exponential coupling exhibits no density screening (the copper density term is 28 orders of magnitude below the bare mass); and the candidate chameleon window consistent with a plasma source lies inside the quantum Casimir pressure exclusion region reported in Ref. [4]. We conclude that the model, in its current form, is not a viable fifth-force candidate, and identify the conditions under which a screened model could evade the bounds.
+Light scalars coupled to a plasma have been proposed as sources of anomalous forces. We test this proposal with one-dimensional planar and coaxial solvers that keep the fixed-particle-number and fixed-chemical-potential ensembles separate, and validate them against analytic Bessel, discrete-Gauss, grid, and boundary tests. We then confront two representative parameter choices with existing constraints. At the benchmark coupling $\beta=\kappa=10^{-4}$, MICROSCOPE excludes the unscreened fifth force by a factor $\sim4\times10^{6}$, and the cosine-plus-exponential model shows no density screening: the copper density term is 28 orders of magnitude below the bare mass. For the chameleon branch at $\beta=10$ ($M_c=0.1\,M_{\rm Pl}$), the only window that a plasma source can reach ($\Lambda\sim10^{-6}$ eV) lies inside the quantum Casimir pressure exclusion region. Charge symmetry does not cancel the scalar source: the electron–positron trace is mass-weighted and changes sign at $T=2m_e/3$. In the coaxial geometry the total field changes sign at $T\approx3.47\,m_e$, because the copper wall adds a positive offset. A purely electromagnetic coupling produces a field but no fifth force. These results exclude the benchmark point and the chameleon window, and define the conditions for a screened successor.
 
 ## Categories
 
@@ -22,7 +22,7 @@ We revisit a class of models in which a light scalar field $\Phi$ couples to the
 
 ## Comments
 
-12 pages, 5 figures, 3 tables. Code and data: `https://github.com/everest-an/antigravity-research`.
+13 pages, 5 figures, 5 tables. Code and data: `https://github.com/everest-an/antigravity-research`.
 
 ## License
 
