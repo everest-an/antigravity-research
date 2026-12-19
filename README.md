@@ -76,6 +76,8 @@ node experiments/guf-plasma/solver.mjs
 - 论文初稿：[`paper/draft.md`](experiments/guf-plasma/paper/draft.md)（英文全文 v0.9，含 §6.1 标度 no-go，作者 ANMUNING；5 张 SVG 图在 `paper/figs/`）
 - 下一步路线：[`ROADMAP.md`](experiments/guf-plasma/ROADMAP.md)（三条逃生路径的可行性、修正与近期计算）
 - 引力 vs 电力：[`GRAVITY-EM.md`](experiments/guf-plasma/GRAVITY-EM.md)（基本力比 $10^{39}$–$10^{42}$、β–κ 独立、装置内电场/第五力实测比值）
+- 屏蔽机制对照：[`results-screening-models.md`](experiments/guf-plasma/results-screening-models.md)（chameleon/dilaton/symmetron 三者的非对称屏蔽判据，均无自洽窗口）
+- KK 统一：[`KK-UNIFICATION.md`](experiments/guf-plasma/KK-UNIFICATION.md)（κ/β=−3 固定关系，已被 MICROSCOPE/PPN/原子钟排除）
 - 参数空间图：[`results-paramspace.md`](experiments/guf-plasma/results-paramspace.md)（$M_c$–$\Lambda$ 平面：可行业 97% 落在 Casimir 区）
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
