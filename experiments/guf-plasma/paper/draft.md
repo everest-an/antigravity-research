@@ -1,6 +1,6 @@
 # A numerical audit of a scalar-field–plasma fifth force: benchmark solver and constraints from existing experiments
 
-**Draft v0.9. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan, zero-offset scaling with the wall source, β-screening scan, and digitized Casimir boundary added; fixed-$N$ normalization and interface derivatives corrected so the coaxial solver is second-order; a scaling no-go for unscreened plasma sources is added and the chameleon slab is solved nonlinearly. All numbers are reproducible from the scripts listed in Appendix D.**
+**Draft v0.9. Claims separated into benchmark and chameleon branch; e⁺e⁻ temperature scan, zero-offset scaling with the wall source, β-screening scan, and digitized Casimir boundary added; fixed-$N$ normalization and interface derivatives corrected so the coaxial solver is second-order; a scaling no-go for unscreened plasma sources is added, the chameleon slab is solved nonlinearly, and a $(M_c,\Lambda)$ parameter-space map is computed. All numbers are reproducible from the scripts listed in Appendix D.**
 
 **ANMUNING**  
 *Everest Holdings Group Co., Limited*
@@ -240,7 +240,7 @@ The density term is 28 orders of magnitude below the bare mass. **The cosine-plu
 
 ### 5.3 Chameleon mapping and Casimir
 
-Mapping to the Ratra–Peebles $n=1$ chameleon $V=\Lambda^5/\phi$ with coupling $A=e^{\phi/M_c}$ ($\beta=M_{\rm Pl}/M_c$), the dark-energy-scale point $\Lambda=2.4$ meV is electrode-dominated: $\Delta R/R=5.7\%$ and the electrode residual is $8.4\times10^{-8}$ m/s$^2$, six orders above the plasma signal. The only surviving window is ultralight, $\Lambda\sim10^{-15}$ GeV ($10^{-6}$ eV), where the electrode is screened to $\sim3\times10^{-10}$ and the plasma signal can reach $8.8\times10^{-15}$ m/s$^2$ at 5 cm. However, we digitized the boundary of the **Quantum Casimir pressure** region from the published vector figure (Fig. 1b of Ref. [4]): at $M_c/m_{\rm pl}=0.1$ the top of the region is $\log_{10}(\Lambda/{\rm eV})\approx-3.82$ ($\Lambda\approx1.5\times10^{-4}$ eV). The candidate point $\Lambda=10^{-6}$ eV lies 2.2 orders of magnitude inside the region. The window is therefore excluded at the stated confidence level; the digitized boundary and the script are in the repository.
+Mapping to the Ratra–Peebles $n=1$ chameleon $V=\Lambda^5/\phi$ with coupling $A=e^{\phi/M_c}$ ($\beta=M_{\rm Pl}/M_c$), the dark-energy-scale point $\Lambda=2.4$ meV is electrode-dominated: $\Delta R/R=5.7\%$ and the electrode residual is $8.4\times10^{-8}$ m/s$^2$, six orders above the plasma signal. The only surviving window is ultralight, $\Lambda\sim10^{-15}$ GeV ($10^{-6}$ eV), where the electrode is screened to $\sim3\times10^{-10}$ and the plasma signal can reach $8.8\times10^{-15}$ m/s$^2$ at 5 cm. However, we digitized the boundary of the **Quantum Casimir pressure** region from the published vector figure (Fig. 1b of Ref. [4]): at $M_c/m_{\rm pl}=0.1$ the top of the region is $\log_{10}(\Lambda/{\rm eV})\approx-3.82$ ($\Lambda\approx1.5\times10^{-4}$ eV). The candidate point $\Lambda=10^{-6}$ eV lies 2.2 orders of magnitude inside the region. The window is therefore excluded at the stated confidence level; the digitized boundary and the script are in the repository. A full map of this exclusion over the $(M_c,\Lambda)$ plane is given in §6.4 (Figure 6).
 
 ### 5.4 Atomic clocks and the $\kappa$ channel
 
@@ -299,7 +299,15 @@ The negative-energy channel lies outside this paper. A companion audit finds tha
 
 **Figure 5.** Negative-energy ledger: the optimistic Casimir limit ($4.3\times10^{8}$ J for a 1 m³ nanolaminate) versus the requirements of antigravity, warp, and wormhole configurations. The vertical axis is logarithmic; the gap is 17–35 orders of magnitude.
 
-### 6.4 Limitations
+### 6.4 Parameter-space map
+
+To go beyond the two representative points, we solved the $n=1$ Ratra–Peebles chameleon on a $321\times221$ grid over $\log_{10}(M_c/m_{\rm Pl})\in[-20,2]$ and $\log_{10}(\Lambda/{\rm eV})\in[-10,7]$, computing at each point the electrode thin-shell residual $a_{\rm el}$ and the plasma signal $a_{\rm pl}$, both with the Yukawa range factor. Figure 6 shows the two threshold contours $a_{\rm el}=10^{-15}$ m/s$^2$ (electrode hidden, blue) and $a_{\rm pl}=10^{-15}$ m/s$^2$ (plasma visible, orange), and the band where both hold (green dashed). Of the viable band, 97% lies inside the digitized quantum Casimir pressure exclusion region (pink); the remaining 3% is at the grid edges, outside the digitized range. At the candidate point ($M_c=0.1\,m_{\rm Pl}$, $\Lambda=10^{-6}$ eV) the two conditions are met ($a_{\rm el}=3.0\times10^{-16}$ m/s$^2$, $a_{\rm pl}=1.6\times10^{-14}$ m/s$^2$), but the point is Casimir-excluded. No region of the plane satisfies all three conditions simultaneously for this potential. The map is the template for testing a successor potential: the contours recompute from $V$ alone.
+
+![](figs/fig6_parameter_space.svg)
+
+**Figure 6.** Parameter-space map for the $n=1$ chameleon. Blue: electrode hidden ($a_{\rm el}=10^{-15}$). Orange: plasma visible ($a_{\rm pl}=10^{-15}$). Green dashed: the band where both hold. Pink: the quantum Casimir pressure exclusion region digitized from Ref. [4]; 97% of the viable band lies inside it.
+
+### 6.5 Limitations
 
 The limitations affect the accuracy of specific claims, not the exclusions. The one-dimensional, isothermal, collisionless treatment omits sheath dynamics and can shift interface-adjacent fields. It cannot remove the MICROSCOPE exclusion, which depends on $\beta$ rather than on the profile. The copper interior is not solved, so the wall potential is a constant. The discretization is second order for fixed-radius field values and interface gradients (§3.3), so the remaining error is dominated by the physical approximations, not by the grid. The chameleon comparison uses the standard thin-shell approximation for the spherical electrode; the slab profile itself is solved nonlinearly (§4.4). The Casimir exclusion, however, is a parameter-space bound independent of the profile. The benchmark parameters are demonstration values, so a best-fit model would require its own parameter scan. Finally, the MICROSCOPE bound assumes an unscreened light scalar; screening would weaken it, which is why the density-screening check in §5.2 is essential. The scope is also limited: we study two representative parameter choices rather than a full scan over $\beta$, $\kappa$, $m_0$, $T_e/T_i$, and $n_e$. A full scan could identify other corners of the parameter space.
 
@@ -333,6 +341,7 @@ python experiments/guf-plasma/casimir_digitize.py Chameleonn=1.pdf
 node experiments/guf-plasma/convergence.mjs
 node experiments/guf-plasma/chameleon.mjs
 node experiments/guf-plasma/zero-offset.mjs
+node experiments/guf-plasma/parameter-space.mjs
 ```
 
 ## Acknowledgements

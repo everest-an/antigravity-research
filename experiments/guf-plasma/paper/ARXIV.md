@@ -22,7 +22,7 @@ Light scalars coupled to a plasma have been proposed as sources of anomalous for
 
 ## Comments
 
-16 pages, 5 figures, 8 tables. Code and data: `https://github.com/everest-an/antigravity-research`.
+17 pages, 6 figures, 8 tables. Code and data: `https://github.com/everest-an/antigravity-research`.
 
 ## License
 
@@ -33,7 +33,7 @@ CC BY 4.0 (recommended for maximum reuse; the repository is MIT-licensed for cod
 - [x] Title and abstract
 - [x] Author: ANMUNING, Everest Holdings Group Co., Limited
 - [x] Categories: gr-qc (primary), physics.plasm-ph (cross-list)
-- [x] Figures: `paper/figs/*.png` (5 files)
+- [x] Figures: `paper/figs/*.png` (6 files)
 - [x] LaTeX source: `paper/draft.tex`
 - [ ] Compile with XeLaTeX or LuaLaTeX (Unicode math); `pdflatex` may need the `unicode-math` path
 - [ ] Include `figs/` in the arXiv source bundle
@@ -55,4 +55,5 @@ A pre-built bundle is available at `paper/arxiv-submission.zip` (contains `draft
 - `figs/fig3_beta_kappa.png`
 - `figs/fig4_constraints.png`
 - `figs/fig5_negative_energy.png`
+- `figs/fig6_parameter_space.png`
 - optional: `draft.bbl` (not needed; references are manual)

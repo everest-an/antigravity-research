@@ -251,9 +251,10 @@ branch; e⁺e⁻ temperature scan, zero-offset scaling with the wall source,
 β-screening scan, and digitized Casimir boundary added; fixed-<span
 class="math inline">\(N\)</span> normalization and interface derivatives
 corrected so the coaxial solver is second-order; a scaling no-go for
-unscreened plasma sources is added and the chameleon slab is solved
-nonlinearly. All numbers are reproducible from the scripts listed in
-Appendix D.</strong></p>
+unscreened plasma sources is added, the chameleon slab is solved
+nonlinearly, and a <span class="math inline">\((M_c,\Lambda)\)</span>
+parameter-space map is computed. All numbers are reproducible from the
+scripts listed in Appendix D.</strong></p>
 <p><strong>ANMUNING</strong><br />
 <em>Everest Holdings Group Co., Limited</em></p>
 <h2 id="abstract">Abstract</h2>
@@ -1050,7 +1051,9 @@ eV). The candidate point <span
 class="math inline">\(\Lambda=10^{-6}\)</span> eV lies 2.2 orders of
 magnitude inside the region. The window is therefore excluded at the
 stated confidence level; the digitized boundary and the script are in
-the repository.</p>
+the repository. A full map of this exclusion over the <span
+class="math inline">\((M_c,\Lambda)\)</span> plane is given in §6.4
+(Figure 6).</p>
 <h3 id="atomic-clocks-and-the-kappa-channel">5.4 Atomic clocks and the
 <span class="math inline">\(\kappa\)</span> channel</h3>
 <p>The electromagnetic coupling shifts the fine-structure constant:</p>
@@ -1262,7 +1265,46 @@ Casimir limit (<span class="math inline">\(4.3\times10^{8}\)</span> J
 for a 1 m³ nanolaminate) versus the requirements of antigravity, warp,
 and wormhole configurations. The vertical axis is logarithmic; the gap
 is 17–35 orders of magnitude.</p>
-<h3 id="limitations">6.4 Limitations</h3>
+<h3 id="parameter-space-map">6.4 Parameter-space map</h3>
+<p>To go beyond the two representative points, we solved the <span
+class="math inline">\(n=1\)</span> Ratra–Peebles chameleon on a <span
+class="math inline">\(321\times221\)</span> grid over <span
+class="math inline">\(\log_{10}(M_c/m_{\mathrm{Pl}})\in[-20,2]\)</span>
+and <span
+class="math inline">\(\log_{10}(\Lambda/{\mathrm{eV}})\in[-10,7]\)</span>,
+computing at each point the electrode thin-shell residual <span
+class="math inline">\(a_{\mathrm{el}}\)</span> and the plasma signal
+<span class="math inline">\(a_{\mathrm{pl}}\)</span>, both with the
+Yukawa range factor. Figure 6 shows the two threshold contours <span
+class="math inline">\(a_{\mathrm{el}}=10^{-15}\)</span> m/s<span
+class="math inline">\(^2\)</span> (electrode hidden, blue) and <span
+class="math inline">\(a_{\mathrm{pl}}=10^{-15}\)</span> m/s<span
+class="math inline">\(^2\)</span> (plasma visible, orange), and the band
+where both hold (green dashed). Of the viable band, 97% lies inside the
+digitized quantum Casimir pressure exclusion region (pink); the
+remaining 3% is at the grid edges, outside the digitized range. At the
+candidate point (<span
+class="math inline">\(M_c=0.1\,m_{\mathrm{Pl}}\)</span>, <span
+class="math inline">\(\Lambda=10^{-6}\)</span> eV) the two conditions
+are met (<span
+class="math inline">\(a_{\mathrm{el}}=3.0\times10^{-16}\)</span>
+m/s<span class="math inline">\(^2\)</span>, <span
+class="math inline">\(a_{\mathrm{pl}}=1.6\times10^{-14}\)</span>
+m/s<span class="math inline">\(^2\)</span>), but the point is
+Casimir-excluded. No region of the plane satisfies all three conditions
+simultaneously for this potential. The map is the template for testing a
+successor potential: the contours recompute from <span
+class="math inline">\(V\)</span> alone.</p>
+<p><img src="figs/fig6_parameter_space.png" /></p>
+<p><strong>Figure 6.</strong> Parameter-space map for the <span
+class="math inline">\(n=1\)</span> chameleon. Blue: electrode hidden
+(<span class="math inline">\(a_{\mathrm{el}}=10^{-15}\)</span>). Orange:
+plasma visible (<span
+class="math inline">\(a_{\mathrm{pl}}=10^{-15}\)</span>). Green dashed:
+the band where both hold. Pink: the quantum Casimir pressure exclusion
+region digitized from Ref. [4]; 97% of the viable band lies inside
+it.</p>
+<h3 id="limitations">6.5 Limitations</h3>
 <p>The limitations affect the accuracy of specific claims, not the
 exclusions. The one-dimensional, isothermal, collisionless treatment
 omits sheath dynamics and can shift interface-adjacent fields. It cannot
@@ -1359,7 +1401,8 @@ class="math inline">\(\mu\)</span>).</p>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> experiments/guf-plasma/casimir_digitize.py Chameleonn=1.pdf</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/convergence.mjs</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/chameleon.mjs</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/zero-offset.mjs</span></code></pre></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/zero-offset.mjs</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> experiments/guf-plasma/parameter-space.mjs</span></code></pre></div>
 <h2 id="acknowledgements">Acknowledgements</h2>
 <p>The author thanks the open-source scientific community for the tools
 used in this work (Node.js, Pandoc, and PyMuPDF), and acknowledges the

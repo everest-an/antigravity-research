@@ -8,7 +8,7 @@ Two independent English research drafts by **ANMUNING** (*Everest Holdings Group
 - **Exports:** `draft.docx`, `draft.tex`, `draft.html`, `draft.pdf`
 - **arXiv metadata:** [`ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md) · **bundle:** `arxiv-submission.zip`
 - **Categories:** `gr-qc` (primary), `physics.plasm-ph` (cross-list)
-- **Status:** v0.9, claims separated; e⁺e⁻ T scan and wall-offset scaling, β-screening scan, digitized Casimir boundary; fixed-N quadrature and interface derivatives corrected (second-order convergence); scaling no-go for unscreened plasma sources (§6.1); chameleon slab solved nonlinearly; PDF compiled with Typst (16 pages); arXiv endorsement pending.
+- **Status:** v0.9, claims separated; e⁺e⁻ T scan and wall-offset scaling, β-screening scan, digitized Casimir boundary; fixed-N quadrature and interface derivatives corrected (second-order convergence); scaling no-go for unscreened plasma sources (§6.1); chameleon slab solved nonlinearly; PDF compiled with Typst (17 pages); arXiv endorsement pending.
 
 **One-line:** A 1D/coaxial scalar–plasma solver passes Bessel, discrete-Gauss, second-order grid, and boundary tests ($2.35\times10^{-6}$, $\sim5\times10^{-10}$), but the benchmark point is excluded by MICROSCOPE ($\sim4\times10^{6}$), a scaling relation $a_5/a_N=2\beta^2(1+mr)e^{-mr}$ shows the plasma is 11 orders weaker per unit volume than the copper walls and its own electrodes bound it, the cosine-plus-exponential model has no density screening (28 orders), and the remaining chameleon window lies inside the quantum Casimir pressure exclusion region.
 
@@ -32,7 +32,7 @@ Two independent English research drafts by **ANMUNING** (*Everest Holdings Group
 | LaTeX source | ✅ | ✅ |
 | arXiv metadata | ✅ | ✅ |
 | Source bundle | ✅ | ✅ |
-| Final PDF compile | ✅ (Typst, 16 pp.) | ✅ (Typst, 8 pp.) |
+| Final PDF compile | ✅ (Typst, 17 pp.) | ✅ (Typst, 8 pp.) |
 | arXiv upload | ⬜ | ⬜ |
 
 ## Reproducibility

@@ -129,9 +129,10 @@ experiments}\label{a-numerical-audit-of-a-scalar-fieldplasma-fifth-force-benchma
 branch; e⁺e⁻ temperature scan, zero-offset scaling with the wall source,
 β-screening scan, and digitized Casimir boundary added; fixed-\(N\)
 normalization and interface derivatives corrected so the coaxial solver
-is second-order; a scaling no-go for unscreened plasma sources is added
-and the chameleon slab is solved nonlinearly. All numbers are
-reproducible from the scripts listed in Appendix D.}
+is second-order; a scaling no-go for unscreened plasma sources is added,
+the chameleon slab is solved nonlinearly, and a \((M_c,\Lambda)\)
+parameter-space map is computed. All numbers are reproducible from the
+scripts listed in Appendix D.}
 
 \textbf{ANMUNING}\\
 \emph{Everest Holdings Group Co., Limited}
@@ -713,7 +714,9 @@ published vector figure (Fig. 1b of Ref. {[}4{]}): at
 (\(\Lambda\approx1.5\times10^{-4}\) eV). The candidate point
 \(\Lambda=10^{-6}\) eV lies 2.2 orders of magnitude inside the region.
 The window is therefore excluded at the stated confidence level; the
-digitized boundary and the script are in the repository.
+digitized boundary and the script are in the repository. A full map of
+this exclusion over the \((M_c,\Lambda)\) plane is given in §6.4 (Figure
+6).
 
 \subsubsection{\texorpdfstring{5.4 Atomic clocks and the \(\kappa\)
 channel}{5.4 Atomic clocks and the \textbackslash kappa channel}}\label{atomic-clocks-and-the-kappa-channel}
@@ -886,7 +889,36 @@ the same model class.
 of antigravity, warp, and wormhole configurations. The vertical axis is
 logarithmic; the gap is 17--35 orders of magnitude.
 
-\subsubsection{6.4 Limitations}\label{limitations}
+\subsubsection{6.4 Parameter-space map}\label{parameter-space-map}
+
+To go beyond the two representative points, we solved the \(n=1\)
+Ratra--Peebles chameleon on a \(321\times221\) grid over
+\(\log_{10}(M_c/m_{\mathrm{Pl}})\in[-20,2]\) and
+\(\log_{10}(\Lambda/{\mathrm{eV}})\in[-10,7]\), computing at each point
+the electrode thin-shell residual \(a_{\mathrm{el}}\) and the plasma
+signal \(a_{\mathrm{pl}}\), both with the Yukawa range factor. Figure 6
+shows the two threshold contours \(a_{\mathrm{el}}=10^{-15}\) m/s\(^2\)
+(electrode hidden, blue) and \(a_{\mathrm{pl}}=10^{-15}\) m/s\(^2\)
+(plasma visible, orange), and the band where both hold (green dashed).
+Of the viable band, 97\% lies inside the digitized quantum Casimir
+pressure exclusion region (pink); the remaining 3\% is at the grid
+edges, outside the digitized range. At the candidate point
+(\(M_c=0.1\,m_{\mathrm{Pl}}\), \(\Lambda=10^{-6}\) eV) the two
+conditions are met (\(a_{\mathrm{el}}=3.0\times10^{-16}\) m/s\(^2\),
+\(a_{\mathrm{pl}}=1.6\times10^{-14}\) m/s\(^2\)), but the point is
+Casimir-excluded. No region of the plane satisfies all three conditions
+simultaneously for this potential. The map is the template for testing a
+successor potential: the contours recompute from \(V\) alone.
+
+\pandocbounded{\includegraphics[keepaspectratio]{figs/fig6_parameter_space.png}}
+
+\textbf{Figure 6.} Parameter-space map for the \(n=1\) chameleon. Blue:
+electrode hidden (\(a_{\mathrm{el}}=10^{-15}\)). Orange: plasma visible
+(\(a_{\mathrm{pl}}=10^{-15}\)). Green dashed: the band where both hold.
+Pink: the quantum Casimir pressure exclusion region digitized from Ref.
+{[}4{]}; 97\% of the viable band lies inside it.
+
+\subsubsection{6.5 Limitations}\label{limitations}
 
 The limitations affect the accuracy of specific claims, not the
 exclusions. The one-dimensional, isothermal, collisionless treatment
@@ -971,6 +1003,7 @@ Reproducibility}\label{appendix-d.-reproducibility}
 \ExtensionTok{node}\NormalTok{ experiments/guf{-}plasma/convergence.mjs}
 \ExtensionTok{node}\NormalTok{ experiments/guf{-}plasma/chameleon.mjs}
 \ExtensionTok{node}\NormalTok{ experiments/guf{-}plasma/zero{-}offset.mjs}
+\ExtensionTok{node}\NormalTok{ experiments/guf{-}plasma/parameter{-}space.mjs}
 \end{Highlighting}
 \end{Shaded}
 
