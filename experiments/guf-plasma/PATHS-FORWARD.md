@@ -22,6 +22,7 @@
 | dilaton | 非对称带存在，但真空范围 $10^3$–$10^7$ m 且需 $\beta>2.5$，被扭转天平/Eöt–Wash 排除约 14 阶 | `results-screening-models.md` |
 | symmetron | 无自洽点：信号需 $M_s<21$ GeV，等离子体不屏蔽需 $M_s>32.5$ GeV | `results-screening-models.md` |
 | 选择性标准模型耦合（只耦合电子/离子） | 数值对照：相对基准最多 2.2 倍（冷电子），与 $10^{11}$ 密度差无关 | **`results-selective.md`** |
+| $\kappa$ 通道（$\beta$ 取 MICROSCOPE 上限、$\kappa$ 自由） | 同一标量场同时移动 $\alpha_{\rm em}$；原子钟限制 $\Delta\alpha/\alpha$：$a_\kappa\le \beta E\sqrt{\Delta\alpha/\alpha}/(3M_{\rm Pl})$。$E=2\times10^6$ V/m、$\Delta\alpha<10^{-12}$ 时 $a\le4\times10^{-18}$ m/s²（10 eV 热辐射源 $3.6\times10^{-16}$） | **`results-kappa-channel.md`** |
 | KK 统一（$\kappa/\beta=-3$） | MICROSCOPE 高 14 阶、PPN 高 4 阶、原子钟高 6 阶 | `KK-UNIFICATION.md` |
 | 宏观负能量 / 曲速 / 虫洞 | 量子不等式；Casimir 上限与需求差 17–35 个数量级 | `../advanced-propulsion/` |
 
@@ -66,6 +67,14 @@
 | 0.5β 电子 + 0.5β 离子 | 1.00 |
 
 **换耦合对象最多 2.2 倍**。原因：铜壁含有全部标准模型物种，每电子对应的壁质量 $Am_N/Z=4020\,m_e$ 与等离子体每电子质量同量级；真正的压制来自密度比 $\rho_{\rm Cu}/\rho_{\rm pl}\approx8.5\times10^{10}$。路径 B 在标准模型内不成立。
+
+### 2.1b $\kappa$ 通道（已关闭）
+
+一个看似能绕过“墙源”的角落：把物质耦合 $\beta$ 压到 MICROSCOPE 上限（$\beta\le5\times10^{-8}$），让电磁耦合 $\kappa$ 任意大；等离子体里的电场通过 $\tfrac14B_{F,\phi}F^2=-\tfrac{\kappa}{2M_{\rm Pl}}E^2$ 源出标量场，墙内 $E=0$ 不源出。对半径 $L$、内部电场 $E$ 的等离子体：
+
+$$a_\Phi=\frac{\beta\kappa E^2L}{6M_{\rm Pl}^2},\qquad \frac{\Delta\alpha}{\alpha}\simeq\frac{\kappa^2E^2L^2}{4M_{\rm Pl}^2}\quad\Rightarrow\quad \frac{\Delta\alpha}{\alpha}=\frac{9M_{\rm Pl}^2a^2}{\beta^2E^2},\quad a\le\frac{\beta E}{3M_{\rm Pl}}\sqrt{\frac{\Delta\alpha}{\alpha}}.$$
+
+同一个标量场必然同时移动 $\alpha_{\rm em}$。取 $E=2\times10^6$ V/m、$\beta=5\times10^{-8}$：若要求 $a=10^{-15}$ m/s²，需要 $\kappa=6\times10^{17}$，伴随 $\Delta\alpha/\alpha=6\times10^{-8}$——比原子钟比较（$\sim10^{-18}$，保守 $10^{-12}$）高 4–10 个量级。反过来，在 $\Delta\alpha/\alpha<10^{-12}$ 下 $a_\kappa\le4\times10^{-18}$ m/s²；用 $10^{-18}$ 则 $\le4\times10^{-21}$ m/s²。即使把源换成 10 eV 等离子体的热辐射（$E_{\rm eff}=\sqrt{2u}$），上限也只有 $4\times10^{-16}$ m/s²。**这条角落也关闭**（`results-kappa-channel.md`；假设标量足够轻，力程 $\gtrsim0.3$ m）。
 
 ### 2.2 暗部门：作用量层面的定义
 
