@@ -1,0 +1,19 @@
+{
+  "panel_size_m": 0.004,
+  "charge_offset_fac": 0.35,
+  "phi_model": "exp1g",
+  "n_panels": 2014,
+  "collocation_residual": 3.550487170933536e-08,
+  "x_mid_m": 0.07963467123755193,
+  "B_center_per_NI_T": 8.093448601285246e-05,
+  "B_center_over_mu0NI_over_g": 0.9660842636660499,
+  "gap_field_T_at_NI_1600": 0.12949517762056395,
+  "gap_field_T_at_NI_4000": 0.3237379440514098,
+  "flux_per_NI_Wb": -1.5720000822942081e-07,
+  "B_core_mean_per_NI_T": -0.00017466667581046756,
+  "B_core_over_B_gap_center": -2.158124236221508,
+  "NI_saturation_Bcore_1p25T": 7156.488174976128,
+  "I_saturation_A": 17.89122043744032,
+  "NI_for_Bcenter_0p2T": 2471.134492263778,
+  "I_for_Bcenter_0p2T": 6.177836230659445
+}
