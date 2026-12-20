@@ -22,6 +22,8 @@ $\phi(\rho)=(M_{\rm Pl}/\lambda)\ln(\lambda V_0/\beta\rho)$，$m^2(\rho)=\lambda
 
 但在整个带内真空范围 $\lambda_{\rm vac}=M_{\rm Pl}/\sqrt{\lambda\beta\rho_{\rm vac}}$ 只有 1.78e+7$–2.13e+3$ m（远大于任何实验室尺度），且信号需要 $\beta>2.5$。长程 + $\beta>1$ 的第五力被扭转天平/Eöt–Wash 按 $2\beta^2\approx12.8$ 对 $10^{-4}$ 的约束排除约 14 个数量级。
 
+> **更正（symmetron 一般 λ）**：上面第 3 节固定了 $\lambda=1$。放开 $\lambda$ 后，$M_s\approx46$–$100$ GeV、$\lambda\lesssim0.03$、$\mu\lesssim4.65\times10^{-16}$ GeV 存在一个满足 $a_{\rm el}<10^{-15}<a_{\rm pl}$ 的窄窗口；但它和 chameleon 一样被量子 Casimir 压力排除（壁内 $\phi=0$，近 Dirichlet 边界，附加 $\tfrac12$ 电磁 Casimir 压力）。详见 `results-symmetron-general.md`。
+
 ## 3. symmetron（$V=-\tfrac12\mu^2\phi^2+\tfrac14\lambda\phi^4$，$A=1+\phi^2/2M_s^2$）
 
 屏蔽因子 $s=M_s/(R\sqrt{\rho})$（$\delta=M_s/\sqrt{\rho}$ 是介质内康普顿波长）：

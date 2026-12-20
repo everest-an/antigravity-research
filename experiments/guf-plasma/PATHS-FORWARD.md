@@ -20,7 +20,7 @@
 | 余弦势 + 指数耦合的密度屏蔽 | 铜中密度项比裸质量小 28 个数量级；要屏蔽需 $\beta\approx7.7\times10^9$ | §5.2 |
 | chameleon $n=1$（$\beta=10$，$M_c=0.1M_{\rm Pl}$） | 唯一超轻窗口 $\Lambda\sim10^{-6}$ eV 落在量子 Casimir 压力排除区 | `CONSTRAINTS.md`、`results-casimir.md` |
 | dilaton | 非对称带存在，但真空范围 $10^3$–$10^7$ m 且需 $\beta>2.5$，被扭转天平/Eöt–Wash 排除约 14 阶 | `results-screening-models.md` |
-| symmetron | 无自洽点：信号需 $M_s<21$ GeV，等离子体不屏蔽需 $M_s>32.5$ GeV | `results-screening-models.md` |
+| symmetron | 固定 $\lambda=1$ 时无自洽点；放开 $\lambda$ 后有窄窗口（$M_s\gtrsim46$ GeV，$\lambda\lesssim0.03$，$\mu\lesssim4.65\times10^{-16}$ GeV：$a_{\rm pl}\approx1.1\times10^{-15}$，$a_{\rm el}\approx2.5\times10^{-18}$），但被量子 Casimir 压力排除（壁内 $\phi=0$ 的 Dirichlet 标量加 $\tfrac12$ 电磁 Casimir 压力） | `results-screening-models.md`, **`results-symmetron-general.md`** |
 | 动力学屏蔽（Vainshtein / K-mouflage / Phaedrus；luminal Horndeski 分类） | 非对称屏蔽要求 $nq>1$（$F_5/F_N\propto(r/r_\star)^n$，$r_\star\propto M^q$）；已知机制 $nq\le1$（Vainshtein 0.5、K-mouflage 2/3、Phaedrus $\le1$）→ $a_{\rm pl}\le a_{\rm el}$，等离子体永远比电极弱 | **`results-screening-asymmetry.md`** |
 | 选择性标准模型耦合（只耦合电子/离子） | 数值对照：相对基准最多 2.2 倍（冷电子），与 $10^{11}$ 密度差无关 | **`results-selective.md`** |
 | $\kappa$ 通道（$\beta$ 取 MICROSCOPE 上限、$\kappa$ 自由） | 同一标量场同时移动 $\alpha_{\rm em}$；原子钟限制 $\Delta\alpha/\alpha$：$a_\kappa\le \beta E\sqrt{\Delta\alpha/\alpha}/(3M_{\rm Pl})$。$E=2\times10^6$ V/m、$\Delta\alpha<10^{-12}$ 时 $a\le4\times10^{-18}$ m/s²（10 eV 热辐射源 $3.6\times10^{-16}$） | **`results-kappa-channel.md`** |
@@ -58,7 +58,7 @@
 
 $$\frac{a_{\rm pl}}{a_{\rm el}}=\left(\frac{M_{\rm pl}}{M_{\rm el}}\right)^{1-nq}.$$
 
-要 $a_{\rm el}\le10^{-15}\le a_{\rm pl}$ 需要 $a_{\rm pl}>a_{\rm el}$，即 **$nq>1$**。所有已知机制：立方 Vainshtein（$n=3/2$，$q=1/3$）→ $nq=0.5$，比值 $1.0\times10^{-4}$；K-mouflage（$n=4/3$，$q=1/2$）→ $2/3$，比值 $2.2\times10^{-3}$（$m\to\infty$ 才趋近 1）；四/五阶 Galileon → $0.67/0.75$；Phaedrus（$q=1$，$n\le1$）→ $nq\le1$，最大效率时 $a_{\rm pl}=a_{\rm el}$ 边界。**没有一个过线。** 只有势屏蔽（指数薄壳）能做非对称（比值 53），但被量子 Casimir 压力排除。
+要 $a_{\rm el}\le10^{-15}\le a_{\rm pl}$ 需要 $a_{\rm pl}>a_{\rm el}$，即 **$nq>1$**。所有已知机制：立方 Vainshtein（$n=3/2$，$q=1/3$）→ $nq=0.5$，比值 $1.0\times10^{-4}$；K-mouflage（$n=4/3$，$q=1/2$）→ $2/3$，比值 $2.2\times10^{-3}$（$m\to\infty$ 才趋近 1）；四/五阶 Galileon → $0.67/0.75$；Phaedrus（$q=1$，$n\le1$）→ $nq\le1$，最大效率时 $a_{\rm pl}=a_{\rm el}$ 边界。**没有一个过线。** 只有势屏蔽能做非对称：chameleon 薄壳（比值 53）与放开 $\lambda$ 的 symmetron（$a_{\rm pl}/a_{\rm el}\approx 4\times10^{2}$）都能过，但两者都因真空中的轻标量被致密壁钉住（Dirichlet）而贡献量子 Casimir 压力，被排除。完全等价于“能过非对称的都过不了 Casimir，过了 Casimir 的都过不了非对称”。
 
 构造要求：新机制必须 $nq>1$（例如 $q=1/3$ 时 $n>3$），同时真空传递模不能被壁钉住（避开 Casimir）又不能重到力程 $<\mu$m。目前没有显式模型。
 
