@@ -21,6 +21,7 @@
 | chameleon $n=1$（$\beta=10$，$M_c=0.1M_{\rm Pl}$） | 唯一超轻窗口 $\Lambda\sim10^{-6}$ eV 落在量子 Casimir 压力排除区 | `CONSTRAINTS.md`、`results-casimir.md` |
 | dilaton | 非对称带存在，但真空范围 $10^3$–$10^7$ m 且需 $\beta>2.5$，被扭转天平/Eöt–Wash 排除约 14 阶 | `results-screening-models.md` |
 | symmetron | 无自洽点：信号需 $M_s<21$ GeV，等离子体不屏蔽需 $M_s>32.5$ GeV | `results-screening-models.md` |
+| 动力学屏蔽（Vainshtein / K-mouflage / Phaedrus；luminal Horndeski 分类） | 非对称屏蔽要求 $nq>1$（$F_5/F_N\propto(r/r_\star)^n$，$r_\star\propto M^q$）；已知机制 $nq\le1$（Vainshtein 0.5、K-mouflage 2/3、Phaedrus $\le1$）→ $a_{\rm pl}\le a_{\rm el}$，等离子体永远比电极弱 | **`results-screening-asymmetry.md`** |
 | 选择性标准模型耦合（只耦合电子/离子） | 数值对照：相对基准最多 2.2 倍（冷电子），与 $10^{11}$ 密度差无关 | **`results-selective.md`** |
 | $\kappa$ 通道（$\beta$ 取 MICROSCOPE 上限、$\kappa$ 自由） | 同一标量场同时移动 $\alpha_{\rm em}$；原子钟限制 $\Delta\alpha/\alpha$：$a_\kappa\le \beta E\sqrt{\Delta\alpha/\alpha}/(3M_{\rm Pl})$。$E=2\times10^6$ V/m、$\Delta\alpha<10^{-12}$ 时 $a\le4\times10^{-18}$ m/s²（10 eV 热辐射源 $3.6\times10^{-16}$） | **`results-kappa-channel.md`** |
 | KK 统一（$\kappa/\beta=-3$） | MICROSCOPE 高 14 阶、PPN 高 4 阶、原子钟高 6 阶 | `KK-UNIFICATION.md` |
@@ -50,6 +51,16 @@
 也就是：**场在等离子体密度下必须离背景值远，在固体密度下必须贴紧密度极小值**，而且真空（$\rho_{\rm vac}=4.3\times10^{-36}$ GeV⁴）里的势能密度差不能被微米级 Casimir 实验看到。chameleon 的前两条做到了，第三条被 Casimir 杀掉。
 
 新势函数必须改变的是**真空与固体两个极小值之间的真空能差**，或者让场在微米间隙内根本不受边界影响。这不是调参数能解决的：需要一个明确的 $V(\phi)$ 候选，并逐点对照 Fischer et al. 2024 的三张排除图（chameleon、symmetron、dilaton）。目前**没有已知候选**通过。这一条是模型构造问题，不是数值问题。
+
+### 1.4 动力学屏蔽的指数界限（2026 新分类的直接推论）
+
+把 2026 年 luminal Horndeski 屏蔽分类（Sirera 等，PRD 114, 064028 (2026)）用到非对称屏蔽上：屏蔽半径内 $F_5/F_N\sim(r/r_\star)^n$，$r_\star\propto M^q$。对同一距离的电极（10 kg）与等离子体（$1.06\times10^{-7}$ kg）：
+
+$$\frac{a_{\rm pl}}{a_{\rm el}}=\left(\frac{M_{\rm pl}}{M_{\rm el}}\right)^{1-nq}.$$
+
+要 $a_{\rm el}\le10^{-15}\le a_{\rm pl}$ 需要 $a_{\rm pl}>a_{\rm el}$，即 **$nq>1$**。所有已知机制：立方 Vainshtein（$n=3/2$，$q=1/3$）→ $nq=0.5$，比值 $1.0\times10^{-4}$；K-mouflage（$n=4/3$，$q=1/2$）→ $2/3$，比值 $2.2\times10^{-3}$（$m\to\infty$ 才趋近 1）；四/五阶 Galileon → $0.67/0.75$；Phaedrus（$q=1$，$n\le1$）→ $nq\le1$，最大效率时 $a_{\rm pl}=a_{\rm el}$ 边界。**没有一个过线。** 只有势屏蔽（指数薄壳）能做非对称（比值 53），但被量子 Casimir 压力排除。
+
+构造要求：新机制必须 $nq>1$（例如 $q=1/3$ 时 $n>3$），同时真空传递模不能被壁钉住（避开 Casimir）又不能重到力程 $<\mu$m。目前没有显式模型。
 
 ---
 
