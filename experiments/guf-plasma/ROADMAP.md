@@ -2,6 +2,8 @@
 
 配套论文 v0.9（`paper/draft.md`）与 `CONSTRAINTS.md`、`results-chameleon.md`、`results-zero-offset.md`。本文把“被排除”的边界划清，并把用户提出的三条路径（屏蔽、非普适耦合、换源）逐条换成可计算、可证伪的判据。
 
+> 更新：后续新增的选择性耦合数值对照（`results-selective.md`）与三条路径的收口评估见 **`PATHS-FORWARD.md`**。
+
 ## 0. 被排除的是哪些模型，不是哪些东西
 
 | 通道 | 被什么排除 | 依据 |
