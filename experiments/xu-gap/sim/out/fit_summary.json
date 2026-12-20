@@ -1,0 +1,69 @@
+{
+  "sigma_a_per_run": 5.921041131864078e-06,
+  "sigma_S_rel_PMMA": 0.000675794973750301,
+  "sigma_a0_PMMA": 2.8314847756951827e-06,
+  "null": {
+    "p_mean": 0.47578468437642235,
+    "fp_chi2": 0.01,
+    "fp_Z0": 0.0,
+    "signs_all_ok": 1.0
+  },
+  "anom": {
+    "anom_const_1e-4": {
+      "Z0_mean": 105.94241525897215,
+      "chi2_mean": 9.051001529391693,
+      "detect_chi2": 0.005
+    },
+    "anom_const_3e-4": {
+      "Z0_mean": 317.7748511695583,
+      "chi2_mean": 8.94248097263291,
+      "detect_chi2": 0.01
+    },
+    "anom_quad_1e-4": {
+      "Z0_mean": -0.031610528292267986,
+      "chi2_mean": 10923.562591282462,
+      "detect_chi2": 1.0
+    },
+    "anom_quad_3e-4": {
+      "Z0_mean": -0.024971118108045927,
+      "chi2_mean": 98199.93386643851,
+      "detect_chi2": 1.0
+    },
+    "anom_quad_1e-3": {
+      "Z0_mean": -0.04269490224662407,
+      "chi2_mean": 1091343.4356740522,
+      "detect_chi2": 1.0
+    }
+  },
+  "conv": {
+    "noctrl_chi2": 1091238.745850021,
+    "ctrl_chi2": 9.05073643386256
+  },
+  "systematics_5pct": {
+    "null_chi2_sys_mean": 0.0010373218198216356,
+    "anom_const_1e-4": {
+      "chi2_sys_mean": 0.0009280660957637597,
+      "p_sys_below_0p01": 0.0
+    },
+    "anom_const_3e-4": {
+      "chi2_sys_mean": 0.001036267994853337,
+      "p_sys_below_0p01": 0.0
+    },
+    "anom_quad_1e-4": {
+      "chi2_sys_mean": 1.2423611194776119,
+      "p_sys_below_0p01": 0.0
+    },
+    "anom_quad_3e-4": {
+      "chi2_sys_mean": 11.184846735200521,
+      "p_sys_below_0p01": 0.0
+    },
+    "anom_quad_1e-3": {
+      "chi2_sys_mean": 124.27092160870336,
+      "p_sys_below_0p01": 1.0
+    }
+  },
+  "min_detectable_a0_5sigma": 1.4157423878475914e-05,
+  "example": {
+    "a_fit_6A": -0.0040147941080504145
+  }
+}
