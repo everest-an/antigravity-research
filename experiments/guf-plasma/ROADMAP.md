@@ -2,7 +2,7 @@
 
 配套论文 v0.9（`paper/draft.md`）与 `CONSTRAINTS.md`、`results-chameleon.md`、`results-zero-offset.md`。本文把“被排除”的边界划清，并把用户提出的三条路径（屏蔽、非普适耦合、换源）逐条换成可计算、可证伪的判据。
 
-> 更新：后续新增的选择性耦合数值对照（`results-selective.md`）与三条路径的收口评估见 **`PATHS-FORWARD.md`**。
+> 更新：后续新增的选择性耦合数值对照（`results-selective.md`）、动力学屏蔽不对称界（`results-screening-asymmetry.md`）、一般 λ symmetron（`results-symmetron-general.md`）、κ 通道（`results-kappa-channel.md`）与**收口定理**见 **`NO-GO.md`** 与 **`PATHS-FORWARD.md`**。
 
 ## 0. 被排除的是哪些模型，不是哪些东西
 
