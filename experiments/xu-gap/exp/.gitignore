@@ -1,0 +1,8 @@
+__pycache__/
+dryrun_data/
+dryrun_anom/
+_demo_frames/
+_*.csv
+_*.json
+_*.png
+*.pyc
