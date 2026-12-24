@@ -16,8 +16,8 @@
 | 4 | 中国海洋大学物理与光电工程学院 | 校赛通知页 | http://it.ouc.edu.cn/2026/1109/c21608a541522/page.htm | 公开的校赛联系邮箱 |
 | 5 | 合肥工业大学物理学院 | 校赛通知页 | http://wlxy.hfut.edu.cn/info/1047/4166.htm | 离安徽近；页面有公开联系 |
 | 6 | 北京科技大学自然科学基础实验中心 / 学生物理协会 | 校赛通知页 | https://jwc.ustb.edu.cn/pub/jwc/tztg/83fcd7fea4b54bd0b7a1f5834f72a056.htm | 页面有物理协会/实验中心信息 |
-| 7 | 北京交通大学物理科学与工程学院 | 校赛通知页 | https://sem.bjtu.edu.cn/show-342-23461.html | |
-| 8 | 同济大学物理实验教学示范中心 | 校赛通知页 | http://mphylab.tongji.edu.cn/page/home/info23622_INFO | |
+| 7 | 北京交通大学物理科学与工程学院 | 学院官网 | https://spse.bjtu.edu.cn/ · wlgczhb@bjtu.edu.cn（公开） | 未发；第三批候选 |
+| 8 | 同济大学物理实验教学示范中心 | 中心网站 | https://mphylab.tongji.edu.cn/ · phylab@tongji.edu.cn（公开） | 已发（12-24 第二批） |
 | 9 | 华中师范大学（CUPT 中南赛区） | 赛区通知页 | https://physics.ccnu.edu.cn/info/1401/51011.htm | 页面含中南赛区 QQ 群（公开赛务群） |
 
 ## B. 大学物理实验教学中心（有场地、仪器、开放实验/科研训练项目）
@@ -31,7 +31,7 @@
 | 14 | 深圳大学物理实验教学示范中心（含低温等离子体实验室） | https://cpoe.szu.edu.cn/info/1026/1269.htm | 广东省示范中心 |
 | 15 | 中山大学物理学院教学实验室 | https://science.sysu.edu.cn/labs | 含等离子体实验模块 |
 | 16 | 华北电力大学物理实验教学中心 | https://slx.ncepu.edu.cn/xygk/zzjg/a7cb4e588c344447b6790c0877092ff3.htm · slx@ncepu.edu.cn（公开） | 页面公开邮箱 |
-| 17 | 青岛理工大学物理实验教学示范中心 | https://lxy.qut.edu.cn/info/1301/2536.htm | 有科普工作室/开放实验室 |
+| 17 | 青岛理工大学物理实验教学示范中心 | https://lxy.qut.edu.cn/info/1301/2536.htm · lxy@sina.com（公开） | 未发；第三批候选 |
 
 ## C. 等离子体 / 聚变方向学生（研究生、高年级本科生）
 
@@ -41,7 +41,7 @@
 | 19 | 华中科技大学磁约束聚变与等离子体研究所 | 学院官网公开联系方式 | 学生可做线圈/诊断 |
 | 20 | 大连理工大学物理学院（等离子体） | 学院官网公开联系方式 | |
 | 21 | 浙江大学聚变理论与模拟中心 | 学院官网公开联系方式 | 偏模拟/理论 |
-| 22 | 哈尔滨工业大学等离子体物理实验室 | 学院官网公开联系方式 | |
+| 22 | 哈尔滨工业大学物理学院（含等离子体物理） | http://physics.hit.edu.cn/lxwm/list.htm · yinshuang@hit.edu.cn（公开） | 未发；第三批候选 |
 
 ## D. 国际（可选，英文模板）
 
