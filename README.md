@@ -15,6 +15,12 @@
 
 ![Searl SEG 模型](assets/searl-seg-light.png)
 
+## 找合作：公开复现实验
+
+[`experiments/xu-gap/collab/`](experiments/xu-gap/collab/README.md) — 一页邀请（[`BRIEF-zh.pdf`](experiments/xu-gap/collab/BRIEF-zh.pdf) / [`BRIEF-en.pdf`](experiments/xu-gap/collab/BRIEF-en.pdf)）、三类邮件模板、公开渠道清单、署名约定（[`AGREEMENT.md`](experiments/xu-gap/collab/AGREEMENT.md)）、打包 [`xu-gap-collab.zip`](experiments/xu-gap/collab/xu-gap-collab.zip)。
+
+想找 2–4 位在校本科生/研究生，用两块 N52 磁铁（¥80–150，1 小时）或 400 匝开口气隙线圈（≤30 V/≤10 A，¥2000–3500）测磁梯度中材料运动方向，数据公开、按贡献署名。联系：ANMUNING，everest9812@gmail.com。
+
 ## 实验
 
 ### `experiments/searl-seg` — Searl 效应发电机
@@ -82,6 +88,14 @@ node experiments/guf-plasma/solver.mjs
 - arXiv 元数据：[`paper/ARXIV.md`](experiments/guf-plasma/paper/ARXIV.md)（标题/摘要/分类/投稿包清单）
 - 论文导出：[`draft.docx`](experiments/guf-plasma/paper/draft.docx)、[`draft.tex`](experiments/guf-plasma/paper/draft.tex)、[`draft.html`](experiments/guf-plasma/paper/draft.html)
 
+### `experiments/xu-gap` — 徐氏试验复现包（¥80–150 起，可做）
+
+- 桌面版（两块磁铁 + 手机，无需实验室）：[`home/README.md`](experiments/xu-gap/home/README.md)
+- 线圈版实验包（BOM、安全、操作单、标定/跟踪/分析代码）：[`exp/README.md`](experiments/xu-gap/exp/README.md)
+- 复现方案与判据：[`PROTOCOL.md`](experiments/xu-gap/PROTOCOL.md)；推导审计：[`THEORY-AUDIT.md`](experiments/xu-gap/THEORY-AUDIT.md)
+- 三维 BEM 与受力/对流模拟：[`sim/README.md`](experiments/xu-gap/sim/README.md)
+- 合作外联：[`collab/README.md`](experiments/xu-gap/collab/README.md)
+
 ### `experiments/advanced-propulsion` — 先进推进的负能量约束
 
 纯技术审计：37 份 AAWSAP DIRD 的分类与负能量需求；只记录可复算的量。
@@ -111,6 +125,7 @@ antigravity-research/
 │   ├── searl-seg/          模型、构建、模拟、页面、史料、论文、定理与证书
 │   ├── gravity-controller/ 交互实验台 + 能量账单注记
 │   ├── guf-plasma/         标量场—等离子体模型 + 一维求解器
+│   ├── xu-gap/             徐氏试验复现：桌面版、实验包、模拟、外联包
 │   └── advanced-propulsion/ 先进推进的负能量约束（论文 + 数值）
 ├── assets/                 索引图
 ├── METHOD.md               七步审计法（可复用）
