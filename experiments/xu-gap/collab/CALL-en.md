@@ -29,9 +29,9 @@ Measure the direction with **controls** and publish the data. Two scales, pick o
 
 ## What we provide
 
-- All documents: `PROTOCOL.md`, `THEORY-AUDIT.md`, `exp/` (BOM, safety, run sheet, code), `home/` (table-top version), `sim/` (3D BEM and force model).
-- All code (MIT): frame tracking, calibration, fitting, current regression, decision pipeline, with a dry-run self-test.
-- Theory draft: `draft.pdf` (17-page negative-result paper).
+- **Two paper drafts**: `draft.pdf` (GUF scalar–plasma fifth force: numerical audit and experimental bounds, 17-page negative-result paper); `draft-advanced-propulsion.pdf` (audit of 37 AAWSAP DIRDs and negative-energy constraints).
+- **Technical dossier**: `PROTOCOL.md`, `THEORY-AUDIT.md` (line-by-line audit of the Zhang Xiangqian derivation), `LITERATURE-2026.md` (2025–2026 literature scan), `NO-GO.md` and `PATHS-FORWARD.md` (closure theorem and open paths), `STEELMAN.md` (steelman simulation), `PAPERS.md` (paper list and status).
+- **Experiment and code**: `home/` (table-top version), `exp/` (coil BOM, safety, run sheet, capture/analysis code), `sim/` (3D BEM field, forces, pendulum, fitting and result figures). Code MIT, with a dry-run self-test.
 - Remote support; we re-run the analysis pipeline on your data; **open data and code** (data CC-BY-4.0, code MIT).
 - Authorship by contribution (CRediT): members who do the experiment, data and analysis are co-authors; we coordinate writing and submission. See `AGREEMENT.md`.
 

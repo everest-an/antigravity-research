@@ -13,13 +13,13 @@
 | `TARGETS.md` | 公开渠道清单（CUPT 生态、大学物理实验中心、等离子体方向、国际），以及发送节奏 |
 | `SEND-LIST.csv` | 外联跟踪表（渠道、发送日期、是否回复、备注） |
 | `AGREEMENT.md` | 合作与署名约定（数据 CC-BY-4.0、代码 MIT、CRediT、安全、发表） |
-| `xu-gap-collab.zip` | 打包：BRIEF PDF、CALL、协议、`PROTOCOL.md`、`THEORY-AUDIT.md`、`exp/`、`home/`、`sim/` 代码与结果、主论文 `draft.pdf` |
+| `xu-gap-collab.zip` | 打包（带 `MANIFEST.md`）：BRIEF PDF、CALL、协议、两篇论文草稿（`paper/draft.pdf`、`paper/draft-advanced-propulsion.pdf`）、技术资料（`PROTOCOL.md`、`THEORY-AUDIT.md`、`LITERATURE-2026.md`、`NO-GO.md`、`PATHS-FORWARD.md`、`STEELMAN.md`、`PAPERS.md`）、`exp/`、`home/`、`sim/` 代码与结果 |
 
 ## 怎么用（10 分钟开始）
 
 1. 打开 `SEND-LIST.csv`，挑前 4 个渠道。
 2. 按 `EMAIL-zh.md` 的模板 A（学生社团）或 B（老师/实验中心）填学校名，**每校只发一封**。
-3. 附件：`BRIEF-zh.pdf` + `draft.pdf`（如需可加 `xu-gap-collab.zip` 或只给 GitHub 链接）。
+3. 附件：`BRIEF-zh.pdf` + `xu-gap-collab.zip`（含两篇论文草稿、技术资料、实验包与代码；也可以只给 GitHub 链接）。
 4. 在 `SEND-LIST.csv` 记下发送日期；一周未回复不追，换下一批。
 5. 有回复 → 发 `AGREEMENT.md`，约 15 分钟线上沟通：确定做桌面版（¥100、1 小时）还是线圈版（¥2000–3500）；把 `home/README.md` 或 `exp/RUN-SHEET.md` 发给对方；建共享文件夹收原始视频/数据；用 `exp/analysis/pipeline.py` 复算。
 
@@ -35,7 +35,8 @@
 
 把 GitHub 仓库设为 public（推荐），或在邮件里加 `xu-gap-collab.zip` 作为附件；两者至少有一个，否则学生看不到代码。
 
-## 当前状态
+## 当前状态（2026-12-24）
 
-- 论文：`../../guf-plasma/paper/draft.pdf`（v0.9，17 页负结果论文，英文）；`../THEORY-AUDIT.md`（中文推导审计）；`../PROTOCOL.md`（复现方案）；`../home/README.md`（桌面版）；`../exp/`（线圈版完整实验包）。
-- 还没发出的原因：本机没有可直接发信的邮箱账号/API；需要你用 `everest9812@gmail.com` 发，或把授权/应用专用密码给我来发。
+- 已发两批：第一批 6 封（北大、中科大、浙大、海大、兰大、华电；华电退信）；第二批 8 封（清华工物、北师大、深大、中大、同济、华科聚变所、合工大、北科大）。记录见 `SENT-2026-12-24.md`、`SENT-2026-12-24-batch2.md` 和 `SEND-LIST.csv`。
+- 附件为更新后的 `BRIEF-zh.pdf` + `xu-gap-collab.zip`（含两篇论文、技术资料、实验方案与代码）。
+- 回复会到 `everest9812@gmail.com`（Reply-To）；退信会到发件箱 `anmuning@awareliquid.ai`。
